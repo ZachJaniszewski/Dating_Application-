@@ -9,8 +9,7 @@
     <ProjectGuid>{25dff962-c94c-4b10-a2d3-b681f94ccddd}</ProjectGuid>
     <DSP>Microsoft.Data.Tools.Schema.Sql.Sql160DatabaseSchemaProvider</DSP>
     <OutputType>Database</OutputType>
-    <RootPath>
-    </RootPath>
+    <RootPath />
     <RootNamespace>TMM.DatingApp.DB</RootNamespace>
     <AssemblyName>TMM.DatingApp.DB</AssemblyName>
     <ModelCollation>1033, CI</ModelCollation>
@@ -48,7 +47,6 @@
   </PropertyGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
-    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
     <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
     <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
   </PropertyGroup>
@@ -58,8 +56,25 @@
     <Folder Include="Properties" />
     <Folder Include="PostDeploy" />
     <Folder Include="PreDeploy" />
+    <Folder Include="PostDeploy\DefaultData" />
   </ItemGroup>
   <ItemGroup>
     <PreDeploy Include="PreDeploy\Script.PreDeployment1.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="PostDeploy\DefaultData\Users.sql" />
+    <None Include="PostDeploy\DefaultData\PersonProfile.sql" />
+    <None Include="PostDeploy\DefaultData\Interests.sql" />
+    <None Include="PostDeploy\DefaultData\PersonInterests.sql" />
+    <None Include="PostDeploy\DefaultData\Hobbies.sql" />
+    <None Include="PostDeploy\DefaultData\PersonHobbies.sql" />
+    <None Include="PostDeploy\DefaultData\Foods.sql" />
+    <None Include="PostDeploy\DefaultData\PersonFoods.sql" />
+    <None Include="PostDeploy\DefaultData\Locations.sql" />
+    <None Include="PostDeploy\DefaultData\Messages.sql" />
+    <None Include="PostDeploy\DefaultData\Matches.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <PostDeploy Include="PostDeploy\Script.PostDeployment1.sql" />
   </ItemGroup>
 </Project>

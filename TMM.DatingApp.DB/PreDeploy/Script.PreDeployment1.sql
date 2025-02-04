@@ -9,3 +9,14 @@
                SELECT * FROM [$(TableName)]					
 --------------------------------------------------------------------------------------
 */
+DROP TABLE IF EXISTS tblMessages;
+DROP TABLE IF EXISTS tblPersonInterests;
+DROP TABLE IF EXISTS tblPersonHobbies;
+DROP TABLE IF EXISTS tblPersonFoods;
+DROP TABLE IF EXISTS tblMatches;
+DROP TABLE IF EXISTS tblPersonProfile;
+DROP TABLE IF EXISTS tblLocation;
+DROP TABLE IF EXISTS tblInterest;
+DROP TABLE IF EXISTS tblHobby;
+DROP TABLE IF EXISTS tblFood;
+DROP TABLE IF EXISTS tblUser;
