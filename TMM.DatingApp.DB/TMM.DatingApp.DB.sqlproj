@@ -57,6 +57,7 @@
     <Folder Include="PostDeploy" />
     <Folder Include="PreDeploy" />
     <Folder Include="PostDeploy\DefaultData" />
+    <Folder Include="Tables" />
   </ItemGroup>
   <ItemGroup>
     <PreDeploy Include="PreDeploy\Script.PreDeployment1.sql" />
@@ -76,5 +77,13 @@
   </ItemGroup>
   <ItemGroup>
     <PostDeploy Include="PostDeploy\Script.PostDeployment1.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="Tables\tblHobby.sql" />
+    <Build Include="Tables\tblUser.sql" />
+    <Build Include="Tables\tblPersonProfile.sql" />
+    <Build Include="Tables\tblPersonInterests.sql" />
+    <Build Include="Tables\tblInterest.sql" />
+    <Build Include="Tables\tblPersonHobbies.sql" />
   </ItemGroup>
 </Project>
