@@ -17,6 +17,6 @@ Post-Deployment Script Template
 :r .\DefaultData\Messages.sql
 :r .\DefaultData\PersonFoods.sql
 :r .\DefaultData\PersonHobbies.sql
-:r .\DefaultData\PersonInsertests.sql
+:r .\DefaultData\PersonInterests.sql
 :r .\DefaultData\PersonProfile.sql
-:r .\DefaultData\USers.sql
+:r .\DefaultData\Users.sql
