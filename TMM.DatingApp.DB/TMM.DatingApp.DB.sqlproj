@@ -85,5 +85,10 @@
     <Build Include="Tables\tblPersonInterests.sql" />
     <Build Include="Tables\tblInterest.sql" />
     <Build Include="Tables\tblPersonHobbies.sql" />
+    <Build Include="Tables\tblFood.sql" />
+    <Build Include="Tables\tblPersonFoods.sql" />
+    <Build Include="Tables\tblLocation.sql" />
+    <Build Include="Tables\tblMessages.sql" />
+    <Build Include="Tables\tblMatches.sql" />
   </ItemGroup>
 </Project>
