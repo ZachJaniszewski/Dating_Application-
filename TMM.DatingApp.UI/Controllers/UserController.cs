@@ -65,14 +65,12 @@ namespace TMM.DatingApp.UI.Controllers
             }
 
         }
-
-        public IActionResult Seed()
-        {
-            UserManager.Seed();
-            return View();
-        }
-
-        //**Don't need to worry about in Sprint 1! 
+        //**Don't need to worry about in Sprint 1!
+        //public IActionResult Seed() //Seed is for if pulling up List<User>
+        //{
+        //    UserManager.Seed();
+        //    return View();
+        //}
         //public IActionResult Logout()
         //{
         //    ViewBag.Title = "Logout";
