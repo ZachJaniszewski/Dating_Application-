@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
@@ -7,7 +7,7 @@
   </PropertyGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\MGP.DVDCentral.BL.Models\MGP.DVDCentral.BL.Models.csproj" />
-		<ProjectReference Include="..\MGP.DVDCentral.BL\MGP.DVDCentral.BL.csproj" />
+		<ProjectReference Include="..\TMM.DatingApp.BL\TMM.DatingApp.BL.csproj" />
+		<ProjectReference Include="..\TMM.DatingApp\TMM.DatingApp.BL.Models.csproj" />
 	</ItemGroup>
 </Project>
