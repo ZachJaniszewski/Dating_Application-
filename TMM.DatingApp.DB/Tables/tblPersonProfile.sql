@@ -1,7 +1,7 @@
 ﻿CREATE TABLE [dbo].[tblPersonProfile]
 (
-	[Id] uniqueidentifier NOT NULL PRIMARY KEY,
-	[UserId] uniqueidentifier NULL,
+	[Id] int NOT NULL PRIMARY KEY,
+	[UserId] int NULL,
 	[FirstName] nvarchar(255) NULL,
 	[LastName] nvarchar(255) NULL,
 	[ProfilePicture] nvarchar(max) NULL,
