@@ -9,14 +9,14 @@ Post-Deployment Script Template
                SELECT * FROM [$(TableName)]					
 --------------------------------------------------------------------------------------
 */
+:r .\DefaultData\Users.sql
 :r .\DefaultData\Foods.sql
 :r .\DefaultData\Hobbies.sql
 :r .\DefaultData\Interests.sql
 :r .\DefaultData\Locations.sql
-:r .\DefaultData\Matches.sql
-:r .\DefaultData\Messages.sql
+:r .\DefaultData\PersonProfile.sql
 :r .\DefaultData\PersonFoods.sql
 :r .\DefaultData\PersonHobbies.sql
 :r .\DefaultData\PersonInterests.sql
-:r .\DefaultData\PersonProfile.sql
-:r .\DefaultData\Users.sql
+:r .\DefaultData\Matches.sql
+:r .\DefaultData\Messages.sql
