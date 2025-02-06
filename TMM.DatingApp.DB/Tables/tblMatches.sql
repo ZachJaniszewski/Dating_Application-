@@ -1,6 +1,6 @@
 ﻿CREATE TABLE [dbo].[tblMatches]
 (
-	[Id] INT IDENTITY NOT NULL PRIMARY KEY,
+	[Id] INT NOT NULL PRIMARY KEY,
 	[PersonId1] int NULL,
 	[PersonId2] int NULL,
 	[LocationId] int NULL,

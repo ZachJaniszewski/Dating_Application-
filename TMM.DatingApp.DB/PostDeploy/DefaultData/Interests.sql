@@ -1,7 +1,8 @@
 ﻿BEGIN
-	INSERT INTO tblInterest (Id, Interest)
-	VALUES 
+	INSERT INTO tblInterest (Id, Interest) VALUES
 	(1, 'Coding'),
-	(2, 'Photography'),
-	(3, 'Gaming');
+	(2, 'Gaming'),
+	(3, 'Music'),
+	(4, 'Travel'),
+	(5, 'Photography');
 END

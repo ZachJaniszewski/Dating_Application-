@@ -1,8 +1,6 @@
 ﻿CREATE TABLE [dbo].[tblPersonInterests]
 (
-	[Id] int IDENTITY NOT NULL PRIMARY KEY,
+	[Id] int NOT NULL PRIMARY KEY,
 	[PersonId] int NULL,
-	[InterestId] int NULL,
-	FOREIGN KEY (PersonId) REFERENCES tblPersonProfile (Id),
-	FOREIGN KEY (InterestId) REFERENCES tblInterest (Id)
+	[InterestId] int NULL
 )
