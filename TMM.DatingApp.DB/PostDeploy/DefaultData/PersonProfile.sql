@@ -1,1 +1,9 @@
-﻿
+﻿BEGIN
+	INSERT INTO tblPersonProfile (Id, UserId, FirstName, LastName, ProfilePicture, Email, Bio)
+	VALUES 
+	(1, 1, 'Steven', 'Jirschele', 'picture.png', '300076578@fvtc.edu', 'Bio'),
+	(2, 2, 'Mikayla', 'Peach', 'picture.png', 'mikayla.peach4538@fvtc.edu', 'Bio'),
+	(3, 3, 'Zach', 'Janiszewski', 'picture.png', 'zachary.janiszewski8297@fvtc.edu', 'Bio'),
+	(4, 4, 'Dusko', 'Milanovik', 'picture.png', 'dusko.milanovic6134@fvtc.edu', 'Bio'),
+	(5, 5, 'Michael', 'Dessables', 'picture.png', 'michael.dessables9883@fvtc.edu', 'Bio')
+END
