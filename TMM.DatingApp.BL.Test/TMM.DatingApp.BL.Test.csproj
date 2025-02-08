@@ -13,6 +13,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\TMM.DatingApp.BL\TMM.DatingApp.BL.csproj" />
+    <ProjectReference Include="..\TMM.DatingApp\TMM.DatingApp.BL.Models.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
   </ItemGroup>
 
