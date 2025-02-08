@@ -1,7 +1,9 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore.Storage;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
@@ -39,7 +41,7 @@ namespace TMM.DatingApp.BL
         {
             try
             {
-                using (DatingApplEntities dc = new DVDAppEntities())
+                using (MatchMakerEntities dc = new MatchMakerEntities())
                 {
                     var tblUser = dc.tblUsers.FirstOrDefault(u => u.Id == id);
                     if (tblUser != null)
@@ -68,7 +70,7 @@ namespace TMM.DatingApp.BL
         {
             try
             {
-                using (DatingAppEntities dc = new DatingAppEntities())
+                using (MatchMakerEntities dc = new MatchMakerEntities())
                 {
                     var users = dc.tblUsers.Select(u => new User
                     {
@@ -91,7 +93,7 @@ namespace TMM.DatingApp.BL
             try
             {
                 int results = 0;
-                using (DatingAppEntities dc = new DatingAppEntities())
+                using (MatchMakerEntities dc = new MatchMakerEntities())
                 {
                     IDbContextTransaction transaction = null;
                     if (rollback) transaction = dc.Database.BeginTransaction();
@@ -99,7 +101,7 @@ namespace TMM.DatingApp.BL
                     var entity = dc.tblUsers.FirstOrDefault(u => u.Id == user.Id);
                     if (entity != null)
                     {
-                        entity.Username = user.UserName;
+                        entity.UserName = user.UserName;
                         if( !string.IsNullOrEmpty(user.Password) )
                         {
                             entity.Password = user.Password;    
@@ -122,7 +124,7 @@ namespace TMM.DatingApp.BL
         }
         public static void HashExistingPasswords()
         {
-            using (DatingAppEntities dc = new DatingAppEntities())
+            using (MatchMakerEntities dc = new MatchMakerEntities())
             {
                 var users = dc.tblUsers.ToList();
                 foreach (var user in users)
@@ -139,7 +141,7 @@ namespace TMM.DatingApp.BL
         {
             try
             {
-                using (DatingAppEntities dc = new DatingApplEntities())
+                using (MatchMakerEntities dc = new MatchMakerEntities())
                 {
                     dc.tblUsers.RemoveRange(dc.tblUsers.ToList());
                     return dc.SaveChanges();
@@ -157,7 +159,7 @@ namespace TMM.DatingApp.BL
             try
             {
                 int results = 0;
-                using (DatingAppEntities dc = new DatingAppEntities())
+                using (MatchMakerEntities dc = new MatchMakerEntities())
                 {
                     IDbContextTransaction transaction = null;
                     if (rollback) transaction = dc.Database.BeginTransaction();
@@ -165,7 +167,7 @@ namespace TMM.DatingApp.BL
                     tblUser entity = new tblUser();
 
                     entity.Id = dc.tblUsers.Any() ? dc.tblUsers.Max(u => u.Id) + 1 : 1;
-                    entity.UserName = user.UserName
+                    entity.UserName = user.UserName;
                     entity.Password = GetHash(user.Password);
 
                     // IMPORTANT - BACK FILL THE ID
@@ -195,9 +197,9 @@ namespace TMM.DatingApp.BL
                 {
                     if (!string.IsNullOrEmpty(user.Password))
                     {
-                        using (DatingAppEntities dc = new DatingAppEntities())
+                        using (MatchMakerEntities dc = new MatchMakerEntities())
                         {
-                            tblUser tblUser = dc.tblUsers.FirstOrDefault(u => u.UserId == user.UserId);
+                            tblUser tblUser = dc.tblUsers.FirstOrDefault(u => u.UserName == user.UserName);
                             if (tblUser != null)
                             {
                                 if (tblUser.Password == GetHash(user.Password))
@@ -242,7 +244,7 @@ namespace TMM.DatingApp.BL
 
         public static void Seed()
         {
-            using (DatingAppEntities dc = new DatingAppEntities())
+            using (MatchMakerEntities dc = new MatchMakerEntities())
             {
 
                 if (!dc.tblUsers.Any())
