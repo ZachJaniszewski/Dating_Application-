@@ -1,6 +1,6 @@
 ﻿namespace TMM.DatingApp.BL
 {
-    public class Class1
+    public class UserManager
     {
 
     }

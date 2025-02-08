@@ -18,5 +18,34 @@ html {
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
+    background-color: #FFF4F4;
 }
+
+.main-title {
+    font-size: 4rem;
+    font-weight: bold;
+    margin-top: 30px;
+    color: #000;
+    justify-content: center;
+    padding-top: 20rem;
+}
+
+.highlight {
+    color: #ff5a79;
+    font-weight: bold;
+}
+
+.main-title {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+.btn {
+    justify-content: center;
+}
+
+
+
