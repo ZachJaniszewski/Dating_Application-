@@ -1,5 +1,6 @@
-﻿using TMM.DatingApp.UI.Extension;
-using TMM.DatingApp.UI.Models;
+﻿using TMM.DatingApp.BL;
+using TMM.DatingApp.UI.Extension;
+using TMM.DatingApp.BL.Models;
 using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Identity;
@@ -50,7 +51,7 @@ namespace TMM.DatingApp.UI.Controllers
             try
             {
                 bool result = UserManager.Login(user);
-                //SetUser(user);
+                SetUser(user);
 
                 if (TempData["returnUrl"] != null)
                     return Redirect(TempData["returnUrl"]?.ToString());
@@ -89,8 +90,8 @@ namespace TMM.DatingApp.UI.Controllers
 
             if (user != null)
             {
-                //HttpContext.Session.SetObject("username", "Welcome " + user.UserName);
-                HttpContext.Session.SetObject("username", user.UserName);
+                HttpContext.Session.SetObject("username", "Welcome, " + user.UserName);
+                //HttpContext.Session.SetObject("username", user.UserName);
             }
             else
             {

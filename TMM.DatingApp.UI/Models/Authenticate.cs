@@ -1,4 +1,5 @@
-﻿using TMM.DatingApp.UI.Extension;
+﻿using TMM.DatingApp.BL.Models;
+using TMM.DatingApp.UI.Extension;
 
 namespace TMM.DatingApp.UI.Models
 {
