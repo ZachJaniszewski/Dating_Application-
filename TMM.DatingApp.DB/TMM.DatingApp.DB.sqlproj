@@ -74,8 +74,8 @@
     <None Include="PostDeploy\DefaultData\Locations.sql" />
     <None Include="PostDeploy\DefaultData\Messages.sql" />
     <None Include="PostDeploy\DefaultData\Matches.sql" />
-    <None Include="local.publish.xml" />
     <None Include="remote.publish.xml" />
+    <None Include="local.publish.publish.xml" />
   </ItemGroup>
   <ItemGroup>
     <PostDeploy Include="PostDeploy\Script.PostDeployment1.sql" />

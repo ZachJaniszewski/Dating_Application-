@@ -240,8 +240,6 @@ namespace TMM.DatingApp.BL
             }
         }
 
-
-
         public static void Seed()
         {
             using (MatchMakerEntities dc = new MatchMakerEntities())
