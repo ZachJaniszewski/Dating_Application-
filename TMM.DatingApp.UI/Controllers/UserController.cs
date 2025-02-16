@@ -29,8 +29,18 @@ namespace TMM.DatingApp.UI.Controllers
         {
             try
             {
-                UserManager.Insert(user);
-                return RedirectToAction(nameof(Index), "Home");
+                int id = UserManager.Insert(user);
+                User userGet = UserManager.LoadById(id);
+
+                if (userGet != null)
+                {
+                    return RedirectToAction(nameof(Create), "PersonProfile");
+                }
+                else
+                {
+                    ViewBag.Error("Error occured creating User");
+                    return View();
+                }
             }
             catch (Exception)
             {
