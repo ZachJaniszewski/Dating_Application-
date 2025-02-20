@@ -1,231 +1,232 @@
-﻿//using System;
-//using System.Collections.Generic;
-//using System.Linq;
-//using System.Text;
-//using System.Threading.Tasks;
-//using TMM.DatingApp.BL.Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using TMM.DatingApp.BL.Models;
+using Microsoft.EntityFrameworkCore.Storage;
+using TMM.DatingApp.PL;
 
-//namespace TMM.DatingApp.BL
-//{
-//    public static class MatchManager
-//    {
-//        public static int Insert(string personId1,
-//                                string personId2,
-//                                string locationId,
-//                                ref int id,
-//                                bool rollback = false)
-//        {
-//            try
-//            {
-//                Match match = new Match
-//                {
-//                    PersonId1 = personId1,
-//                    PersonId2 = personId2,
-//                    LocationId = locationId,
-//                    IsActive = true
-                    
-//                };
+namespace TMM.DatingApp.BL
+{
+    public static class MatchManager
+    {
+        public static int Insert(int personId1,
+                                int personId2,
+                                int locationId,
+                                ref int id,
+                                bool rollback = false)
+        {
+            try
+            {
+                Match match = new Match
+                {
+                    PersonId1 = personId1,
+                    PersonId2 = personId2,
+                    LocationId = locationId,
+                    IsActive = true
 
-//                int results = Insert(match, rollback);
+                };
 
-//                id = match.Id;
+                int results = Insert(match, rollback);
 
-//                return results;
+                id = match.id;
 
-//            }
-//            catch
-//            {
-//                throw;
-//            }
-//        }
+                return results;
 
-//        public static int Insert(Match match, bool rollback = false)
-//        {
-//            try
-//            {
-//                int results = 0;
-//                using (MatchMakerEntities dc = new.MatchMakerEntities())
-//                {
-//                    IDbContextTransaction transaction = null;
-//                    if (rollback) transaction = dc.Database.BeginTransaction();
+            }
+            catch
+            {
+                throw;
+            }
+        }
 
-//                    tblMatch entity = new tblMatch();
-//                    entity.Id = dc.tblMatches.Any() ? dc.tblMatches.Max(m => m.Id) + 1 : 1;
-//                    entity.PersonId1 = match.PersonId1;
-//                    entity.PersonId2 = match.PersonId2;
-//                    entity.LocationId = match.LocationId;
-//                    entity.IsActive = match.IsActive;
+        public static int Insert(Match match, bool rollback = false)
+        {
+            try
+            {
+                int results = 0;
+                using (MatchMakerEntities dc = new MatchMakerEntities())
+                {
+                    IDbContextTransaction transaction = null;
+                    if (rollback) transaction = dc.Database.BeginTransaction();
 
-//                    match.Id = entity.Id;
-//                    dc.tblMatches.Add(entity);
-//                    results = dc.SaveChanges();
+                    tblMatch entity = new tblMatch();
+                    entity.Id = dc.tblMatches.Any() ? dc.tblMatches.Max(m => m.Id) + 1 : 1;
+                    entity.PersonId1 = match.PersonId1;
+                    entity.PersonId2 = match.PersonId2;
+                    entity.LocationId = match.LocationId;
+                    entity.IsActive = match.IsActive;
 
-//                    if (rollback) transaction.Rollback();
-//                }
+                    match.id = entity.Id;
+                    dc.tblMatches.Add(entity);
+                    results = dc.SaveChanges();
 
-//                return results;
-//            }
-//            catch
-//            {
-//                throw;
-//            }
+                    if (rollback) transaction.Rollback();
+                }
 
-//        }
+                return results;
+            }
+            catch
+            {
+                throw;
+            }
 
-//        public static int Update(Match match, bool rollback = false)
-//        {
-//            try
-//            {
-//                int results = 0;
-//                using (MatchMakerEntities dc = new.MatchMakerEntities())
-//                {
+        }
 
-//                    IDbContextTransaction transaction = null;
-//                    if (rollback) transaction = dc.Database.BeginTransaction();
+        public static int Update(Match match, bool rollback = false)
+        {
+            try
+            {
+                int results = 0;
+                using (MatchMakerEntities dc = new MatchMakerEntities())
+                {
 
-//                    tblMatches entity = dc.tblMatches.FirstorDefault(m => m.Id == match.Id);
+                    IDbContextTransaction transaction = null;
+                    if (rollback) transaction = dc.Database.BeginTransaction();
 
-//                    if (entity != null)
-//                    {
-//                        entity.PersonId1 = match.PersonId1;
-//                        entity.PersonId2 = match.PersonId2;
-//                        entity.LocationId = match.LocationId;
-//                        entity.IsActive = match.IsActive;
-//                        results = dc.SaveChanges();
-//                    }
-//                    else
-//                    {
-//                        throw new Exception("Row does not exit");
+                    tblMatch entity = dc.tblMatches.FirstOrDefault(m => m.Id == match.id);
 
-//                    }
+                    if (entity != null)
+                    {
+                        entity.PersonId1 = match.PersonId1;
+                        entity.PersonId2 = match.PersonId2;
+                        entity.LocationId = match.LocationId;
+                        entity.IsActive = match.IsActive;
+                        results = dc.SaveChanges();
+                    }
+                    else
+                    {
+                        throw new Exception("Row does not exit");
 
-//                    if (rollback) transaction.Rollback();
+                    }
 
-//                }
-//                return results;
-//            }
-//            catch (Exception)
-//            {
-//                throw;
-//            }
+                    if (rollback) transaction.Rollback();
 
-//        }
+                }
+                return results;
+            }
+            catch (Exception)
+            {
+                throw;
+            }
 
-//        public static int Delete(int id, bool rollback = false)
-//        {
-//            try
-//            {
-//                int results = 0;
-//                using (MatchMakerEntities dc = new MatchMakerEntities())
-//                {
-//                    IDbContextTransaction transaction = null;
-//                    if (rollback) transaction = dc.Database.BeginTransaction();
+        }
 
-
-//                    tblMatches entity = dc.tblMatches.FirstOrDefault(m => m.Id == id);
-
-//                    if (entity != null)
-//                    {
-//                        dc.tblMatches.Remove(entity);
-//                        results = dc.SaveChanges();
-//                    }
-//                    else
-//                    {
-//                        throw new Exception("Row does not exist");
-//                    }
-
-//                    if (rollback) transaction.Rollback();
-//                }
-//                return results;
-//            }
-//            catch (Exception)
-//            {
-
-//                throw;
-//            }
-//        }
-
-//        public static Match LoadById(int id)
-//        {
-
-//            try
-//            {
-//                using (MatchMakerEntities dc = new MatchMakerEntities())
-//                {
-//                    tblMatches entity = dc.tblUser.FirstOrDefault(m => m.Id == id);
-
-//                    if (entity != null)
-//                    {
-//                        return new Match
-//                        {
-//                            Id = entity.Id,
-//                            PersonId1 = entity.PersonId1,
-//                            PersonId2 = entity.PersonId2,
-//                            LocationId = entity.LocationId,
-//                            IsActive = entity.IsActive,
-                           
+        public static int Delete(int id, bool rollback = false)
+        {
+            try
+            {
+                int results = 0;
+                using (MatchMakerEntities dc = new MatchMakerEntities())
+                {
+                    IDbContextTransaction transaction = null;
+                    if (rollback) transaction = dc.Database.BeginTransaction();
 
 
-//                        };
-//                    }
-//                    else
-//                    {
-//                        throw new Exception();
-//                    }
-//                }
+                    tblMatch entity = dc.tblMatches.FirstOrDefault(m => m.Id == id);
 
-//            }
-//            catch (Exception)
-//            {
+                    if (entity != null)
+                    {
+                        dc.tblMatches.Remove(entity);
+                        results = dc.SaveChanges();
+                    }
+                    else
+                    {
+                        throw new Exception("Row does not exist");
+                    }
 
-//                throw;
-//            }
-//        }
+                    if (rollback) transaction.Rollback();
+                }
+                return results;
+            }
+            catch (Exception)
+            {
 
-//        public static List<Match> Load()
-//        {
-//            try
-//            {
-//                List<Match> list = new List<Match>();
+                throw;
+            }
+        }
 
-//                using (MatchMakerEntities dc = new MatchMakerEntities())
-//                {
-//                    (from m in dc.tblMatches
-//                     select new
-//                     {
-//                         m.Id,
-//                         m.PersonId1,
-//                         m.PersonId2,
-//                         m.LocationId,
-//                         m.IsActive,
+        public static Match LoadById(int id)
+        {
 
-//                     })
-//                     .ToList()
-//                     .ForEach(match => list.Add(new Match
-//                     {
-//                         Id = user.Id,
-//                         PersonId1 = match.PersonId1,
-//                         PersonId2 = match.PersonId2,
-//                         LocationId = match.LocationId,
-//                         IsActive = match.IsActive,
+            try
+            {
+                using (MatchMakerEntities dc = new MatchMakerEntities())
+                {
+                    tblMatch entity = dc.tblMatches.FirstOrDefault(m => m.Id == id);
 
-//                     }));
-
-//                }
-
-//                return list;
-//            }
-//            catch (Exception)
-//            {
-
-//                throw;
-//            }
-
-
-//        }
+                    if (entity != null)
+                    {
+                        return new Match
+                        {
+                            id = entity.Id,
+                            PersonId1 = entity.PersonId1 ?? 0,
+                            PersonId2 = entity.PersonId2 ?? 0,
+                            LocationId = entity.LocationId ?? 0,
+                            IsActive = entity.IsActive ?? false
 
 
 
-//    }
+                        };
+                    }
+                    else
+                    {
+                        throw new Exception();
+                    }
+                }
 
-//}
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+        }
+
+        public static List<Match> Load()
+        {
+            try
+            {
+                List<Match> list = new List<Match>();
+
+                using (MatchMakerEntities dc = new MatchMakerEntities())
+                {
+                    (from m in dc.tblMatches
+                     select new
+                     {
+                         m.Id,
+                         m.PersonId1,
+                         m.PersonId2,
+                         m.LocationId,
+                         m.IsActive,
+
+                     })
+                     .ToList()
+                     .ForEach(match => list.Add(new Match
+                     {
+                         id = match.Id,
+                         PersonId1 = match.PersonId1 ?? 0,
+                         PersonId2 = match.PersonId2 ?? 0,
+                         LocationId = match.LocationId ?? 0,
+                         IsActive = match.IsActive ?? false
+                     }));
+
+                }
+
+                return list;
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+
+
+        }
+
+
+
+    }
+
+}
