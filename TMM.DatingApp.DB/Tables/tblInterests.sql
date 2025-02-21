@@ -1,4 +1,4 @@
-﻿CREATE TABLE [dbo].[tblInterest]
+﻿CREATE TABLE [dbo].[tblInterests]
 (
 	[Id] INT NOT NULL PRIMARY KEY,
 	[Interest] nvarchar(255) NULL

@@ -1,4 +1,4 @@
-﻿CREATE TABLE [dbo].[tblFood]
+﻿CREATE TABLE [dbo].[tblFoods]
 (
 	[Id] INT NOT NULL PRIMARY KEY,
 	[Food] nvarchar(255) NULL

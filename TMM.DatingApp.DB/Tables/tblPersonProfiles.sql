@@ -1,4 +1,4 @@
-﻿CREATE TABLE [dbo].[tblPersonProfile]
+﻿CREATE TABLE [dbo].[tblPersonProfiles]
 (
 	[Id] int NOT NULL PRIMARY KEY,
 	[UserId] int NULL,

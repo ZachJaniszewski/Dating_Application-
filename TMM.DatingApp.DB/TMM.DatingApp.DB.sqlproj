@@ -63,7 +63,6 @@
     <PreDeploy Include="PreDeploy\Script.PreDeployment1.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="PostDeploy\DefaultData\Users.sql" />
     <None Include="PostDeploy\DefaultData\PersonProfile.sql" />
     <None Include="PostDeploy\DefaultData\Interests.sql" />
     <None Include="PostDeploy\DefaultData\PersonInterests.sql" />
@@ -81,15 +80,15 @@
     <PostDeploy Include="PostDeploy\Script.PostDeployment1.sql" />
   </ItemGroup>
   <ItemGroup>
-    <Build Include="Tables\tblHobby.sql" />
-    <Build Include="Tables\tblUser.sql" />
-    <Build Include="Tables\tblPersonProfile.sql" />
+    <Build Include="Tables\tblHobbies.sql" />
+    <Build Include="Tables\tblUsers.sql" />
+    <Build Include="Tables\tblPersonProfiles.sql" />
     <Build Include="Tables\tblPersonInterests.sql" />
-    <Build Include="Tables\tblInterest.sql" />
+    <Build Include="Tables\tblInterests.sql" />
     <Build Include="Tables\tblPersonHobbies.sql" />
-    <Build Include="Tables\tblFood.sql" />
+    <Build Include="Tables\tblFoods.sql" />
     <Build Include="Tables\tblPersonFoods.sql" />
-    <Build Include="Tables\tblLocation.sql" />
+    <Build Include="Tables\tblLocations.sql" />
     <Build Include="Tables\tblMessages.sql" />
     <Build Include="Tables\tblMatches.sql" />
   </ItemGroup>

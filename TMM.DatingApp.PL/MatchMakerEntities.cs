@@ -38,16 +38,14 @@ public partial class MatchMakerEntities : DbContext
     public virtual DbSet<tblUser> tblUsers { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    {
-        //optionsBuilder.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=TMM.DatingApp.DB;Integrated Security=True");
-        optionsBuilder.UseSqlServer("Data Source=server-101521081-700264538.database.windows.net;Initial Catalog=bigprojectdb;User ID=700264538db;Password=Test123!");
-    }
+#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
+        => optionsBuilder.UseSqlServer("Data Source=server-101521081-700264538.database.windows.net;Initial Catalog=bigprojectdb;User ID=700264538db;Password=Test123!;Connect Timeout=30;Encrypt=True;Trust Server Certificate=False;Application Intent=ReadWrite;Multi Subnet Failover=False");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<tblFood>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__tblFood__3214EC07E2A73CB0");
+            entity.HasKey(e => e.Id).HasName("PK__tblFood__3214EC0783B47BEE");
 
             entity.ToTable("tblFood");
 
@@ -57,7 +55,7 @@ public partial class MatchMakerEntities : DbContext
 
         modelBuilder.Entity<tblHobby>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__tblHobby__3214EC07EDA8E987");
+            entity.HasKey(e => e.Id).HasName("PK__tblHobby__3214EC073FDCEA45");
 
             entity.ToTable("tblHobby");
 
@@ -67,7 +65,7 @@ public partial class MatchMakerEntities : DbContext
 
         modelBuilder.Entity<tblInterest>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__tblInter__3214EC074F9C80AA");
+            entity.HasKey(e => e.Id).HasName("PK__tblInter__3214EC07B602E098");
 
             entity.ToTable("tblInterest");
 
@@ -77,7 +75,7 @@ public partial class MatchMakerEntities : DbContext
 
         modelBuilder.Entity<tblLocation>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__tblLocat__3214EC07FEC01D3A");
+            entity.HasKey(e => e.Id).HasName("PK__tblLocat__3214EC0774640E73");
 
             entity.ToTable("tblLocation");
 
@@ -91,26 +89,26 @@ public partial class MatchMakerEntities : DbContext
 
         modelBuilder.Entity<tblMatch>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__tblMatch__3214EC0785CF3182");
+            entity.HasKey(e => e.Id).HasName("PK__tblMatch__3214EC077AAE85BF");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
 
             entity.HasOne(d => d.Location).WithMany(p => p.tblMatches)
                 .HasForeignKey(d => d.LocationId)
-                .HasConstraintName("FK__tblMatche__Locat__71D1E811");
+                .HasConstraintName("FK__tblMatche__Locat__51300E55");
 
             entity.HasOne(d => d.PersonId1Navigation).WithMany(p => p.tblMatchPersonId1Navigations)
                 .HasForeignKey(d => d.PersonId1)
-                .HasConstraintName("FK__tblMatche__Perso__6FE99F9F");
+                .HasConstraintName("FK__tblMatche__Perso__4F47C5E3");
 
             entity.HasOne(d => d.PersonId2Navigation).WithMany(p => p.tblMatchPersonId2Navigations)
                 .HasForeignKey(d => d.PersonId2)
-                .HasConstraintName("FK__tblMatche__Perso__70DDC3D8");
+                .HasConstraintName("FK__tblMatche__Perso__503BEA1C");
         });
 
         modelBuilder.Entity<tblMessage>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__tblMessa__3214EC07F9FC6F83");
+            entity.HasKey(e => e.Id).HasName("PK__tblMessa__3214EC0780028194");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.DateSent).HasColumnType("datetime");
@@ -119,28 +117,28 @@ public partial class MatchMakerEntities : DbContext
 
         modelBuilder.Entity<tblPersonFood>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__tblPerso__3214EC073F8D2CEA");
+            entity.HasKey(e => e.Id).HasName("PK__tblPerso__3214EC078C21D750");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
         });
 
         modelBuilder.Entity<tblPersonHobby>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__tblPerso__3214EC075BDAA32C");
+            entity.HasKey(e => e.Id).HasName("PK__tblPerso__3214EC07C4D383B6");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
         });
 
         modelBuilder.Entity<tblPersonInterest>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__tblPerso__3214EC0799592A32");
+            entity.HasKey(e => e.Id).HasName("PK__tblPerso__3214EC07A31806A3");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
         });
 
         modelBuilder.Entity<tblPersonProfile>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__tblPerso__3214EC07AC581D39");
+            entity.HasKey(e => e.Id).HasName("PK__tblPerso__3214EC078919BE57");
 
             entity.ToTable("tblPersonProfile");
 
@@ -152,7 +150,7 @@ public partial class MatchMakerEntities : DbContext
 
         modelBuilder.Entity<tblUser>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__tblUser__3214EC073E414140");
+            entity.HasKey(e => e.Id).HasName("PK__tblUser__3214EC072D5F85DB");
 
             entity.ToTable("tblUser");
 
