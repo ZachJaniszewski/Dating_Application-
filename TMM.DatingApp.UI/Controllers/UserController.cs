@@ -25,17 +25,30 @@ namespace TMM.DatingApp.UI.Controllers
             return View();
         }
         [HttpPost]
-        public IActionResult Create(User user)
+        public IActionResult Create([FromBody] User user)
         {
             try
             {
-                UserManager.Insert(user);
-                return RedirectToAction(nameof(Index), "Home");
-            }
-            catch (Exception)
-            {
+                int results = UserManager.Insert(user);
+                User? newUser = null;
 
-                throw;
+                if (results == 1)
+                {
+                    newUser = UserManager.Load().LastOrDefault()!;
+                }
+
+                if (newUser != null)
+                {
+                    return Json(new { success = true, redirectUrl = Url.Action("Login", "User") });
+                }
+                else
+                {
+                    return Json(new { success = false, message = "Error occurred creating user" });
+                }
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message });
             }
         }
 
