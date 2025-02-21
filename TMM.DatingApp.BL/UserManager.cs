@@ -161,6 +161,12 @@ namespace TMM.DatingApp.BL
                 int results = 0;
                 using (MatchMakerEntities dc = new MatchMakerEntities())
                 {
+                    // Check for duplicate name
+                    if (dc.tblUsers.Any(u => u.UserName.ToLower() == user.UserName.ToLower()))
+                    {
+                        throw new Exception("Username already exists.");
+                    }
+
                     IDbContextTransaction transaction = null;
                     if (rollback) transaction = dc.Database.BeginTransaction();
 
@@ -177,14 +183,12 @@ namespace TMM.DatingApp.BL
                     results = dc.SaveChanges();
 
                     if (rollback) transaction.Rollback();
-
                 }
 
                 return results;
             }
             catch (Exception)
             {
-
                 throw;
             }
         }
