@@ -1,8 +1,29 @@
 ﻿@{
     ViewData["Title"] = "Home Page";
 }
+@inject IHttpContextAccessor HttpContextAccessor
 
-<div class="container">
-    <h1 class="main-title">Welcome to the <span class="highlight">MatchMaking</span> Dating App</h1>
-    
-</div>
+@{
+        TMM.DatingApp.BL.UserManager.Seed();
+        var username = HttpContextAccessor.HttpContext?.Session.GetString("username");
+        if (username == null || username == string.Empty)
+        {
+            //This section occurs when user is not logged in or is not being caught in session
+            //Purpose: navigating to either the Login page or the Sign up page
+            <div class="container">
+                <div class="col-md-4">
+                    <a class="btn btn-primary" asp-area="" asp-controller="User" asp-action="Login">Login</a>
+                    <a class="btn btn-primary" asp-area="" asp-controller="User" asp-action="Create">Sign Up</a>
+                </div>
+            </div>
+        }
+        else
+        {
+            //This is the regular homepage
+            <div class="container">
+                <h1 class="main-title">Welcome to the <span class="highlight">MatchMaking</span> Dating App</h1>
+            </div>
+        }
+   
+
+}

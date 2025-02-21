@@ -39,7 +39,7 @@ namespace TMM.DatingApp.UI.Controllers
 
                 if (newUser != null)
                 {
-                    return Json(new { success = true, redirectUrl = Url.Action("Login", "User") });
+                    return Json(new { success = true, redirectUrl = Url.Action("Create", "PersonProfile") });
                 }
                 else
                 {
