@@ -6,5 +6,6 @@
 	[LastName] nvarchar(255) NULL,
 	[ProfilePicture] nvarchar(max) NULL,
 	[Email] nvarchar(255) NULL,
-	[Bio] nvarchar(max) NULL
+	[Bio] nvarchar(max) NULL,
+	[Gender] nvarchar(255) NULL
 )

@@ -20,7 +20,7 @@ namespace TMM.DatingApp.BL.Test
         public void InsertTest()
         {
             int id = 0;
-            int results = PersonProfileManager.Insert("James", "Smith", 1, "image here", "jsmith@gmail.com", "Here to find love", ref id, true);
+            int results = PersonProfileManager.Insert("James", "Smith", 1, "image here", "jsmith@gmail.com", "Here to find love", "Male", ref id, true);
             Assert.AreEqual(6, id);
             Assert.AreEqual(1, results);
         }

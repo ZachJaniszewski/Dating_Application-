@@ -18,6 +18,7 @@ namespace TMM.DatingApp.BL
                                    string profilPicture,
                                    string email,
                                    string bio,
+                                   string gender,
                                    ref int id,
                                    bool rollback = false)
         {
@@ -32,6 +33,7 @@ namespace TMM.DatingApp.BL
                     ProfilePicture = profilPicture,
                     Email = email,
                     Bio = bio,
+                    Gender = gender
 
                 };
 
@@ -66,6 +68,7 @@ namespace TMM.DatingApp.BL
                     entity.ProfilePicture = profile.ProfilePicture;
                     entity.Email = profile.Email;
                     entity.Bio = profile.Bio;
+                    entity.Gender = profile.Gender;
 
                     profile.Id = entity.Id;
                     dc.tblPersonProfiles.Add(entity);
@@ -104,6 +107,7 @@ namespace TMM.DatingApp.BL
                         entity.ProfilePicture = profile?.ProfilePicture;
                         entity.Email = profile?.Email;
                         entity.Bio = profile?.Bio;
+                        entity.Gender = profile?.Gender;
                         results = dc.SaveChanges();
                     }
                     else
@@ -178,9 +182,7 @@ namespace TMM.DatingApp.BL
                             ProfilePicture = entity.ProfilePicture,
                             Email = entity.Email,
                             Bio = entity.Bio,
-
-
-
+                            Gender = entity.Gender
                         };
                     }
                     else
@@ -215,9 +217,6 @@ namespace TMM.DatingApp.BL
                          p.ProfilePicture,
                          p.Email,
                          p.Bio
-
-
-
                      })
                      .ToList()
                      .ForEach(profile => list.Add(new PersonProfile
@@ -229,8 +228,6 @@ namespace TMM.DatingApp.BL
                          ProfilePicture = profile.ProfilePicture,
                          Email = profile.Email,
                          Bio = profile.Bio
-
-
                      }));
 
                 }
@@ -242,12 +239,7 @@ namespace TMM.DatingApp.BL
 
                 throw;
             }
-
-
         }
-
-
-
     }
 
 }
