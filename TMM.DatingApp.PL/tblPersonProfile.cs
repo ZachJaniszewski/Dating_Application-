@@ -19,7 +19,5 @@ public partial class tblPersonProfile
 
     public string? Bio { get; set; }
 
-    public virtual ICollection<tblMatch> tblMatchPersonId1Navigations { get; set; } = new List<tblMatch>();
-
-    public virtual ICollection<tblMatch> tblMatchPersonId2Navigations { get; set; } = new List<tblMatch>();
+    public string? Gender { get; set; }
 }

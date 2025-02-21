@@ -15,12 +15,10 @@ namespace TMM.DatingApp.BL.Models
         public string ProfilePicture { get; set; }
         public string Email { get; set;}
         public string Bio {  get; set;}
+        public string Gender { get; set; }
         public List<Interest> Interests { get; set; }   
         public List<Hobby> Hobbies { get; set; }
         public List<Food> Foods { get; set; }
         public User User { get; set; }
-
-
-
     }
 }

@@ -1,4 +1,4 @@
-﻿CREATE TABLE [dbo].[tblPersonProfile]
+﻿CREATE TABLE [dbo].[tblPersonProfiles]
 (
 	[Id] int NOT NULL PRIMARY KEY,
 	[UserId] int NULL,
@@ -6,5 +6,6 @@
 	[LastName] nvarchar(255) NULL,
 	[ProfilePicture] nvarchar(max) NULL,
 	[Email] nvarchar(255) NULL,
-	[Bio] nvarchar(max) NULL
+	[Bio] nvarchar(max) NULL,
+	[Gender] nvarchar(255) NULL
 )

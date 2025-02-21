@@ -14,10 +14,4 @@ public partial class tblMatch
     public int? LocationId { get; set; }
 
     public bool? IsActive { get; set; }
-
-    public virtual tblLocation? Location { get; set; }
-
-    public virtual tblPersonProfile? PersonId1Navigation { get; set; }
-
-    public virtual tblPersonProfile? PersonId2Navigation { get; set; }
 }

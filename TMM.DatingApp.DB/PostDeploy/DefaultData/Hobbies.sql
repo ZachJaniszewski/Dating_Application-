@@ -1,5 +1,5 @@
 ﻿BEGIN
-	INSERT INTO tblHobby (Id, Hobby) VALUES
+	INSERT INTO tblHobbies (Id, Hobby) VALUES
 	(1, 'Reading'),
 	(2, 'Cycling'),
 	(3, 'Swimming'),

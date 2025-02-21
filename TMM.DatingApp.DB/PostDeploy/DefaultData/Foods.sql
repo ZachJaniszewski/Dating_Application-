@@ -1,5 +1,5 @@
 ﻿BEGIN
-	INSERT INTO tblFood (Id, Food) VALUES
+	INSERT INTO tblFoods (Id, Food) VALUES
 	(1, 'Pizza'),
 	(2, 'Burgers'),
 	(3, 'Sushi'),

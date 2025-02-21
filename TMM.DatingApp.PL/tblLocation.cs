@@ -18,6 +18,4 @@ public partial class tblLocation
     public string? Phone { get; set; }
 
     public int? Rating { get; set; }
-
-    public virtual ICollection<tblMatch> tblMatches { get; set; } = new List<tblMatch>();
 }

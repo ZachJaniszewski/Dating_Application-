@@ -9,7 +9,6 @@ Post-Deployment Script Template
                SELECT * FROM [$(TableName)]					
 --------------------------------------------------------------------------------------
 */
-:r .\DefaultData\Users.sql
 :r .\DefaultData\Foods.sql
 :r .\DefaultData\Hobbies.sql
 :r .\DefaultData\Interests.sql

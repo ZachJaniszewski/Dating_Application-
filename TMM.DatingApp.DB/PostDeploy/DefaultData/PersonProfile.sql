@@ -1,5 +1,5 @@
 ﻿BEGIN
-	INSERT INTO tblPersonProfile (Id, UserId, FirstName, LastName, ProfilePicture, Email, Bio)
+	INSERT INTO tblPersonProfiles (Id, UserId, FirstName, LastName, ProfilePicture, Email, Bio)
 	VALUES 
 	(1, 1, 'Steven', 'Jirschele', 'picture.png', '300076578@fvtc.edu', 'Bio'),
 	(2, 2, 'Mikayla', 'Peach', 'picture.png', 'mikayla.peach4538@fvtc.edu', 'Bio'),

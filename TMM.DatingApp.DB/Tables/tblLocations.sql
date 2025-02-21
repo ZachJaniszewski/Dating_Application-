@@ -1,4 +1,4 @@
-﻿CREATE TABLE [dbo].[tblLocation]
+﻿CREATE TABLE [dbo].[tblLocations]
 (
 	[Id] INT NOT NULL PRIMARY KEY,
 	[Address] nvarchar(50) NULL,
