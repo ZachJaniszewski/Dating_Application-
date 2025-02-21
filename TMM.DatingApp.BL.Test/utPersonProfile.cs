@@ -39,8 +39,6 @@ namespace TMM.DatingApp.BL.Test
                 Email = "sanderson@gmail.com",
                 Bio = "Love traveling the world"
 
-
-
             };
 
             int results = PersonProfileManager.Insert(profile, true);
