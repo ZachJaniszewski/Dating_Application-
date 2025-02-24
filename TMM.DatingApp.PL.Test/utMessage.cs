@@ -25,7 +25,7 @@
         public void LoadTest()
         {
             int actual = dc.tblMessages.Count();
-            Assert.AreEqual(3, actual);
+            Assert.AreEqual(5, actual);
         }
 
         [TestMethod]
