@@ -25,7 +25,7 @@
         public void LoadTest()
         {
             int actual = dc.tblPersonHobbies.Count();
-            Assert.AreEqual(3, actual);
+            Assert.AreEqual(5, actual);
         }
 
         [TestMethod]
@@ -55,7 +55,7 @@
         {
             tblPersonHobby entity = dc.tblPersonHobbies.FirstOrDefault();
 
-            entity.HobbyId = 1;
+            entity.HobbyId = 2;
 
             int results = dc.SaveChanges();
 

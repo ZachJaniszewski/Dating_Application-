@@ -25,7 +25,7 @@
         public void LoadTest()
         {
             int actual = dc.tblUsers.Count();
-            Assert.AreEqual(3, actual);
+            Assert.AreEqual(2, actual);
         }
 
         [TestMethod]

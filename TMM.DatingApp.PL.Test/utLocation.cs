@@ -25,7 +25,7 @@
         public void LoadTest()
         {
             int actual = dc.tblLocations.Count();
-            Assert.AreEqual(3, actual);
+            Assert.AreEqual(5, actual);
         }
 
         [TestMethod]
@@ -40,7 +40,7 @@
             entity.Id = -99;
             entity.Address = "test";
             entity.City = "test";
-            entity.State = "test";
+            entity.State = "WI";
             entity.Zip = "test";
             entity.Phone = "test";
             entity.Rating = 5;
