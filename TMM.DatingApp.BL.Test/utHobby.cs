@@ -52,7 +52,7 @@ namespace TMM.DatingApp.BL.Test
         public void DeleteTest()
         {
             int results = HobbyManager.Delete(3, true);
-            Assert.AreEqual(0, results);
+            Assert.AreEqual(1, results);
         }
 
         [TestMethod]
