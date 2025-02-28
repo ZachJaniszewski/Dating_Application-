@@ -1,12 +1,25 @@
 ﻿@model TMM.DatingApp.BL.Models.User
 
 @{
-    ViewData["Title"] = "Create";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Create Account";
+    ViewData["PageCss"] = "forms.css";
 }
-<h3>Create Your Username and Password</h3>
-<div class="row">
-    <div class="col-md-4">
+
+
+<div class="container-fluid vh-100">
+    <div class="row h-100">
+
+        <!-- Left Side - Image -->
+        <div class="col-md-6 d-none d-md-block p-0">
+            <img src="~/images/signup-page.jpg" class="img-fluid auth-image" alt="Sign Up">
+        </div>
+
+        <!-- Right Side - Sign-Up Form -->
+        <div class="col-md-6 d-flex align-items-center justify-content-center">
+            <div class="auth-content">
+                <h2 class="mb-4">Create Your Account</h2>
+                <p>Join MatchMaking and find your perfect match.</p>
+
         <p id="error_message"></p>
         <form id="myForm" onsubmit="return false;">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
@@ -30,6 +43,11 @@
                 <input type="submit" class="btn btn-primary" />
             </div>
         </form>
+
+                <div class="mt-3">
+                    <p>Already have an account? <a asp-action="Login">Log in</a></p>
+                </div>
+
         <script>
             document.getElementById('myForm').addEventListener('submit', function (event) {
                 // Get the values of the input fields
