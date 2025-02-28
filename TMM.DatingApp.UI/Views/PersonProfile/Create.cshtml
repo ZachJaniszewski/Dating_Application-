@@ -1,4 +1,4 @@
-﻿@model TMM.DatingApp.BL.Models.PersonProfile
+﻿@model TMM.DatingApp.UI.ViewModels.PersonProfileViewModel
 
 @{
     ViewData["Title"] = "Create";
@@ -10,14 +10,14 @@
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="form-group">
-                <label asp-for="FirstName" class="control-label"></label>
-                <input asp-for="FirstName" class="form-control" />
-                <span asp-validation-for="FirstName" class="text-danger"></span>
+                <label asp-for="PersonProfile.FirstName" class="control-label"></label>
+                <input asp-for="PersonProfile.FirstName" class="form-control" />
+                <span asp-validation-for="PersonProfile.FirstName" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="LastName" class="control-label"></label>
-                <input asp-for="LastName" class="form-control" />
-                <span asp-validation-for="LastName" class="text-danger"></span>
+                <label asp-for="PersonProfile.LastName" class="control-label"></label>
+                <input asp-for="PersonProfile.LastName" class="form-control" />
+                <span asp-validation-for="PersonProfile.LastName" class="text-danger"></span>
             </div>
             <!--
             <div class="form-group">
@@ -27,14 +27,41 @@
             </div>
             -->
             <div class="form-group">
-                <label asp-for="Email" class="control-label"></label>
-                <input asp-for="Email" class="form-control" />
-                <span asp-validation-for="Email" class="text-danger"></span>
+                <label asp-for="PersonProfile.Email" class="control-label"></label>
+                <input asp-for="PersonProfile.Email" class="form-control" />
+                <span asp-validation-for="PersonProfile.Email" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Bio" class="control-label"></label>
-                <input asp-for="Bio" class="form-control" />
-                <span asp-validation-for="Bio" class="text-danger"></span>
+                <label asp-for="PersonProfile.Bio" class="control-label"></label>
+                <input asp-for="PersonProfile.Bio" class="form-control" />
+                <span asp-validation-for="PersonProfile.Bio" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FoodList" class="control-label"></label>
+                <select asp-for="FoodIds"
+                        class="form-control"
+                        multiple
+                        asp-items=@(new MultiSelectList(Model.FoodList, "Id", "Name"))>
+                </select>
+                <span asp-validation-for="FoodList" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="InterestList" class="control-label"></label>
+                <select asp-for="InterestIds"
+                        class="form-control"
+                        multiple
+                        asp-items="@(new MultiSelectList(Model.InterestList, "Id", "Name"))">
+                </select>
+                <span asp-validation-for="InterestList" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="HobbyList" class="control-label"></label>
+                <select asp-for="HobbyIds"
+                        class="form-control"
+                        multiple
+                        asp-items="@(new MultiSelectList(Model.HobbyList, "Id", "Name"))">
+                </select>
+                <span asp-validation-for="HobbyList" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <input type="submit" value="Create" class="btn btn-primary" />

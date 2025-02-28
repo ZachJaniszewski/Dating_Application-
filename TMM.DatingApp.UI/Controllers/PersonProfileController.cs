@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 using System.Security.Principal;
 using TMM.DatingApp.BL;
 using TMM.DatingApp.BL.Models;
+using TMM.DatingApp.UI.Extension;
+using TMM.DatingApp.UI.ViewModels;
 
 namespace TMM.DatingApp.UI.Controllers
 {
@@ -14,26 +16,58 @@ namespace TMM.DatingApp.UI.Controllers
         //    return View();
         //}
 
-        //// GET: PersonProfileController/Details/5
-        //public ActionResult Details(int id)
-        //{
-        //    return View();
-        //}
+        // GET: PersonProfileController/Details/5
+        public ActionResult Details(int id)
+        {
+            PersonProfile entity = PersonProfileManager.LoadById(id);
+            return View(entity);
+        }
 
         // GET: PersonProfileController/Create
         public ActionResult Create()
         {
-            return View();
+            PersonProfileViewModel personProfileVM = new PersonProfileViewModel();
+            personProfileVM.PersonProfile = new PersonProfile();
+            personProfileVM.FoodList = FoodManager.Load();
+            personProfileVM.InterestList = InterestManager.Load();
+            personProfileVM.HobbyList = HobbyManager.Load();
+
+            return View(personProfileVM);
         }
 
         // POST: PersonProfileController/Create
         [HttpPost]
-        public IActionResult Create(PersonProfile profile)
+        public IActionResult Create(PersonProfileViewModel personProfileViewModel, bool rollback = false)
         {
             try
             {
-                profile.UserId = UserManager.Load().Last().Id;
-                int results = PersonProfileManager.Insert(profile);
+                var newUser = UserManager.Load().Last();
+
+                personProfileViewModel.PersonProfile.UserId = newUser.Id;
+
+                int id = PersonProfileManager.Load().Count + 1;
+
+                if (newUser != null)
+                {
+                    SetUser(newUser);
+                }
+
+                if (personProfileViewModel.FoodIds != null)
+                {
+                    personProfileViewModel.FoodIds.ToList().ForEach(food => PersonFoodManager.Insert(new PersonFood{ PersonId = id, FoodId = food}, false));
+                }
+
+                if (personProfileViewModel.InterestIds != null)
+                {
+                    personProfileViewModel.InterestIds.ToList().ForEach(interest => PersonInterestManager.Insert(new PersonInterest { PersonId = id, InterestId = interest }, false));
+                }
+
+                if (personProfileViewModel.HobbyIds != null)
+                {
+                    personProfileViewModel.HobbyIds.ToList().ForEach(hobby => PersonHobbyManager.Insert(new PersonHobby { PersonId = id, HobbyId = hobby }, false));
+                }
+
+                int results = PersonProfileManager.Insert(personProfileViewModel.PersonProfile);
 
                 if (results != 0)
                 {
@@ -91,6 +125,26 @@ namespace TMM.DatingApp.UI.Controllers
             catch
             {
                 return View();
+            }
+        }
+
+        private void SetUser(User user)
+        {
+            /* TODO: If displaying a "Welcome _____" message in the navbar, 
+                 * decide whether to display UserName or the Person's name.
+                 * We can keep the UserName to have in session, but also have a similar method in PersonProfile.
+                 * We probably should "Welcome" user with their name instead of their UserName.
+                 */
+            HttpContext.Session.SetObject("user", user);
+
+            if (user != null)
+            {
+                HttpContext.Session.SetObject("username", "Welcome, " + user.UserName);
+                //HttpContext.Session.SetObject("username", user.UserName);
+            }
+            else
+            {
+                HttpContext.Session.SetObject("username", string.Empty);
             }
         }
     }

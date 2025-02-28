@@ -182,7 +182,10 @@ namespace TMM.DatingApp.BL
                             ProfilePicture = entity.ProfilePicture,
                             Email = entity.Email,
                             Bio = entity.Bio,
-                            Gender = entity.Gender
+                            Gender = entity.Gender,
+                            Foods = FoodManager.Load(),
+                            Interests = InterestManager.Load(),
+                            Hobbies = HobbyManager.Load()
                         };
                     }
                     else

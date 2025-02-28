@@ -139,34 +139,31 @@ namespace TMM.DatingApp.BL
             }
         }
 
-        public static List<PersonHobby> Load()
+        public static List<PersonHobby> Load(int? personId = null, int? id = null)
         {
             try
             {
+                if (personId != null && id != null) { throw new Exception("Both personid and id are not allowed."); }
                 List<PersonHobby> list = new List<PersonHobby>();
 
                 using (MatchMakerEntities dc = new MatchMakerEntities())
                 {
-                    (from ph in dc.tblPersonHobbies
+                    (from pi in dc.tblPersonHobbies
+                     where (pi.PersonId == personId || personId == null) && (pi.Id == id || id == null)
                      select new
                      {
-                         ph.Id,
-                         ph.PersonId,
-                         ph.HobbyId
-                     
-
+                         pi.Id,
+                         pi.PersonId,
+                         pi.HobbyId
                      })
                      .ToList()
-                     .ForEach(personHobby => list.Add(new PersonHobby
-                     {
-                         Id = personHobby.Id,
-                         PersonId = personHobby.PersonId ?? 0,
-                         HobbyId = personHobby.HobbyId ?? 0
-
-                     }));
-
+                    .ForEach(personHobby => list.Add(new PersonHobby
+                    {
+                        Id = personHobby.Id,
+                        PersonId = personHobby.PersonId ?? 0,
+                        HobbyId = personHobby.HobbyId ?? 0
+                    }));
                 }
-
                 return list;
             }
             catch (Exception)
@@ -174,44 +171,6 @@ namespace TMM.DatingApp.BL
 
                 throw;
             }
-
-
         }
-
-        public static List<PersonHobby> LoadByPersonId(int personId)
-        {
-            try
-            {
-                List<PersonHobby> list = new List<PersonHobby>();
-
-                using (MatchMakerEntities dc = new MatchMakerEntities())
-                {
-                    (from ph in dc.tblPersonHobbies
-                     where ph.PersonId == personId
-                     select new
-                     {
-                         ph.Id,
-                         ph.PersonId,
-                         ph.HobbyId
-                     })
-                     .ToList()
-                     .ForEach(personHobby => list.Add(new PersonHobby
-                     {
-                         Id = personHobby.Id,
-                         PersonId = personHobby.PersonId ?? 0,
-                         HobbyId = personHobby.HobbyId ?? 0
-                     }));
-                }
-
-                return list;
-            }
-            catch (Exception)
-            {
-                throw;
-            }
-        }
-
-
     }
-
 }
