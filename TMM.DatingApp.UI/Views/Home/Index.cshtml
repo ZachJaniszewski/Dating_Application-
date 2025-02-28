@@ -1,4 +1,4 @@
-﻿@{
+﻿@* @{
     ViewData["Title"] = "Home Page";
 }
 @inject IHttpContextAccessor HttpContextAccessor
@@ -24,6 +24,46 @@
                 <h1 class="main-title">Welcome to the <span class="highlight">MatchMaking</span> Dating App</h1>
             </div>
         }
-   
+} *@
 
+
+@{
+    ViewData["Title"] = "Home Page";
+    ViewData["PageCss"] = "forms.css";
 }
+
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    TMM.DatingApp.BL.UserManager.Seed();
+    var username = HttpContextAccessor.HttpContext?.Session.GetString("username");
+}
+
+<div class="container-fluid vh-100">
+    <div class="row h-100">
+
+        <!-- Left Side - Image -->
+        <div class="col-md-6 d-none d-md-block p-0">
+            <img src="~/images/homepage-image.jpg" class="img-fluid auth-image" alt="MatchMaking Dating App">
+        </div>
+
+        <!-- Right Side - Content -->
+        <div class="col-md-6 d-flex align-items-center justify-content-center">
+            <div class="auth-content">
+                @if (string.IsNullOrEmpty(username))
+                {
+                    <h2 class="mb-4">Welcome to <span class="highlight">MatchMaking</span></h2>
+                    <p>Find meaningful connections with ease.</p>
+
+                    <a class="btn btn-primary me-2" asp-area="" asp-controller="User" asp-action="Login">Login</a>
+                    <a class="btn btn-outline-primary" asp-area="" asp-controller="User" asp-action="Create">Sign Up</a>
+                }
+                else
+                {
+                    <h1 class="main-title">Welcome to the <span class="highlight">MatchMaking</span> Dating App</h1>
+                }
+            </div>
+        </div>
+
+    </div>
+</div>
