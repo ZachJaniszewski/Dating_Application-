@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using TMM.DatingApp.BL.Models;
 using Microsoft.EntityFrameworkCore.Storage;
 using TMM.DatingApp.PL;
+using System.Threading.Tasks.Dataflow;
 
 namespace TMM.DatingApp.BL
 {
@@ -30,7 +31,7 @@ namespace TMM.DatingApp.BL
 
                 int results = Insert(match, rollback);
 
-                id = match.id;
+                id = match.Id;
 
                 return results;
 
@@ -58,7 +59,7 @@ namespace TMM.DatingApp.BL
                     entity.LocationId = match.LocationId;
                     entity.IsActive = match.IsActive;
 
-                    match.id = entity.Id;
+                    match.Id = entity.Id;
                     dc.tblMatches.Add(entity);
                     results = dc.SaveChanges();
 
@@ -160,7 +161,7 @@ namespace TMM.DatingApp.BL
                     {
                         return new Match
                         {
-                            id = entity.Id,
+                            Id = entity.Id,
                             PersonId1 = entity.PersonId1 ?? 0,
                             PersonId2 = entity.PersonId2 ?? 0,
                             LocationId = entity.LocationId ?? 0,
@@ -184,7 +185,7 @@ namespace TMM.DatingApp.BL
             }
         }
 
-        public static List<Match> Load()
+        public static List<Match> Load(int? personId = null)
         {
             try
             {
@@ -193,23 +194,27 @@ namespace TMM.DatingApp.BL
                 using (MatchMakerEntities dc = new MatchMakerEntities())
                 {
                     (from m in dc.tblMatches
+                     join pp1 in dc.tblPersonProfiles on m.PersonId1 equals pp1.Id
+                     join pp2 in dc.tblPersonProfiles on m.PersonId2 equals pp2.Id
+                     join l in dc.tblLocations on m.LocationId equals l.Id
+                     where m.PersonId1 == personId || m.PersonId2 == personId || personId == null
                      select new
                      {
                          m.Id,
                          m.PersonId1,
                          m.PersonId2,
                          m.LocationId,
-                         m.IsActive,
-
+                         m.IsActive
                      })
                      .ToList()
                      .ForEach(match => list.Add(new Match
                      {
-                         id = match.Id,
+                         Id = match.Id,
                          PersonId1 = match.PersonId1 ?? 0,
                          PersonId2 = match.PersonId2 ?? 0,
                          LocationId = match.LocationId ?? 0,
-                         IsActive = match.IsActive ?? false
+                         IsActive = match.IsActive ?? false,
+                         Person1 = PersonProfileManager.LoadById(match.PersonId1)
                      }));
 
                 }

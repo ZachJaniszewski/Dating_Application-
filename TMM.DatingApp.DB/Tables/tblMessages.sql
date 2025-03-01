@@ -1,9 +1,9 @@
 ﻿CREATE TABLE [dbo].[tblMessages]
 (
 	[Id] INT NOT NULL PRIMARY KEY,
-	[MatchId] int NULL,
-	[SenderId] int NULL,
-	[Message] nvarchar(255) NULL,
-	[IsRead] bit NULL,
-	[DateSent] DateTime NULL
+	[MatchId] int not null,
+	[SenderId] int not null,
+	[Message] nvarchar(255) not null,
+	[IsRead] bit not null,
+	[DateSent] DateTime not null
 )
