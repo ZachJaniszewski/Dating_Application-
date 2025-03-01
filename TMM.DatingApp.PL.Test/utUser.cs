@@ -1,4 +1,6 @@
-﻿namespace TMM.DatingApp.PL.Test
+﻿using TMM.DatingApp.BL;
+
+namespace TMM.DatingApp.PL.Test
 {
     [TestClass]
     public class utUser
@@ -9,6 +11,7 @@
         [TestInitialize]
         public void Initialize()
         {
+            UserManager.Seed();
             dc = new MatchMakerEntities();
             transaction = dc.Database.BeginTransaction();
         }

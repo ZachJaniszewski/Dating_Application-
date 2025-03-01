@@ -15,6 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\TMM.DatingApp.BL\TMM.DatingApp.BL.csproj" />
     <ProjectReference Include="..\TMM.DatingApp.PL\TMM.DatingApp.PL.csproj" />
   </ItemGroup>
 
