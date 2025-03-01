@@ -64,6 +64,14 @@
                 <span asp-validation-for="HobbyList" class="text-danger"></span>
             </div>
             <div class="form-group">
+                <label class="control-label">Gender</label>
+                <select class="form-control" asp-for="PersonProfile.Gender" asp-items="@(new List<SelectListItem> {
+                    new SelectListItem { Value = "Male", Text = "Male" },
+                    new SelectListItem { Value = "Female", Text = "Female" }
+                })"></select>
+                <span asp-validation-for="PersonProfile" class="text-danger"></span>
+            </div>
+            <div class="form-group">
                 <input type="submit" value="Create" class="btn btn-primary" />
             </div>
         </form>
@@ -75,5 +83,7 @@
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

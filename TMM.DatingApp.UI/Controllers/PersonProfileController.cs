@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.CodeAnalysis.CSharp;
 using System.Security.Principal;
 using TMM.DatingApp.BL;
 using TMM.DatingApp.BL.Models;
@@ -19,7 +20,29 @@ namespace TMM.DatingApp.UI.Controllers
         // GET: PersonProfileController/Details/5
         public ActionResult Details(int id)
         {
-            PersonProfile entity = PersonProfileManager.LoadById(id);
+            // Find the current profile
+            var entity = PersonProfileManager.LoadById(id);
+
+            // Find the associated food, interest, and hobby ids
+            List<PersonFood> foodIds = PersonFoodManager.Load(id);
+            List<PersonInterest> interestIds = PersonInterestManager.Load(id);
+            List<PersonHobby> hobbyIds = PersonHobbyManager.Load(id);
+
+            // Create empty lists for foods, interests, and hobbies objects
+            List<Food> foods = new List<Food>();
+            List<Interest> interests = new List<Interest>();
+            List<Hobby> hobbies = new List<Hobby>();
+
+            // Load the associated food, interest, and hobby objects
+            foreach (var foodId in foodIds) { foods.Add(FoodManager.LoadById(foodId.FoodId)); }
+            foreach (var interestId in interestIds) { interests.Add(InterestManager.LoadById(interestId.InterestId)); }
+            foreach (var hobbyId in hobbyIds) { hobbies.Add(HobbyManager.LoadById(hobbyId.HobbyId)); }
+
+            // Set the foods, interests, and hobbies objects to the entity
+            entity.Foods = foods;
+            entity.Interests = interests;
+            entity.Hobbies = hobbies;
+
             return View(entity);
         }
 
@@ -54,7 +77,7 @@ namespace TMM.DatingApp.UI.Controllers
 
                 if (personProfileViewModel.FoodIds != null)
                 {
-                    personProfileViewModel.FoodIds.ToList().ForEach(food => PersonFoodManager.Insert(new PersonFood{ PersonId = id, FoodId = food}, false));
+                    personProfileViewModel.FoodIds.ToList().ForEach(food => PersonFoodManager.Insert(new PersonFood { PersonId = id, FoodId = food }, false));
                 }
 
                 if (personProfileViewModel.InterestIds != null)

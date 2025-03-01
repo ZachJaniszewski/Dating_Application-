@@ -182,10 +182,7 @@ namespace TMM.DatingApp.BL
                             ProfilePicture = entity.ProfilePicture,
                             Email = entity.Email,
                             Bio = entity.Bio,
-                            Gender = entity.Gender,
-                            Foods = FoodManager.Load(),
-                            Interests = InterestManager.Load(),
-                            Hobbies = HobbyManager.Load()
+                            Gender = entity.Gender
                         };
                     }
                     else
@@ -236,6 +233,42 @@ namespace TMM.DatingApp.BL
                 }
 
                 return list;
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+        }
+
+        public static PersonProfile LoadByUserId(int userId)
+        {
+            try
+            {
+                using (MatchMakerEntities dc = new MatchMakerEntities())
+                {
+                    tblPersonProfile entity = dc.tblPersonProfiles.FirstOrDefault(p => p.UserId == userId);
+
+                    if (entity != null)
+                    {
+                        return new PersonProfile
+                        {
+                            Id = entity.Id,
+                            FirstName = entity.FirstName,
+                            LastName = entity.LastName,
+                            UserId = entity.UserId ?? 0,
+                            ProfilePicture = entity.ProfilePicture,
+                            Email = entity.Email,
+                            Bio = entity.Bio,
+                            Gender = entity.Gender
+                        };
+                    }
+                    else
+                    {
+                        throw new Exception();
+                    }
+                }
+
             }
             catch (Exception)
             {

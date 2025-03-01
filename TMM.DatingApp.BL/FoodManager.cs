@@ -184,8 +184,6 @@ namespace TMM.DatingApp.BL
                      {
                          f.Id,
                          f.Food
-
-
                      })
                     .ToList()
                      .ForEach(food => list.Add(new Food
@@ -203,12 +201,7 @@ namespace TMM.DatingApp.BL
 
                 throw;
             }
-
-
         }
-
-
-
     }
 
 }
