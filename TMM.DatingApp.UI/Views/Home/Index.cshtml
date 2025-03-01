@@ -7,7 +7,7 @@
 
 @{
     TMM.DatingApp.BL.UserManager.Seed();
-    var username = HttpContextAccessor.HttpContext?.Session.GetString("username");
+    var user = HttpContextAccessor.HttpContext?.Session.GetString("username");
 }
 
 <div class="container-fluid vh-100">
@@ -21,7 +21,7 @@
         <!-- Right Side - Content -->
         <div class="col-md-6 d-flex align-items-center justify-content-center">
             <div class="auth-content">
-                @if (string.IsNullOrEmpty(username))
+                @if (string.IsNullOrEmpty(user))
                 {
                     <h2 class="mb-4">Welcome to <span class="highlight">MatchMaking</span></h2>
                     <p>Find meaningful connections with ease.</p>
