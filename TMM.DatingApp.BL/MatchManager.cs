@@ -1,12 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Microsoft.EntityFrameworkCore.Storage;
 using TMM.DatingApp.BL.Models;
-using Microsoft.EntityFrameworkCore.Storage;
-using TMM.DatingApp.PL;
-using System.Threading.Tasks.Dataflow;
 
 namespace TMM.DatingApp.BL
 {
@@ -214,7 +207,9 @@ namespace TMM.DatingApp.BL
                          PersonId2 = match.PersonId2,
                          LocationId = match.LocationId,
                          IsActive = match.IsActive,
-                        //Person1 = PersonProfileManager.LoadById(match.PersonId1)
+                         Person1 = PersonProfileManager.LoadById(match.PersonId1),
+                         Person2 = PersonProfileManager.LoadById(match.PersonId2),
+                         PersonLocation = LocationManager.LoadById(match.LocationId)
                      }));
 
                 }
