@@ -42,3 +42,47 @@ body {
 .btn {
     justify-content: center;
 }
+
+.navbar-logo img {
+    width: 236px;
+}
+
+.profile-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px;
+    border-color: lightgray;
+    object-fit: cover;
+    margin-right: 8px;
+    transition: 0.3s;
+}
+
+.username {
+    font-weight: 600;
+    color: #333;
+    transition: 0.3s;
+}
+
+.profile-dropdown:hover .profile-img {
+    transform: scale(1.1);
+}
+
+.profile-dropdown:hover .username {
+    color: #ff5a79;
+}
+
+.dropdown-menu {
+    min-width: 250px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.dropdown-item:hover {
+    background-color: #ff5a79;
+    color: white;
+}
+
+.dropdown hr {
+    background-color: transparent;
+}
