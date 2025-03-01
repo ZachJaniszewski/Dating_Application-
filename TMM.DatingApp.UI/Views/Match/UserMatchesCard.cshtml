@@ -1,0 +1,51 @@
+﻿@using TMM.DatingApp.UI.Extension;
+@model IEnumerable<TMM.DatingApp.BL.Models.Match>
+
+@{
+    ViewData["Title"] = "Movie List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    @inject IHttpContextAccessor HttpContextAccessor
+
+    @{
+        //Grabbing the user's profile so it is not shown
+        var username = HttpContextAccessor.HttpContext?.Session.GetString("username");
+        // try
+        // {
+        //     int userId = UserManager.Load().First(u => u.UserName == username).Id;
+
+
+        //     int personId = PersonProfileManager.Load().First(p => p.UserId == userId).Id;
+        // }
+        // catch (Exception)
+        // {
+            
+        //     throw;
+        // }
+    }
+    @foreach (var item in Model)
+    {
+        <div class="card">
+            <div class="card-header rounded-top ">
+                <h4 class="card-title-border"><strong>@Html.DisplayFor(modelItem => item.Person1FullName)</strong></h4>
+
+            </div>
+            <div class="card-body card-text">
+                 <div class="card-left">
+                   <img class="card-img-m"
+                         src="/images/default_profile_pic.png" />
+                </div> 
+                <p class="card-right">
+                    <strong>Gender:</strong> @Html.DisplayFor(modelItem => item.Person1.Gender) <br />@* 
+                    <strong>Age:</strong> <em>$@Html.DisplayFor(modelItem => item.Person1.Age)</em> <br />  *@
+                </p>
+            </div>
+            <div class="card-footer">
+                <a class="btn btn-sm btn-primary" asp-route-id="@item.Id" asp-action="Details">Details</a>
+
+            </div>
+        </div>
+    }
+</div>

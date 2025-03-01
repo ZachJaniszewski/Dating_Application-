@@ -197,8 +197,13 @@ namespace TMM.DatingApp.BL
                          m.PersonId1,
                          m.PersonId2,
                          m.LocationId,
-                         m.IsActive
+                         m.IsActive,
+                         Person1FullName = pp1.FirstName + " " + pp1.LastName,
+                         Person2FullName = pp2.FirstName + " " + pp2.LastName,
+                         Person1Gender = pp1.Gender,
+                         Person2Gender = pp2.Gender
                      })
+                     .Distinct()
                      .ToList()
                      .ForEach(match => list.Add(new Match
                      {
@@ -209,7 +214,11 @@ namespace TMM.DatingApp.BL
                          IsActive = match.IsActive,
                          Person1 = PersonProfileManager.LoadById(match.PersonId1),
                          Person2 = PersonProfileManager.LoadById(match.PersonId2),
-                         PersonLocation = LocationManager.LoadById(match.LocationId)
+                         PersonLocation = LocationManager.LoadById(match.LocationId),
+                         Person1FullName = match.Person1FullName,
+                         Person2FullName = match.Person2FullName,
+                         Person1Gender = match.Person1Gender,
+                         Person2Gender = match.Person2Gender
                      }));
 
                 }

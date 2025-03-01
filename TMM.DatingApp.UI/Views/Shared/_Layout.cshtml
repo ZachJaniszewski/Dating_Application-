@@ -22,7 +22,7 @@
                 </a>
 
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+                aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
@@ -34,6 +34,15 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
+                        @{
+                            var username = HttpContextAccessor.HttpContext?.Session.GetString("username");
+                            if (username != null && username != string.Empty) {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Match" asp-action="Index">View Your Matches</a>
+                                </li>
+                            }
+                        }
+                        
                     </ul>
 
 
@@ -41,7 +50,7 @@
                         <li class="nav-item">
                             @{
                                 TMM.DatingApp.BL.UserManager.Seed();
-                                var username = HttpContextAccessor.HttpContext?.Session.GetString("username");
+                                username = HttpContextAccessor.HttpContext?.Session.GetString("username");
                                 if (username != null && username != string.Empty)
                                 {
                                     username = username.Replace("\"", "");

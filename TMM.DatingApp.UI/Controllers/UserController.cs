@@ -1,11 +1,4 @@
-﻿using TMM.DatingApp.BL;
-using TMM.DatingApp.UI.Extension;
-using TMM.DatingApp.BL.Models;
-using Microsoft.AspNetCore.Http.Extensions;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Identity;
-
-namespace TMM.DatingApp.UI.Controllers
+﻿namespace TMM.DatingApp.UI.Controllers
 {
     //Editing and Deleting capabilities not yet added. 
     public class UserController : Controller
