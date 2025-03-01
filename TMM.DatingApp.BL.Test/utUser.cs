@@ -12,8 +12,8 @@ namespace TMM.DatingApp.BL.Test
     [TestClass]
     public class utUser
     {
-
-        public void Seed()
+        [ClassInitialize]
+        public static void ClassInit(TestContext context)
         {
             UserManager.Seed();
         }
@@ -21,9 +21,7 @@ namespace TMM.DatingApp.BL.Test
         [TestMethod]
         public void LoginSucessfulTest()
         {
-            Seed();
-            Assert.IsTrue(UserManager.Login(new User { UserName = "test1", Password = "passwordtest1" }));
-            Assert.IsTrue(UserManager.Login(new User { UserName = "test2", Password = "passwordtest2" }));
+            Assert.IsTrue(UserManager.Login(new User { UserName = "Test", Password = "Test" }));
         }
 
         [TestMethod]
@@ -42,9 +40,8 @@ namespace TMM.DatingApp.BL.Test
         [TestMethod]
         public void LoadTest()
         {
-            Seed();
             List<User> users = UserManager.Load();
-            var userExists = users.Any(u => u.UserName == "test1");
+            var userExists = users.Any(u => u.UserName == "Test");
             Assert.IsTrue(userExists);
         }
 
@@ -55,7 +52,6 @@ namespace TMM.DatingApp.BL.Test
         {
             try
             {
-                Seed();
                 Assert.IsFalse(UserManager.Login(new User { UserName = "", Password = "maple" }));
             }
             catch (LoginFailureException)
@@ -72,8 +68,7 @@ namespace TMM.DatingApp.BL.Test
         {
             try
             {
-                Seed();
-                Assert.IsFalse(UserManager.Login(new User { UserName = "test1", Password = "wrongpass" }));
+                Assert.IsFalse(UserManager.Login(new User { UserName = "Test", Password = "wrongpass" }));
             }
             catch (LoginFailureException)
             {
@@ -89,8 +84,7 @@ namespace TMM.DatingApp.BL.Test
         {
             try
             {
-                Seed();
-                Assert.IsFalse(UserManager.Login(new User { UserName = "nouser", Password = "passwordtest1" }));
+                Assert.IsFalse(UserManager.Login(new User { UserName = "nouser", Password = "Test" }));
             }
             catch (LoginFailureException)
             {
@@ -106,8 +100,7 @@ namespace TMM.DatingApp.BL.Test
         {
             try
             {
-                Seed();
-                Assert.IsFalse(UserManager.Login(new User { UserName = "test1", Password = "" }));
+                Assert.IsFalse(UserManager.Login(new User { UserName = "Test", Password = "" }));
             }
             catch (LoginFailureException)
             {

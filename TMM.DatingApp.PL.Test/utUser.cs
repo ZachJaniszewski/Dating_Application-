@@ -28,7 +28,7 @@ namespace TMM.DatingApp.PL.Test
         public void LoadTest()
         {
             int actual = dc.tblUsers.Count();
-            Assert.AreEqual(2, actual);
+            Assert.AreEqual(6, actual);
         }
 
         [TestMethod]
@@ -41,8 +41,8 @@ namespace TMM.DatingApp.PL.Test
 
             // Set the values
             entity.Id = -99;
-            entity.UserName = "test";
-            entity.Password = "test";
+            entity.UserName = "test1";
+            entity.Password = "test1";
 
             // Add the entity to the table
             dc.tblUsers.Add(entity);
