@@ -104,91 +104,17 @@ namespace TMM.DatingApp.BL
             }
         }
 
-        public static PersonInterest LoadById(int id)
-        {
-
-            try
-            {
-                using (MatchMakerEntities dc = new MatchMakerEntities())
-                {
-                    tblPersonInterest entity = dc.tblPersonInterests.FirstOrDefault(pi => pi.Id == id);
-
-                    if (entity != null)
-                    {
-                        return new PersonInterest
-                        {
-                            Id = entity.Id,
-                            PersonId = entity.PersonId ?? 0,
-                            InterestId = entity.InterestId ?? 0
-
-
-                        };
-                    }
-                    else
-                    {
-                        throw new Exception();
-                    }
-                }
-
-            }
-            catch (Exception)
-            {
-
-                throw;
-            }
-        }
-
-        public static List<PersonInterest> Load()
+        public static List<PersonInterest> Load(int? personId = null, int? id = null)
         {
             try
             {
+                if (personId != null && id != null) { throw new Exception("Both personid and id are not allowed."); }
                 List<PersonInterest> list = new List<PersonInterest>();
 
                 using (MatchMakerEntities dc = new MatchMakerEntities())
                 {
                     (from pi in dc.tblPersonInterests
-                     select new
-                     {
-                         pi.Id,
-                         pi.PersonId,
-                         pi.InterestId
-
-
-
-                     })
-                     .ToList()
-                     .ForEach(personInterest => list.Add(new PersonInterest
-                     {
-                         Id = personInterest.Id,
-                         PersonId = personInterest.PersonId ?? 0,
-                         InterestId = personInterest.InterestId ?? 0
-
-
-                     }));
-
-                }
-
-                return list;
-            }
-            catch (Exception)
-            {
-
-                throw;
-            }
-
-
-        }
-
-        public static List<PersonInterest> LoadByPersonId(int personId)
-        {
-            try
-            {
-                List<PersonInterest> list = new List<PersonInterest>();
-
-                using (MatchMakerEntities dc = new MatchMakerEntities())
-                {
-                    (from pi in dc.tblPersonInterests
-                     where pi.PersonId == personId
+                     where (pi.PersonId == personId || personId == null) && (pi.Id == id || id == null)
                      select new
                      {
                          pi.Id,
@@ -196,23 +122,21 @@ namespace TMM.DatingApp.BL
                          pi.InterestId
                      })
                      .ToList()
-                     .ForEach(personInterest => list.Add(new PersonInterest
-                     {
-                         Id = personInterest.Id,
-                         PersonId = personInterest.PersonId ?? 0,
-                         InterestId = personInterest.InterestId ?? 0
-                     }));
+                    .ForEach(personInterest => list.Add(new PersonInterest
+                    {
+                        Id = personInterest.Id,
+                        PersonId = personInterest.PersonId ?? 0,
+                        InterestId = personInterest.InterestId ?? 0
+                    }));
                 }
-
                 return list;
             }
             catch (Exception)
             {
+
                 throw;
             }
         }
-
-
     }
 
 }

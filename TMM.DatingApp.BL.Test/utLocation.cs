@@ -52,8 +52,8 @@ namespace TMM.DatingApp.BL.Test
             {
                 Location location = LocationManager.LoadById(3);
             location.Address = "123 Oklahoma Ave";
-                int results = LocationManager.Update(location);
-                Assert.AreEqual(0, results);
+                int results = LocationManager.Update(location, true);
+                Assert.AreNotEqual(0, results);
             }
 
             [TestMethod]

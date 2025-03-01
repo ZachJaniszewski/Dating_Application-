@@ -44,8 +44,8 @@ namespace TMM.DatingApp.BL.Test
         {
             Interest interest = InterestManager.LoadById(3);
             interest.Name = "Updated Interest";
-            int results = InterestManager.Update(interest);
-            Assert.AreEqual(0, results);
+            int results = InterestManager.Update(interest, true);
+            Assert.AreNotEqual(0, results);
         }
 
         [TestMethod]

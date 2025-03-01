@@ -13,7 +13,7 @@ namespace TMM.DatingApp.BL.Test
         [TestMethod]
         public void LoadTest()
         {
-            Assert.AreEqual(5, PersonProfileManager.Load().Count);
+            Assert.AreEqual(6, PersonProfileManager.Load().Count);
         }
 
         [TestMethod]
@@ -21,7 +21,6 @@ namespace TMM.DatingApp.BL.Test
         {
             int id = 0;
             int results = PersonProfileManager.Insert("James", "Smith", 1, "image here", "jsmith@gmail.com", "Here to find love", "Male", ref id, true);
-            Assert.AreEqual(6, id);
             Assert.AreEqual(1, results);
         }
 

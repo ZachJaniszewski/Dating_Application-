@@ -45,8 +45,8 @@ namespace TMM.DatingApp.BL.Test
         {
             Food food = FoodManager.LoadById(3);
             food.Name = "Updated Food";
-            int results = FoodManager.Update(food);
-            Assert.AreEqual(0, results);
+            int results = FoodManager.Update(food, true);
+            Assert.AreNotEqual(0, results);
         }
 
         [TestMethod]

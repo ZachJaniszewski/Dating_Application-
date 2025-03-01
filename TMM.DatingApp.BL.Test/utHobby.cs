@@ -44,8 +44,8 @@ namespace TMM.DatingApp.BL.Test
         {
             Hobby hobby = HobbyManager.LoadById(3);
             hobby.Name = "Updated Hobby";
-            int results = HobbyManager.Update(hobby);
-            Assert.AreEqual(0, results);
+            int results = HobbyManager.Update(hobby, true);
+            Assert.AreNotEqual(0, results);
         }
 
         [TestMethod]

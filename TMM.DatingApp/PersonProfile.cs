@@ -16,9 +16,9 @@ namespace TMM.DatingApp.BL.Models
         public string Email { get; set;}
         public string Bio {  get; set;}
         public string Gender { get; set; }
-        public List<Interest> Interests { get; set; }   
-        public List<Hobby> Hobbies { get; set; }
-        public List<Food> Foods { get; set; }
+        public List<Food> Foods { get; set; } = new List<Food>();
+        public List<Interest> Interests { get; set; } = new List<Interest>();
+        public List<Hobby> Hobbies { get; set; } = new List<Hobby>();
         public User User { get; set; }
     }
 }

@@ -99,10 +99,10 @@ namespace TMM.DatingApp.UI.Controllers
                  * We can keep the UserName to have in session, but also have a similar method in PersonProfile.
                  * We probably should "Welcome" user with their name instead of their UserName.
                  */
-            HttpContext.Session.SetObject("user", user);
 
             if (user != null)
             {
+                HttpContext.Session.SetObject("user", user);
                 HttpContext.Session.SetObject("username", "Welcome, " + user.UserName);
                 //HttpContext.Session.SetObject("username", user.UserName);
             }

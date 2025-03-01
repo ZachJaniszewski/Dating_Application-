@@ -44,7 +44,7 @@ namespace TMM.DatingApp.BL.Test
 
         public void LoadByPersonIdTest()
         {
-            List<PersonInterest> interests = PersonInterestManager.LoadByPersonId(1);
+            List<PersonInterest> interests = PersonInterestManager.Load(1);
             Assert.IsTrue(interests.Count > 0);
             Assert.AreEqual(1, interests[0].PersonId);
         }

@@ -240,6 +240,42 @@ namespace TMM.DatingApp.BL
                 throw;
             }
         }
+
+        public static PersonProfile LoadByUserId(int userId)
+        {
+            try
+            {
+                using (MatchMakerEntities dc = new MatchMakerEntities())
+                {
+                    tblPersonProfile entity = dc.tblPersonProfiles.FirstOrDefault(p => p.UserId == userId);
+
+                    if (entity != null)
+                    {
+                        return new PersonProfile
+                        {
+                            Id = entity.Id,
+                            FirstName = entity.FirstName,
+                            LastName = entity.LastName,
+                            UserId = entity.UserId ?? 0,
+                            ProfilePicture = entity.ProfilePicture,
+                            Email = entity.Email,
+                            Bio = entity.Bio,
+                            Gender = entity.Gender
+                        };
+                    }
+                    else
+                    {
+                        throw new Exception();
+                    }
+                }
+
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+        }
     }
 
 }

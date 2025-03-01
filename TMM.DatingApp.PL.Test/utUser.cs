@@ -1,4 +1,6 @@
-﻿namespace TMM.DatingApp.PL.Test
+﻿using TMM.DatingApp.BL;
+
+namespace TMM.DatingApp.PL.Test
 {
     [TestClass]
     public class utUser
@@ -9,6 +11,7 @@
         [TestInitialize]
         public void Initialize()
         {
+            UserManager.Seed();
             dc = new MatchMakerEntities();
             transaction = dc.Database.BeginTransaction();
         }
@@ -25,7 +28,7 @@
         public void LoadTest()
         {
             int actual = dc.tblUsers.Count();
-            Assert.AreEqual(2, actual);
+            Assert.AreEqual(6, actual);
         }
 
         [TestMethod]
@@ -38,8 +41,8 @@
 
             // Set the values
             entity.Id = -99;
-            entity.UserName = "test";
-            entity.Password = "test";
+            entity.UserName = "test1";
+            entity.Password = "test1";
 
             // Add the entity to the table
             dc.tblUsers.Add(entity);

@@ -41,15 +41,12 @@ namespace TMM.DatingApp.BL.Test
         }
 
         [TestMethod]
-
         public void LoadByPersonIdTest()
         {
-            List<PersonFood> interests = PersonFoodManager.LoadByPersonId(1);
+            List<PersonFood> interests = PersonFoodManager.Load(1);
             Assert.IsTrue(interests.Count > 0);
             Assert.AreEqual(1, interests[0].PersonId);
         }
-
-
 
         [TestMethod]
         public void DeleteTest()

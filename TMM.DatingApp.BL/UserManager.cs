@@ -253,15 +253,43 @@ namespace TMM.DatingApp.BL
                 {
                     User user = new User
                     {
-                        UserName = "test1",
-                        Password = "passwordtest1"
+                        UserName = "Test",
+                        Password = "Test"
                     };
                     Insert(user);
 
                     user = new User
                     {
-                       UserName = "test2",
-                       Password = "passwordtest2"
+                        UserName = "StevenJirschele",
+                        Password = "StevenJirschele"
+                    };
+                    Insert(user);
+
+                    user = new User
+                    {
+                       UserName = "MikaylaPeach",
+                       Password = "MikaylaPeach"
+                    };
+                    Insert(user);
+
+                    user = new User
+                    {
+                        UserName = "ZachJaniszewski",
+                        Password = "ZachJaniszewski"
+                    };
+                    Insert(user);
+
+                    user = new User
+                    {
+                        UserName = "DuskoMilanovik",
+                        Password = "DuskoMilanovik"
+                    };
+                    Insert(user);
+
+                    user = new User
+                    {
+                        UserName = "MichaelDessambles",
+                        Password = "MichaelDessambles"
                     };
                     Insert(user);
                 }

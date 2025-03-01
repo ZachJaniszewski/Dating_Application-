@@ -1,4 +1,6 @@
-﻿@inject IHttpContextAccessor HttpContextAccessor
+﻿@using TMM.DatingApp.UI.Extension
+@using TMM.DatingApp.BL.Models
+@inject IHttpContextAccessor HttpContextAccessor
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,7 +24,7 @@
                 </a>
 
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+                aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
@@ -40,19 +42,30 @@
                     <ul class="navbar-nav">
                         <li class="nav-item">
                             @{
+                                var user = HttpContextAccessor.HttpContext?.Session.GetObject<User>("user");
+                                int? personProfileId = null;
+                                if (user != null) personProfileId = TMM.DatingApp.BL.PersonProfileManager.LoadByUserId(user.Id).Id;
+
+                                if (personProfileId != null)
+                                {
+                                <li class="mt-2" style="margin-right: 0.5rem"><a asp-controller="personProfile" asp-action="details" asp-route-id="@personProfileId">Profile</a></li>
+                                }
+                            }
+
+                            @{
                                 TMM.DatingApp.BL.UserManager.Seed();
                                 var username = HttpContextAccessor.HttpContext?.Session.GetString("username");
                                 if (username != null && username != string.Empty)
                                 {
                                     username = username.Replace("\"", "");
-                                <li class="mt-2"><a asp-controller="User" asp-action="Logout">Logout</a></li>
+                                    <li class="mt-2"><a asp-controller="User" asp-action="Logout">Logout</a></li>
 
                                 }
                                 else
                                 {
-                                <li><a asp-controller="User" asp-action="Login">Login</a></li>
+                                    <li><a asp-controller="User" asp-action="Login">Login</a></li>
                                 }
-                            <a class="nav-link text-dark">@username</a>
+                                <a class="nav-link text-dark">@username</a>
                             }
                         </li>
                     </ul>

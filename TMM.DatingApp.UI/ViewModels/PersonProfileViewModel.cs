@@ -1,0 +1,36 @@
+﻿using TMM.DatingApp.BL;
+using TMM.DatingApp.BL.Models;
+
+namespace TMM.DatingApp.UI.ViewModels
+{
+    public class PersonProfileViewModel
+    {
+        public PersonProfile PersonProfile { get; set; }
+
+        public List<Food> FoodList { get; set; } = new List<Food>();
+
+        public List<Interest> InterestList { get; set; } = new List<Interest>();
+
+        public List<Hobby> HobbyList { get; set; } = new List<Hobby>();
+
+        public IEnumerable<int> FoodIds { get; set; }
+        public IEnumerable<int> InterestIds { get; set; }
+        public IEnumerable<int> HobbyIds { get; set; }
+
+        public PersonProfileViewModel()
+        {
+            // New mode
+            FoodList = FoodManager.Load();
+            InterestList = InterestManager.Load();
+            HobbyList = HobbyManager.Load();
+        }
+        public PersonProfileViewModel(int id)
+        {
+            // Edit mode
+            PersonProfile = PersonProfileManager.LoadById(id);
+            FoodIds = PersonProfile.Foods.Select(f => f.Id);
+            InterestIds = PersonProfile.Interests.Select(i => i.Id);
+            HobbyIds = PersonProfile.Hobbies.Select(h => h.Id);
+        }
+    }
+}

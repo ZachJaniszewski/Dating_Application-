@@ -48,8 +48,8 @@ namespace TMM.DatingApp.BL.Test
             Match match = MatchManager.LoadById(3);
             match.IsActive = false;
             match.LocationId = 1;
-            int results = MatchManager.Update(match);
-            Assert.AreEqual(0, results);
+            int results = MatchManager.Update(match, true);
+            Assert.AreNotEqual(0, results);
         }
 
 

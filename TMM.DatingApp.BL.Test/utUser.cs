@@ -8,115 +8,108 @@ using TMM.DatingApp.BL.Models;
 
 namespace TMM.DatingApp.BL.Test
 {
-   
-        [TestClass]
-        public class utUser
+
+    [TestClass]
+    public class utUser
+    {
+        [ClassInitialize]
+        public static void ClassInit(TestContext context)
         {
-            [TestMethod]
-            public void LoginSucessfulTest()
+            UserManager.Seed();
+        }
+
+        [TestMethod]
+        public void LoginSucessfulTest()
+        {
+            Assert.IsTrue(UserManager.Login(new User { UserName = "Test", Password = "Test" }));
+        }
+
+        [TestMethod]
+        public void InsertTest()
+        {
+            User newUser = new User { UserName = "newUser", Password = "password" };
+            int expected = 1;
+
+            int actual = UserManager.Insert(newUser, true);
+
+            Assert.AreEqual(expected, actual);
+
+
+        }
+
+        [TestMethod]
+        public void LoadTest()
+        {
+            List<User> users = UserManager.Load();
+            var userExists = users.Any(u => u.UserName == "Test");
+            Assert.IsTrue(userExists);
+        }
+
+
+
+        [TestMethod]
+        public void LoginFailureNoUserId()
+        {
+            try
             {
-                Seed();
-                Assert.IsTrue(UserManager.Login(new User { UserName = "test1", Password = "passwordtest1" }));
-                Assert.IsTrue(UserManager.Login(new User { UserName = "test2", Password = "passwordtest2" }));
+                Assert.IsFalse(UserManager.Login(new User { UserName = "", Password = "maple" }));
             }
-
-            public void Seed()
+            catch (LoginFailureException)
             {
-                UserManager.Seed();
+                Assert.IsTrue(true);
             }
-
-            [TestMethod]
-            public void InsertTest()
+            catch (Exception ex)
             {
-                User newUser = new User { UserName = "newUser", Password = "password" };
-                int expected = 1;
-
-                int actual = UserManager.Insert(newUser);
-
-                Assert.AreEqual(expected, actual);
-
-
+                Assert.Fail(ex.Message);
             }
-
-            [TestMethod]
-            public void LoadTest()
+        }
+        [TestMethod]
+        public void LoginFailureBadPassword()
+        {
+            try
             {
-                UserManager.DeleteAll();
-                UserManager.Seed();
-                List<User> users = UserManager.Load();
-                var userExists = users.Any(u => u.UserName == "test1");
-                Assert.IsTrue(userExists);
+                Assert.IsFalse(UserManager.Login(new User { UserName = "Test", Password = "wrongpass" }));
             }
-
-
-
-            [TestMethod]
-            public void LoginFailureNoUserId()
+            catch (LoginFailureException)
             {
-                try
-                {
-                    Seed();
-                    Assert.IsFalse(UserManager.Login(new User { UserName = "", Password = "maple" }));
-                }
-                catch (LoginFailureException)
-                {
-                    Assert.IsTrue(true);
-                }
-                catch (Exception ex)
-                {
-                    Assert.Fail(ex.Message);
-                }
+                Assert.IsTrue(true);
             }
-            [TestMethod]
-            public void LoginFailureBadPassword()
+            catch (Exception ex)
             {
-                try
-                {
-                    Seed();
-                    Assert.IsFalse(UserManager.Login(new User { UserName = "test1", Password = "wrongpass" }));
-                }
-                catch (LoginFailureException)
-                {
-                    Assert.IsTrue(true);
-                }
-                catch (Exception ex)
-                {
-                    Assert.Fail(ex.Message);
-                }
+                Assert.Fail(ex.Message);
             }
-            [TestMethod]
-            public void LoginFailureBadUserId()
+        }
+        [TestMethod]
+        public void LoginFailureBadUserId()
+        {
+            try
             {
-                try
-                {
-                    Seed();
-                    Assert.IsFalse(UserManager.Login(new User { UserName = "nouser", Password = "nopass" }));
-                }
-                catch (LoginFailureException)
-                {
-                    Assert.IsTrue(true);
-                }
-                catch (Exception ex)
-                {
-                    Assert.Fail(ex.Message);
-                }
+                Assert.IsFalse(UserManager.Login(new User { UserName = "nouser", Password = "Test" }));
             }
-            [TestMethod]
-            public void LoginFailureNoPassword()
+            catch (LoginFailureException)
             {
-                try
-                {
-                    Seed();
-                    Assert.IsFalse(UserManager.Login(new User { UserName = "test1", Password = "" }));
-                }
-                catch (LoginFailureException)
-                {
-                    Assert.IsTrue(true);
-                }
-                catch (Exception ex)
-                {
-                    Assert.Fail(ex.Message);
-                }
+                Assert.IsTrue(true);
+            }
+            catch (Exception ex)
+            {
+                Assert.Fail(ex.Message);
+            }
+        }
+        [TestMethod]
+        public void LoginFailureNoPassword()
+        {
+            try
+            {
+                Assert.IsFalse(UserManager.Login(new User { UserName = "Test", Password = "" }));
+            }
+            catch (LoginFailureException)
+            {
+                Assert.IsTrue(true);
+            }
+            catch (Exception ex)
+            {
+                Assert.Fail(ex.Message);
             }
         }
     }
+}

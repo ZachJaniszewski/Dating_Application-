@@ -50,7 +50,7 @@ namespace TMM.DatingApp.BL.Test
             Message message = MessageManager.LoadById(3);
             message.IsRead = true;
             message.Content = "Updated message";
-            int results = MessageManager.Update(message);
+            int results = MessageManager.Update(message, true);
             Assert.AreEqual(0, results);
         }
 
