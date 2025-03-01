@@ -11,8 +11,8 @@ namespace TMM.DatingApp.BL
 {
     public static class PersonHobbyManager
     {
-        public static int Insert(int? personId,
-                                               int? hobbyId,
+        public static int Insert(int personId,
+                                               int hobbyId,
                                                ref int id,
                                                bool rollback = false)
         {
@@ -21,8 +21,8 @@ namespace TMM.DatingApp.BL
                 PersonHobby personHobby = new PersonHobby
                 {
 
-                    PersonId = personId ?? 0,
-                    HobbyId = hobbyId ?? 0
+                    PersonId = personId,
+                    HobbyId = hobbyId
                 };
 
                 int results = Insert(personHobby, rollback);
@@ -119,8 +119,8 @@ namespace TMM.DatingApp.BL
                         return new PersonHobby
                         {
                             Id = entity.Id,
-                            PersonId = entity.PersonId ?? 0,
-                            HobbyId = entity.HobbyId ?? 0
+                            PersonId = entity.PersonId,
+                            HobbyId = entity.HobbyId
 
 
                         };
@@ -160,8 +160,8 @@ namespace TMM.DatingApp.BL
                      .ForEach(personHobby => list.Add(new PersonHobby
                      {
                          Id = personHobby.Id,
-                         PersonId = personHobby.PersonId ?? 0,
-                         HobbyId = personHobby.HobbyId ?? 0
+                         PersonId = personHobby.PersonId,
+                         HobbyId = personHobby.HobbyId
 
                      }));
 
@@ -198,8 +198,8 @@ namespace TMM.DatingApp.BL
                      .ForEach(personHobby => list.Add(new PersonHobby
                      {
                          Id = personHobby.Id,
-                         PersonId = personHobby.PersonId ?? 0,
-                         HobbyId = personHobby.HobbyId ?? 0
+                         PersonId = personHobby.PersonId,
+                         HobbyId = personHobby.HobbyId
                      }));
                 }
 

@@ -86,7 +86,7 @@ namespace TMM.DatingApp.BL
                     IDbContextTransaction transaction = null;
                     if (rollback) transaction = dc.Database.BeginTransaction();
 
-                    tblMatch entity = dc.tblMatches.FirstOrDefault(m => m.Id == match.id);
+                    tblMatch entity = dc.tblMatches.FirstOrDefault(m => m.Id == match.Id);
 
                     if (entity != null)
                     {
@@ -162,10 +162,10 @@ namespace TMM.DatingApp.BL
                         return new Match
                         {
                             Id = entity.Id,
-                            PersonId1 = entity.PersonId1 ?? 0,
-                            PersonId2 = entity.PersonId2 ?? 0,
-                            LocationId = entity.LocationId ?? 0,
-                            IsActive = entity.IsActive ?? false
+                            PersonId1 = entity.PersonId1,
+                            PersonId2 = entity.PersonId2,
+                            LocationId = entity.LocationId,
+                            IsActive = entity.IsActive
 
 
 
@@ -210,11 +210,11 @@ namespace TMM.DatingApp.BL
                      .ForEach(match => list.Add(new Match
                      {
                          Id = match.Id,
-                         PersonId1 = match.PersonId1 ?? 0,
-                         PersonId2 = match.PersonId2 ?? 0,
-                         LocationId = match.LocationId ?? 0,
-                         IsActive = match.IsActive ?? false,
-                         Person1 = PersonProfileManager.LoadById(match.PersonId1)
+                         PersonId1 = match.PersonId1,
+                         PersonId2 = match.PersonId2,
+                         LocationId = match.LocationId,
+                         IsActive = match.IsActive,
+                        //Person1 = PersonProfileManager.LoadById(match.PersonId1)
                      }));
 
                 }

@@ -10,8 +10,8 @@ namespace TMM.DatingApp.BL
 {
     public static class PersonInterestManager
     {
-        public static int Insert(int? personId,
-                                        int? interestId,
+        public static int Insert(int personId,
+                                        int interestId,
                                         ref int id,
                                         bool rollback = false)
         {
@@ -20,8 +20,8 @@ namespace TMM.DatingApp.BL
                 PersonInterest personInterest = new PersonInterest
                 {
 
-                    PersonId = personId ?? 0,
-                    InterestId = interestId ?? 0
+                    PersonId = personId,
+                    InterestId = interestId
                 };
 
                 int results = Insert(personInterest, rollback);
@@ -118,8 +118,8 @@ namespace TMM.DatingApp.BL
                         return new PersonInterest
                         {
                             Id = entity.Id,
-                            PersonId = entity.PersonId ?? 0,
-                            InterestId = entity.InterestId ?? 0
+                            PersonId = entity.PersonId,
+                            InterestId = entity.InterestId
 
 
                         };
@@ -160,8 +160,8 @@ namespace TMM.DatingApp.BL
                      .ForEach(personInterest => list.Add(new PersonInterest
                      {
                          Id = personInterest.Id,
-                         PersonId = personInterest.PersonId ?? 0,
-                         InterestId = personInterest.InterestId ?? 0
+                         PersonId = personInterest.PersonId,
+                         InterestId = personInterest.InterestId
 
 
                      }));
@@ -198,9 +198,9 @@ namespace TMM.DatingApp.BL
                      .ToList()
                      .ForEach(personInterest => list.Add(new PersonInterest
                      {
-                         Id = personInterest.Id,
-                         PersonId = personInterest.PersonId ?? 0,
-                         InterestId = personInterest.InterestId ?? 0
+                         Id = personInterest.Id,    
+                         PersonId = personInterest.PersonId,
+                         InterestId = personInterest.InterestId
                      }));
                 }
 

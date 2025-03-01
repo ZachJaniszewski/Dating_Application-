@@ -162,11 +162,11 @@ namespace TMM.DatingApp.BL
                         return new Message
                         {
                             Id = entity.Id,
-                            MatchId = entity.MatchId ?? 0,
-                            SenderId = entity.SenderId ?? 0,
+                            MatchId = entity.MatchId,
+                            SenderId = entity.SenderId,
                             Content = entity.Message,
-                            IsRead = entity.IsRead ?? false,
-                            DateSent = entity.DateSent ?? DateTime.Now
+                            IsRead = entity.IsRead,
+                            DateSent = entity.DateSent
 
                         };
                     }
@@ -207,11 +207,11 @@ namespace TMM.DatingApp.BL
                      .ForEach(message => list.Add(new Message
                      {
                          Id = message.Id,
-                         MatchId = message.MatchId ?? 0,
-                         SenderId = message.SenderId ?? 0,
+                         MatchId = message.MatchId,
+                         SenderId = message.SenderId,
                          Content = message.Message,
-                         IsRead = message.IsRead ?? false,
-                         DateSent = message.DateSent ?? DateTime.Now
+                         IsRead = message.IsRead,
+                         DateSent = message.DateSent
                      }));
                 }
 
