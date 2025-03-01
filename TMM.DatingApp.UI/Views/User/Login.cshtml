@@ -2,12 +2,23 @@
 
 @{
     ViewData["Title"] = "Login";
+    ViewData["PageCss"] = "forms.css";
 }
 
-<h1>Login</h1>
 
-<div class="row">
-    <div class="col-md-4">
+<div class="container-fluid vh-100">
+    <div class="row h-100">
+
+        <!-- Left Side - Image -->
+        <div class="col-md-6 d-none d-md-block p-0">
+            <img src="~/images/signin-page.jpg" class="img-fluid auth-image" alt="Sign In">
+        </div>
+
+        <!-- Right Side - Login Form -->
+        <div class="col-md-6 d-flex align-items-center justify-content-center">
+            <div class="auth-content">
+                <h2 class="mb-4">Welcome back!</h2>
+
         <form asp-action="Login">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="form-group">
@@ -20,15 +31,15 @@
                 <input asp-for="Password" type="password" class="form-control" />
                 <span asp-validation-for="Password" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            <div class="form-button">
                 <input type="submit" value="Login" class="btn btn-primary" />
             </div>
         </form>
-    </div>
-</div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
+                <div class="mt-3">
+                    <p>New here? <a asp-action="Create">Sign up</a></p>
+                </div>
+    </div>
 </div>
 
 @section Scripts {
