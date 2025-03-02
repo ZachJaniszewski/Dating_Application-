@@ -125,8 +125,8 @@ namespace TMM.DatingApp.BL
                     .ForEach(personInterest => list.Add(new PersonInterest
                     {
                         Id = personInterest.Id,
-                        PersonId = personInterest.PersonId ?? 0,
-                        InterestId = personInterest.InterestId ?? 0
+                        PersonId = personInterest.PersonId,
+                        InterestId = personInterest.InterestId
                     }));
                 }
                 return list;
