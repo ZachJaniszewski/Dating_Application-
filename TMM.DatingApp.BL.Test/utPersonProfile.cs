@@ -36,8 +36,8 @@ namespace TMM.DatingApp.BL.Test
                 UserId = 2,
                 ProfilePicture = "image here",
                 Email = "sanderson@gmail.com",
-                Bio = "Love traveling the world"
-
+                Bio = "Love traveling the world",
+                Gender = "Male"
             };
 
             int results = PersonProfileManager.Insert(profile, true);
