@@ -11,8 +11,8 @@ namespace TMM.DatingApp.BL
 {
     public static class PersonFoodManager
     {
-        public static int Insert(int? personId,
-                                      int? foodId,
+        public static int Insert(int personId,
+                                      int foodId,
                                        ref int id,
                                       bool rollback = false)
         {
@@ -21,8 +21,8 @@ namespace TMM.DatingApp.BL
                 PersonFood personFood = new PersonFood
                 {
 
-                    PersonId = personId ?? 0,
-                    FoodId = foodId ?? 0
+                    PersonId = personId,
+                    FoodId = foodId
                 };
 
                 int results = Insert(personFood, rollback);
@@ -125,8 +125,8 @@ namespace TMM.DatingApp.BL
                     .ForEach(personFood => list.Add(new PersonFood
                     {
                         Id = personFood.Id,
-                        PersonId = personFood.PersonId ?? 0,
-                        FoodId = personFood.FoodId ?? 0
+                        PersonId = personFood.PersonId,
+                        FoodId = personFood.FoodId
                     }));
                 }
                 return list;
