@@ -103,11 +103,11 @@ namespace TMM.DatingApp.BL
                     {
                         entity.FirstName = profile?.FirstName;
                         entity.LastName = profile?.LastName;
-                        entity.UserId = profile?.UserId;
+                        entity.UserId = profile.UserId;
                         entity.ProfilePicture = profile?.ProfilePicture;
                         entity.Email = profile?.Email;
-                        entity.Bio = profile?.Bio;
-                        entity.Gender = profile?.Gender;
+                        entity.Bio = profile.Bio;
+                        entity.Gender = profile.Gender;
                         results = dc.SaveChanges();
                     }
                     else
@@ -178,7 +178,7 @@ namespace TMM.DatingApp.BL
                             Id = entity.Id,
                             FirstName = entity.FirstName,
                             LastName = entity.LastName,
-                            UserId = entity.UserId ?? 0,
+                            UserId = entity.UserId,
                             ProfilePicture = entity.ProfilePicture,
                             Email = entity.Email,
                             Bio = entity.Bio,
@@ -224,7 +224,7 @@ namespace TMM.DatingApp.BL
                          Id = profile.Id,
                          FirstName = profile.FirstName,
                          LastName = profile.LastName,
-                         UserId = profile.UserId ?? 0,
+                         UserId = profile.UserId,
                          ProfilePicture = profile.ProfilePicture,
                          Email = profile.Email,
                          Bio = profile.Bio

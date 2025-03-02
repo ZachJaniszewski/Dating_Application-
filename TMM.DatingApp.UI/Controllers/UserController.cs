@@ -1,11 +1,4 @@
-﻿using TMM.DatingApp.BL;
-using TMM.DatingApp.UI.Extension;
-using TMM.DatingApp.BL.Models;
-using Microsoft.AspNetCore.Http.Extensions;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Identity;
-
-namespace TMM.DatingApp.UI.Controllers
+﻿namespace TMM.DatingApp.UI.Controllers
 {
     //Editing and Deleting capabilities not yet added. 
     public class UserController : Controller
@@ -85,12 +78,14 @@ namespace TMM.DatingApp.UI.Controllers
         //    UserManager.Seed();
         //    return View();
         //}
-        //public IActionResult Logout()
-        //{
-        //    ViewBag.Title = "Logout";
-        //    SetUser(null);
-        //    return View();
-        //}
+
+
+        public IActionResult Logout()
+        {
+            ViewBag.Title = "Logout";
+            SetUser(null);
+            return RedirectToAction(nameof(Index), "Home");
+        }
 
         private void SetUser(User user)
         {
@@ -108,7 +103,8 @@ namespace TMM.DatingApp.UI.Controllers
             }
             else
             {
-                HttpContext.Session.SetObject("username", string.Empty);
+                HttpContext.Session.Remove("user");
+                HttpContext.Session.Remove("username");
             }
         }
     }

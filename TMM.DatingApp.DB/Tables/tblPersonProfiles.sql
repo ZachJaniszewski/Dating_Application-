@@ -1,11 +1,11 @@
 ﻿CREATE TABLE [dbo].[tblPersonProfiles]
 (
 	[Id] int NOT NULL PRIMARY KEY,
-	[UserId] int NULL,
-	[FirstName] nvarchar(255) NULL,
-	[LastName] nvarchar(255) NULL,
-	[ProfilePicture] nvarchar(max) NULL,
-	[Email] nvarchar(255) NULL,
-	[Bio] nvarchar(max) NULL,
-	[Gender] nvarchar(255) NULL
+	[UserId] int not null,
+	[FirstName] nvarchar(255) not null,
+	[LastName] nvarchar(255) not null,
+	[ProfilePicture] nvarchar(max),
+	[Email] nvarchar(255) not null,
+	[Bio] nvarchar(max) not null,
+	[Gender] nvarchar(255) not null
 )

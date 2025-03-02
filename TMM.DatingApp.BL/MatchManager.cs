@@ -1,11 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Microsoft.EntityFrameworkCore.Storage;
 using TMM.DatingApp.BL.Models;
-using Microsoft.EntityFrameworkCore.Storage;
-using TMM.DatingApp.PL;
 
 namespace TMM.DatingApp.BL
 {
@@ -30,7 +24,7 @@ namespace TMM.DatingApp.BL
 
                 int results = Insert(match, rollback);
 
-                id = match.id;
+                id = match.Id;
 
                 return results;
 
@@ -58,7 +52,7 @@ namespace TMM.DatingApp.BL
                     entity.LocationId = match.LocationId;
                     entity.IsActive = match.IsActive;
 
-                    match.id = entity.Id;
+                    match.Id = entity.Id;
                     dc.tblMatches.Add(entity);
                     results = dc.SaveChanges();
 
@@ -85,7 +79,7 @@ namespace TMM.DatingApp.BL
                     IDbContextTransaction transaction = null;
                     if (rollback) transaction = dc.Database.BeginTransaction();
 
-                    tblMatch entity = dc.tblMatches.FirstOrDefault(m => m.Id == match.id);
+                    tblMatch entity = dc.tblMatches.FirstOrDefault(m => m.Id == match.Id);
 
                     if (entity != null)
                     {
@@ -160,11 +154,11 @@ namespace TMM.DatingApp.BL
                     {
                         return new Match
                         {
-                            id = entity.Id,
-                            PersonId1 = entity.PersonId1 ?? 0,
-                            PersonId2 = entity.PersonId2 ?? 0,
-                            LocationId = entity.LocationId ?? 0,
-                            IsActive = entity.IsActive ?? false
+                            Id = entity.Id,
+                            PersonId1 = entity.PersonId1,
+                            PersonId2 = entity.PersonId2,
+                            LocationId = entity.LocationId,
+                            IsActive = entity.IsActive
 
 
 
@@ -184,7 +178,7 @@ namespace TMM.DatingApp.BL
             }
         }
 
-        public static List<Match> Load()
+        public static List<Match> Load(int? personId = null)
         {
             try
             {
@@ -193,6 +187,10 @@ namespace TMM.DatingApp.BL
                 using (MatchMakerEntities dc = new MatchMakerEntities())
                 {
                     (from m in dc.tblMatches
+                     join pp1 in dc.tblPersonProfiles on m.PersonId1 equals pp1.Id
+                     join pp2 in dc.tblPersonProfiles on m.PersonId2 equals pp2.Id
+                     join l in dc.tblLocations on m.LocationId equals l.Id
+                     where m.PersonId1 == personId || m.PersonId2 == personId || personId == null
                      select new
                      {
                          m.Id,
@@ -200,16 +198,27 @@ namespace TMM.DatingApp.BL
                          m.PersonId2,
                          m.LocationId,
                          m.IsActive,
-
+                         Person1FullName = pp1.FirstName + " " + pp1.LastName,
+                         Person2FullName = pp2.FirstName + " " + pp2.LastName,
+                         Person1Gender = pp1.Gender,
+                         Person2Gender = pp2.Gender
                      })
+                     .Distinct()
                      .ToList()
                      .ForEach(match => list.Add(new Match
                      {
-                         id = match.Id,
-                         PersonId1 = match.PersonId1 ?? 0,
-                         PersonId2 = match.PersonId2 ?? 0,
-                         LocationId = match.LocationId ?? 0,
-                         IsActive = match.IsActive ?? false
+                         Id = match.Id,
+                         PersonId1 = match.PersonId1,
+                         PersonId2 = match.PersonId2,
+                         LocationId = match.LocationId,
+                         IsActive = match.IsActive,
+                         Person1 = PersonProfileManager.LoadById(match.PersonId1),
+                         Person2 = PersonProfileManager.LoadById(match.PersonId2),
+                         PersonLocation = LocationManager.LoadById(match.LocationId),
+                         Person1FullName = match.Person1FullName,
+                         Person2FullName = match.Person2FullName,
+                         Person1Gender = match.Person1Gender,
+                         Person2Gender = match.Person2Gender
                      }));
 
                 }

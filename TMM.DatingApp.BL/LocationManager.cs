@@ -95,12 +95,12 @@ namespace TMM.DatingApp.BL
 
                     if (entity != null)
                     {
-                        entity.Address = location?.Address;
-                        entity.City = location?.City;
-                        entity.State = location?.State;
-                        entity.Zip = location?.Zip;
-                        entity.Phone = location?.Phone;
-                        entity.Rating = location?.Rating ?? 0;
+                        entity.Address = location.Address;
+                        entity.City = location.City;
+                        entity.State = location.State;
+                        entity.Zip = location.Zip;
+                        entity.Phone = location.Phone;
+                        entity.Rating = location.Rating;
                         results = dc.SaveChanges();
                     }
                     else
@@ -174,7 +174,7 @@ namespace TMM.DatingApp.BL
                             State = entity.State,
                             Zip = entity.Zip,
                             Phone = entity.Phone,
-                            Rating = entity.Rating ?? 0
+                            Rating = entity.Rating
 
 
 
@@ -224,7 +224,7 @@ namespace TMM.DatingApp.BL
                          State = location.State,
                          Zip = location.Zip,
                          Phone = location.Phone,
-                         Rating = location.Rating ?? 0
+                         Rating = location.Rating
                      }));
 
                 }

@@ -1,0 +1,73 @@
+﻿@model IEnumerable<TMM.DatingApp.BL.Models.Match>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Matches List For Current User</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonId1)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PersonId2)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.LocationId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsActive)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Person1FullName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Person2FullName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Person1Gender)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Person2Gender)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.PersonId1)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PersonId2)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.LocationId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsActive)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Person1FullName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Person2FullName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Person1Gender)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Person2Gender)
+            </td>
+            <td>
+                @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) 
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

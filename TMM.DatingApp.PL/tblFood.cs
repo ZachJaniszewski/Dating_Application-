@@ -7,5 +7,5 @@ public partial class tblFood
 {
     public int Id { get; set; }
 
-    public string? Food { get; set; }
+    public string Food { get; set; } = null!;
 }

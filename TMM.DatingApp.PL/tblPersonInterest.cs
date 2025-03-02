@@ -7,7 +7,7 @@ public partial class tblPersonInterest
 {
     public int Id { get; set; }
 
-    public int? PersonId { get; set; }
+    public int PersonId { get; set; }
 
-    public int? InterestId { get; set; }
+    public int InterestId { get; set; }
 }
