@@ -38,23 +38,25 @@
 
 
                     <ul class="navbar-nav">
-                        <li class="nav-item">
-                            @{
-                                TMM.DatingApp.BL.UserManager.Seed();
-                                var username = HttpContextAccessor.HttpContext?.Session.GetString("username");
-                                if (username != null && username != string.Empty)
-                                {
-                                    username = username.Replace("\"", "");
-                                <li class="mt-2"><a asp-controller="User" asp-action="Logout">Logout</a></li>
+                        @{
+                            TMM.DatingApp.BL.UserManager.Seed();
+                            var username = HttpContextAccessor.HttpContext?.Session.GetString("username");
+                            var profilePic = HttpContextAccessor.HttpContext?.Session.GetString("ProfilePicture") ?? "~/images/default-profile.jpg";
+                            if (username != null && username != string.Empty)
+                            {
+                                username = username.Replace("\"", "");
+                                ViewData["ProfilePic"] = profilePic;
+                                @await Html.PartialAsync("DropdownMenu")
 
-                                }
-                                else
-                                {
-                                <li><a asp-controller="User" asp-action="Login">Login</a></li>
-                                }
-                            <a class="nav-link text-dark">@username</a>
-                            }
-                        </li>
+                             }
+                             else
+                             {
+                                 <li class="nav-item">
+                                <a class= "nav-link" asp-controller="User" asp-action="Login">Login</a>
+                                </li>
+                             }
+                       
+                          }
                     </ul>
 
                     @* <!-- Profile Section -->

@@ -1,4 +1,12 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
+﻿$(document).ready(function () {
+    $('.menu_trigger').click(function (e) {
+        e.preventDefault();
+        $(this).siblings('.menu_dropdown').toggle();
+    });
 
-// Write your JavaScript code.
+    $(document).click(function (e) {
+        if (!$(e.target).closest('.menu').length) {
+            $('.menu_dropdown').hide();
+        }
+    });
+});

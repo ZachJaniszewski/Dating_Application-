@@ -1,0 +1,14 @@
+﻿
+<div class= "menu"
+    <button class="menu_trigger">
+    <img src="@(ViewData["ProfilePic"] ?? "/images/profile.png")" alt="Profile" />
+    <span class="UserName">@User.Identity.Name</span>
+    </button>
+    <div class="menu_dropdown">
+        <a href="@Url.Action("Index", "Profile")">Profile</a>
+          <a href="@Url.Action("Index", "Matches")">Matches</a>
+            <a href="@Url.Action("Index", "Messages")">Messages</a>
+               <a href="@Url.Action("Logoff", "Account")">Log OFf</a>
+    </div>
+</div>
+
