@@ -1,13 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore.Storage;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TMM.DatingApp.BL.Models;
-using TMM.DatingApp.PL;
-
-namespace TMM.DatingApp.BL
+﻿namespace TMM.DatingApp.BL
 {
     public static class PersonHobbyManager
     {
@@ -82,7 +73,7 @@ namespace TMM.DatingApp.BL
                     if (rollback) transaction = dc.Database.BeginTransaction();
 
 
-                    tblPersonHobby entity = dc.tblPersonHobbies.FirstOrDefault(ph => ph.Id == id);
+                    tblPersonHobby entity = dc.tblPersonHobbies.First(ph => ph.Id == id);
 
                     if (entity != null)
                     {
@@ -112,7 +103,7 @@ namespace TMM.DatingApp.BL
             {
                 using (MatchMakerEntities dc = new MatchMakerEntities())
                 {
-                    tblPersonHobby entity = dc.tblPersonHobbies.FirstOrDefault(ph => ph.Id == id);
+                    tblPersonHobby entity = dc.tblPersonHobbies.First(ph => ph.Id == id);
 
                     if (entity != null)
                     {
@@ -120,9 +111,8 @@ namespace TMM.DatingApp.BL
                         {
                             Id = entity.Id,
                             PersonId = entity.PersonId,
-                            HobbyId = entity.HobbyId
-
-
+                            HobbyId = entity.HobbyId,
+                            HobbyName = dc.tblHobbies.First(h => h.Id == entity.HobbyId).Hobby
                         };
                     }
                     else
@@ -149,19 +139,23 @@ namespace TMM.DatingApp.BL
                 using (MatchMakerEntities dc = new MatchMakerEntities())
                 {
                     (from pi in dc.tblPersonHobbies
+                     join h in dc.tblHobbies on pi.HobbyId equals h.Id
                      where (pi.PersonId == personId || personId == null) && (pi.Id == id || id == null)
                      select new
                      {
                          pi.Id,
                          pi.PersonId,
-                         pi.HobbyId
+                         pi.HobbyId,
+                         HobbyName = h.Hobby
                      })
                      .ToList()
                     .ForEach(personHobby => list.Add(new PersonHobby
                     {
                         Id = personHobby.Id,
                         PersonId = personHobby.PersonId,
-                        HobbyId = personHobby.HobbyId
+                        HobbyId = personHobby.HobbyId,
+                        HobbyName = personHobby.HobbyName
+
                     }));
                 }
                 return list;

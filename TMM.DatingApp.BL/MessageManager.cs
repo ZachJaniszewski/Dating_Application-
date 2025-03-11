@@ -1,12 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore.Storage;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using TMM.DatingApp.BL.Models;
-using TMM.DatingApp.PL;
-
-
-namespace TMM.DatingApp.BL
+﻿namespace TMM.DatingApp.BL
 {
     public static class MessageManager
     {
@@ -86,7 +78,7 @@ namespace TMM.DatingApp.BL
                     IDbContextTransaction transaction = null;
                     if (rollback) transaction = dc.Database.BeginTransaction();
 
-                    tblMessage entity = dc.tblMessages.FirstOrDefault(ms => ms.Id == message.Id);
+                    tblMessage entity = dc.tblMessages.First(ms => ms.Id == message.Id);
 
                     if (entity != null)
                     {
@@ -150,12 +142,11 @@ namespace TMM.DatingApp.BL
 
         public static Message LoadById(int id)
         {
-
             try
             {
                 using (MatchMakerEntities dc = new MatchMakerEntities())
                 {
-                    tblMessage entity = dc.tblMessages.FirstOrDefault(ms => ms.Id == id);
+                    tblMessage entity = dc.tblMessages.First(ms => ms.Id == id);
 
                     if (entity != null)
                     {
@@ -166,8 +157,9 @@ namespace TMM.DatingApp.BL
                             SenderId = entity.SenderId,
                             Content = entity.Message,
                             IsRead = entity.IsRead,
-                            DateSent = entity.DateSent
-
+                            DateSent = entity.DateSent,
+                            SenderProfile = PersonProfileManager.LoadById(entity.SenderId),
+                            Match = MatchManager.LoadById(entity.MatchId)
                         };
                     }
                     else
@@ -184,7 +176,46 @@ namespace TMM.DatingApp.BL
             }
         }
 
-        public static List<Message> Load()
+        public static List<Message> LoadMessagesSorted(int matchId, int userId, bool isSent)
+        {
+            //Grabs all messages sent or recieved by the User
+            try
+            {
+                List<Message> allMessages = Load(matchId);
+                if (allMessages.Count < 0) return new List<Message>();
+
+                PersonProfile profile = PersonProfileManager.LoadByUserId(userId);
+                if (profile == null) throw new Exception("User not found");
+
+                List<Message> Messages = new List<Message>();
+                foreach (Message message in allMessages)
+                {
+                    if (isSent && message.SenderProfile.Id == profile.Id)
+                    {
+                        //Grab all messages sent by User
+                        Messages.Add(message);
+                    }
+                    else if(!isSent && message.SenderProfile.Id != profile.Id)
+                    {
+                        //Grab all messages recieved by User
+                        Messages.Add(message);
+                    } 
+                }
+
+                //Sort by date before returning
+                //If date is not in desired order, replace with Messages.OrderByDescending(...
+                List<Message> results = Messages.OrderBy(o => o.DateSent).ToList();
+
+                return results;
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+        }
+
+        public static List<Message> Load(int? matchid = null)
         {
             try
             {
@@ -193,6 +224,8 @@ namespace TMM.DatingApp.BL
                 using (MatchMakerEntities dc = new MatchMakerEntities())
                 {
                     (from ms in dc.tblMessages
+                     join pf in dc.tblPersonProfiles on ms.SenderId equals pf.Id
+                     where ms.MatchId == matchid || matchid == null
                      select new
                      {
                          ms.Id,
@@ -200,9 +233,9 @@ namespace TMM.DatingApp.BL
                          ms.SenderId,
                          ms.Message,
                          ms.IsRead,
-                         ms.DateSent,
-
+                         ms.DateSent
                      })
+                     .Distinct()
                      .ToList()
                      .ForEach(message => list.Add(new Message
                      {
@@ -211,7 +244,9 @@ namespace TMM.DatingApp.BL
                          SenderId = message.SenderId,
                          Content = message.Message,
                          IsRead = message.IsRead,
-                         DateSent = message.DateSent
+                         DateSent = message.DateSent,
+                         Match = MatchManager.LoadById(message.MatchId),
+                         SenderProfile = PersonProfileManager.LoadById(message.SenderId)
                      }));
                 }
 

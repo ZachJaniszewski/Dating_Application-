@@ -1,7 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore.Storage;
-using TMM.DatingApp.BL.Models;
-
-namespace TMM.DatingApp.BL
+﻿namespace TMM.DatingApp.BL
 {
     public static class MatchManager
     {
@@ -148,7 +145,7 @@ namespace TMM.DatingApp.BL
             {
                 using (MatchMakerEntities dc = new MatchMakerEntities())
                 {
-                    tblMatch entity = dc.tblMatches.FirstOrDefault(m => m.Id == id);
+                    tblMatch entity = dc.tblMatches.First(m => m.Id == id);
 
                     if (entity != null)
                     {
@@ -158,10 +155,10 @@ namespace TMM.DatingApp.BL
                             PersonId1 = entity.PersonId1,
                             PersonId2 = entity.PersonId2,
                             LocationId = entity.LocationId,
-                            IsActive = entity.IsActive
-
-
-
+                            IsActive = entity.IsActive,
+                            Person1 = PersonProfileManager.LoadById(entity.PersonId1),
+                            Person2 = PersonProfileManager.LoadById(entity.PersonId2),
+                            PersonLocation = LocationManager.LoadById(entity.LocationId)
                         };
                     }
                     else
@@ -187,9 +184,6 @@ namespace TMM.DatingApp.BL
                 using (MatchMakerEntities dc = new MatchMakerEntities())
                 {
                     (from m in dc.tblMatches
-                     join pp1 in dc.tblPersonProfiles on m.PersonId1 equals pp1.Id
-                     join pp2 in dc.tblPersonProfiles on m.PersonId2 equals pp2.Id
-                     join l in dc.tblLocations on m.LocationId equals l.Id
                      where m.PersonId1 == personId || m.PersonId2 == personId || personId == null
                      select new
                      {
@@ -198,10 +192,7 @@ namespace TMM.DatingApp.BL
                          m.PersonId2,
                          m.LocationId,
                          m.IsActive,
-                         Person1FullName = pp1.FirstName + " " + pp1.LastName,
-                         Person2FullName = pp2.FirstName + " " + pp2.LastName,
-                         Person1Gender = pp1.Gender,
-                         Person2Gender = pp2.Gender
+
                      })
                      .Distinct()
                      .ToList()
@@ -214,11 +205,7 @@ namespace TMM.DatingApp.BL
                          IsActive = match.IsActive,
                          Person1 = PersonProfileManager.LoadById(match.PersonId1),
                          Person2 = PersonProfileManager.LoadById(match.PersonId2),
-                         PersonLocation = LocationManager.LoadById(match.LocationId),
-                         Person1FullName = match.Person1FullName,
-                         Person2FullName = match.Person2FullName,
-                         Person1Gender = match.Person1Gender,
-                         Person2Gender = match.Person2Gender
+                         PersonLocation = LocationManager.LoadById(match.LocationId)
                      }));
 
                 }

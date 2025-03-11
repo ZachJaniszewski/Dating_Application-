@@ -29,10 +29,10 @@
                 @Html.DisplayNameFor(model => model.Person2FullName)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Person1Gender)
+                @Html.DisplayNameFor(model => model.Person1.Gender)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Person2Gender)
+                @Html.DisplayNameFor(model => model.Person2.Gender)
             </th>
             <th></th>
         </tr>
@@ -59,10 +59,10 @@
                 @Html.DisplayFor(modelItem => item.Person2FullName)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.Person1Gender)
+                @Html.DisplayFor(modelItem => item.Person1.Gender)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.Person2Gender)
+                @Html.DisplayFor(modelItem => item.Person2.Gender)
             </td>
             <td>
                 @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) 
