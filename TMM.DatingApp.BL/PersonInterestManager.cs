@@ -1,17 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using Microsoft.EntityFrameworkCore.Storage;
-using TMM.DatingApp.BL.Models;
-using TMM.DatingApp.PL;
-
-
-namespace TMM.DatingApp.BL
+﻿namespace TMM.DatingApp.BL
 {
     public static class PersonInterestManager
     {
-        public static int Insert(int? personId,
-                                        int? interestId,
+        public static int Insert(int personId,
+                                        int interestId,
                                         ref int id,
                                         bool rollback = false)
         {
@@ -20,8 +12,8 @@ namespace TMM.DatingApp.BL
                 PersonInterest personInterest = new PersonInterest
                 {
 
-                    PersonId = personId ?? 0,
-                    InterestId = interestId ?? 0
+                    PersonId = personId,
+                    InterestId = interestId
                 };
 
                 int results = Insert(personInterest, rollback);
@@ -81,7 +73,7 @@ namespace TMM.DatingApp.BL
                     if (rollback) transaction = dc.Database.BeginTransaction();
 
 
-                    tblPersonInterest entity = dc.tblPersonInterests.FirstOrDefault(pi => pi.Id == id);
+                    tblPersonInterest entity = dc.tblPersonInterests.First(pi => pi.Id == id);
 
                     if (entity != null)
                     {
@@ -114,19 +106,22 @@ namespace TMM.DatingApp.BL
                 using (MatchMakerEntities dc = new MatchMakerEntities())
                 {
                     (from pi in dc.tblPersonInterests
+                     join i in dc.tblInterests on pi.InterestId equals i.Id
                      where (pi.PersonId == personId || personId == null) && (pi.Id == id || id == null)
                      select new
                      {
                          pi.Id,
                          pi.PersonId,
-                         pi.InterestId
+                         pi.InterestId,
+                         InterestName = i.Interest
                      })
                      .ToList()
                     .ForEach(personInterest => list.Add(new PersonInterest
                     {
                         Id = personInterest.Id,
                         PersonId = personInterest.PersonId,
-                        InterestId = personInterest.InterestId
+                        InterestId = personInterest.InterestId,
+                        InterestName = personInterest.InterestName
                     }));
                 }
                 return list;

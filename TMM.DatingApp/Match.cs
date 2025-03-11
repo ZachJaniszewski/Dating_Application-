@@ -5,23 +5,14 @@
         public int Id {  get; set; }
         public int PersonId1 { get; set; }
         public int PersonId2 { get; set;}
-
         public int LocationId { get; set; }
-
         public bool IsActive { get; set; }
 
+        public string Person1FullName { get { return Person1.FirstName + " " + Person1.LastName; } }
+        public string Person2FullName { get { return Person2.FirstName + " " + Person2.LastName; } }
 
-
-        public string Person1FullName { get; set; }
-        public string Person2FullName { get; set; }
-        public string Person1Gender { get; set; }
-        public string Person2Gender { get; set; }
-
-        public PersonProfile Person1 {  get; set; }
-        public PersonProfile Person2 { get; set; }
-        public Location PersonLocation { get; set; }
-        public List <Message> Messages { get; set; }
-
-
+        public PersonProfile Person1 {  get; set; } = null!;
+        public PersonProfile Person2 { get; set; } = null!;
+        public Location PersonLocation { get; set; } = null!;
     }
 }

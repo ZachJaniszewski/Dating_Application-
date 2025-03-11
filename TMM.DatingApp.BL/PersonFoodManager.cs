@@ -1,13 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore.Storage;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TMM.DatingApp.BL.Models;
-using TMM.DatingApp.PL;
-
-namespace TMM.DatingApp.BL
+﻿namespace TMM.DatingApp.BL
 {
     public static class PersonFoodManager
     {
@@ -20,7 +11,6 @@ namespace TMM.DatingApp.BL
             {
                 PersonFood personFood = new PersonFood
                 {
-
                     PersonId = personId,
                     FoodId = foodId
                 };
@@ -104,6 +94,7 @@ namespace TMM.DatingApp.BL
                 throw;
             }
         }
+
         public static List<PersonFood> Load(int? personId = null, int? id = null)
         {
             try
@@ -114,19 +105,22 @@ namespace TMM.DatingApp.BL
                 using (MatchMakerEntities dc = new MatchMakerEntities())
                 {
                     (from pf in dc.tblPersonFoods
+                     join f in dc.tblFoods on pf.FoodId equals f.Id
                      where (pf.PersonId == personId || personId == null) && (pf.Id == id || id == null)
                      select new
                      {
                          pf.Id,
                          pf.PersonId,
-                         pf.FoodId
+                         pf.FoodId,
+                         FoodName = f.Food
                      })
                      .ToList()
                     .ForEach(personFood => list.Add(new PersonFood
                     {
                         Id = personFood.Id,
                         PersonId = personFood.PersonId,
-                        FoodId = personFood.FoodId
+                        FoodId = personFood.FoodId,
+                        FoodName = personFood.FoodName
                     }));
                 }
                 return list;

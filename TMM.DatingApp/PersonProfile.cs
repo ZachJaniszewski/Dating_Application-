@@ -4,15 +4,21 @@
     {
         public int Id { get; set; }
         public int UserId {  get; set; }
-        public string FirstName { get; set; }
-        public string LastName { get; set; }
-        public string ProfilePicture { get; set; }
-        public string Email { get; set;}
-        public string Bio {  get; set;}
-        public string Gender { get; set; }
-        public List<Food> Foods { get; set; } = new List<Food>();
-        public List<Interest> Interests { get; set; } = new List<Interest>();
-        public List<Hobby> Hobbies { get; set; } = new List<Hobby>();
-        public User User { get; set; }
+        public string FirstName { get; set; } = null!;
+        public string LastName { get; set; } = null!;
+        public string ProfilePicture { get; set; } 
+        public string Email { get; set; } = null!;
+        public string Bio { get; set; } = null!;
+        public string Gender { get; set; } = null!;
+        
+        public List<PersonFood> PersonFoods { get; set; } = new List<PersonFood>();
+        public List<PersonInterest> PersonInterests { get; set; } = new List<PersonInterest>();
+        public List<PersonHobby> PersonHobbies { get; set; } = new List<PersonHobby>();
+        
+        public List<Food> Foods { get; set; }
+        public List<Interest> Interests { get; set; }
+        public List<Hobby> Hobbies { get; set; }
+
+        public User User { get; set; } = null!;
     }
 }

@@ -1,12 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TMM.DatingApp.BL.Models;
-using Microsoft.EntityFrameworkCore.Storage;
-using TMM.DatingApp.PL;
-using static System.Runtime.InteropServices.JavaScript.JSType;
+﻿using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace TMM.DatingApp.BL
 {
@@ -97,7 +89,7 @@ namespace TMM.DatingApp.BL
                     IDbContextTransaction transaction = null;
                     if (rollback) transaction = dc.Database.BeginTransaction();
 
-                    tblPersonProfile entity = dc.tblPersonProfiles.FirstOrDefault(pp => pp.Id == profile.Id);
+                    tblPersonProfile entity = dc.tblPersonProfiles.First(pp => pp.Id == profile.Id);
 
                     if (entity != null)
                     {
@@ -113,7 +105,6 @@ namespace TMM.DatingApp.BL
                     else
                     {
                         throw new Exception("Row does not exit");
-
                     }
 
                     if (rollback) transaction.Rollback();
@@ -139,7 +130,7 @@ namespace TMM.DatingApp.BL
                     if (rollback) transaction = dc.Database.BeginTransaction();
 
 
-                    tblPersonProfile entity = dc.tblPersonProfiles.FirstOrDefault(u => u.Id == id);
+                    tblPersonProfile entity = dc.tblPersonProfiles.First(u => u.Id == id);
 
                     if (entity != null)
                     {
@@ -169,7 +160,7 @@ namespace TMM.DatingApp.BL
             {
                 using (MatchMakerEntities dc = new MatchMakerEntities())
                 {
-                    tblPersonProfile entity = dc.tblPersonProfiles.FirstOrDefault(p => p.Id == id);
+                    tblPersonProfile entity = dc.tblPersonProfiles.First(p => p.Id == id);
 
                     if (entity != null)
                     {
@@ -182,7 +173,14 @@ namespace TMM.DatingApp.BL
                             ProfilePicture = entity.ProfilePicture,
                             Email = entity.Email,
                             Bio = entity.Bio,
-                            Gender = entity.Gender
+                            Gender = entity.Gender,
+                            PersonFoods = PersonFoodManager.Load(entity.Id),
+                            PersonHobbies = PersonHobbyManager.Load(entity.Id),
+                            PersonInterests = PersonInterestManager.Load(entity.Id),
+                            Foods = LoadFoods(PersonFoodManager.Load(entity.Id).Select(f => f.FoodId)),
+                            Hobbies = LoadHobbies(PersonHobbyManager.Load(entity.Id).Select(f => f.HobbyId)),
+                            Interests = LoadInterests(PersonInterestManager.Load(entity.Id).Select(f => f.InterestId)),
+                            User = UserManager.LoadById(entity.UserId)
                         };
                     }
                     else
@@ -216,7 +214,8 @@ namespace TMM.DatingApp.BL
                          p.UserId,
                          p.ProfilePicture,
                          p.Email,
-                         p.Bio
+                         p.Bio,
+                         p.Gender
                      })
                      .ToList()
                      .ForEach(profile => list.Add(new PersonProfile
@@ -227,11 +226,70 @@ namespace TMM.DatingApp.BL
                          UserId = profile.UserId,
                          ProfilePicture = profile.ProfilePicture,
                          Email = profile.Email,
-                         Bio = profile.Bio
+                         Bio = profile.Bio,
+                         Gender = profile.Gender,
+                         PersonFoods = PersonFoodManager.Load(profile.Id),
+                         PersonHobbies = PersonHobbyManager.Load(profile.Id),
+                         PersonInterests = PersonInterestManager.Load(profile.Id),
+                         Foods = LoadFoods(PersonFoodManager.Load(profile.Id).Select(f => f.FoodId)),
+                         Hobbies = LoadHobbies(PersonHobbyManager.Load(profile.Id).Select(f => f.HobbyId)),
+                         Interests = LoadInterests(PersonInterestManager.Load(profile.Id).Select(f => f.InterestId)),
+                         User = UserManager.LoadById(profile.UserId)
                      }));
 
                 }
 
+                return list;
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+        }
+        public static List<Food> LoadFoods(IEnumerable<int> personFoodIds)
+        {
+            try
+            {
+                List<Food> list = new List<Food>();
+                foreach (int id in personFoodIds)
+                {
+                    list.Add(FoodManager.LoadById(id));
+                }
+                return list;
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+        }
+        public static List<Hobby> LoadHobbies(IEnumerable<int> personHobbyIds)
+        {
+            try
+            {
+                List<Hobby> list = new List<Hobby>();
+                foreach (int id in personHobbyIds)
+                {
+                    list.Add(HobbyManager.LoadById(id));
+                }
+                return list;
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+        }
+        public static List<Interest> LoadInterests(IEnumerable<int> personInterestIds)
+        {
+            try
+            {
+                List<Interest> list = new List<Interest>();
+                foreach (int id in personInterestIds)
+                {
+                    list.Add(InterestManager.LoadById(id));
+                }
                 return list;
             }
             catch (Exception)
@@ -247,7 +305,7 @@ namespace TMM.DatingApp.BL
             {
                 using (MatchMakerEntities dc = new MatchMakerEntities())
                 {
-                    tblPersonProfile entity = dc.tblPersonProfiles.FirstOrDefault(p => p.UserId == userId);
+                    tblPersonProfile entity = dc.tblPersonProfiles.First(p => p.UserId == userId);
 
                     if (entity != null)
                     {
@@ -260,7 +318,14 @@ namespace TMM.DatingApp.BL
                             ProfilePicture = entity.ProfilePicture,
                             Email = entity.Email,
                             Bio = entity.Bio,
-                            Gender = entity.Gender
+                            Gender = entity.Gender,
+                            PersonFoods = PersonFoodManager.Load(entity.Id),
+                            PersonHobbies = PersonHobbyManager.Load(entity.Id),
+                            PersonInterests = PersonInterestManager.Load(entity.Id),
+                            Foods = LoadFoods(PersonFoodManager.Load(entity.Id).Select(f => f.FoodId)),
+                            Hobbies = LoadHobbies(PersonHobbyManager.Load(entity.Id).Select(f => f.HobbyId)),
+                            Interests = LoadInterests(PersonInterestManager.Load(entity.Id).Select(f => f.InterestId)),
+                            User = UserManager.LoadById(entity.UserId)
                         };
                     }
                     else

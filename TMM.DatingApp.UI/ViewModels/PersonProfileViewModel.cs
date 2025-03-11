@@ -28,9 +28,10 @@ namespace TMM.DatingApp.UI.ViewModels
         {
             // Edit mode
             PersonProfile = PersonProfileManager.LoadById(id);
-            FoodIds = PersonProfile.Foods.Select(f => f.Id);
-            InterestIds = PersonProfile.Interests.Select(i => i.Id);
-            HobbyIds = PersonProfile.Hobbies.Select(h => h.Id);
+
+            FoodIds = PersonProfile.PersonFoods.Select(f => f.FoodId);
+            InterestIds = PersonProfile.PersonInterests.Select(i => i.InterestId);
+            HobbyIds = PersonProfile.PersonHobbies.Select(h => h.HobbyId);
         }
     }
 }

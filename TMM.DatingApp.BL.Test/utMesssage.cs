@@ -1,9 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using TMM.DatingApp.BL.Models;
-
+﻿using TMM.DatingApp.BL.Models;
 
 namespace TMM.DatingApp.BL.Test
 {
@@ -70,6 +65,16 @@ namespace TMM.DatingApp.BL.Test
             Assert.IsNotNull(message);
             Assert.AreEqual(1, message.MatchId);
             Assert.IsFalse(string.IsNullOrEmpty(message.Content));
+        }
+
+        [TestMethod]
+        public void LoadUserSentAndRecieved()
+        {
+            //Sent by User1:
+            Assert.IsTrue(MessageManager.LoadMessagesSorted(1, 1, true).Count > 0); 
+
+            //Recieved by User1:
+            Assert.IsTrue(MessageManager.LoadMessagesSorted(1, 1, false).Count > 0);
         }
     }
 }

@@ -6,6 +6,6 @@
         public int PersonId { get; set; }
         public int FoodId { get; set; }
 
-
+        public string FoodName { get; set; } = null!;
     }
 }
