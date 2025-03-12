@@ -176,7 +176,7 @@
             }
         }
 
-        public static List<Message> LoadMessagesSorted(int matchId, int userId, bool isSent)
+        public static List<Message> LoadMessagesSorted(int matchId, int userId, bool isSent = true)
         {
             //Grabs all messages sent or recieved by the User
             try
