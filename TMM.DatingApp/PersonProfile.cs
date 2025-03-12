@@ -10,6 +10,8 @@
         public string Email { get; set; } = null!;
         public string Bio { get; set; } = null!;
         public string Gender { get; set; } = null!;
+
+        public string FullName { get { return FirstName + " " + LastName; } }
         
         public List<PersonFood> PersonFoods { get; set; } = new List<PersonFood>();
         public List<PersonInterest> PersonInterests { get; set; } = new List<PersonInterest>();
