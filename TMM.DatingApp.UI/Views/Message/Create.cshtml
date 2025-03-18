@@ -20,7 +20,7 @@
         display: flex;
         width: 100%;
         height: 30px;
-        justify-content: flex-start;
+        justify-content: flex-end;
         background-color: red;
     }
 
@@ -28,7 +28,7 @@
         display: flex;
         width: 100%;
         height: 30px;
-        justify-content: flex-end;
+        justify-content: flex-start;
         background-color: blue;
     }
 </style>
@@ -59,31 +59,30 @@
 
 <script>
     document.getElementById("sendButton").addEventListener("click", function (event) {
-        var userId = Http;
-        var message = document.getElementById("message").value
+    const userId = @userId;
+    const message = document.getElementById("message").value;
 
-        var newMessage = {
-            SenderId: userId,
-            Message: message,
-            DateTime: Date.now()
-        }
+    const newMessage = {
+        MatchId: 1,
+        SenderId: userId,
+        Content: message,
+        IsRead: false
+    };
 
-        console.log(newMessage);
-
-        // fetch("/Message/Create", {
-        //     method: "POST",
-        //     headers: {
-        //         "Content-Type": "application/json"
-        //     },
-        //     body: JSON.stringify({
-        //         SenderId: userId,
-        //         Message: message,
-        //         DateTime: Date.now()
-        //     })
-        // })
-        //     .then(response => response.json())
-        //     .then(data => {
-        //         console.log(data);
-        //     });
+    fetch('@Url.Action("Create", "Message")', {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(newMessage)
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log("Message sent successfully:", data);
+    })
+    .catch(error => {
+        console.error("Error:", error);
     });
+});
 </script>
+

@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using TMM.DatingApp.BL.Models;
 
 namespace TMM.DatingApp.UI.Controllers
 {
@@ -22,21 +23,31 @@ namespace TMM.DatingApp.UI.Controllers
         // GET: MessageController/Create
         public ActionResult Create()
         {
-            return View();
+            List<Message> messages = MessageManager.Load(1);
+            messages = messages.OrderBy(m => m.DateSent).ToList();
+            return View(messages);
         }
 
         // POST: MessageController/Create
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Create([FromBody] Message message)
+        public IActionResult Create([FromBody] Message message)
         {
             try
             {
-                return RedirectToAction(nameof(Index));
+                int results = MessageManager.Insert(message);
+
+                if (results == 1)
+                {
+                    return Json(new { success = true });
+                }
+                else
+                {
+                    return Json(new { success = false, message = "Error occurred creating message" });
+                }
             }
-            catch
+            catch (Exception ex)
             {
-                return View();
+                return Json(new { success = false, message = ex.Message });
             }
         }
 

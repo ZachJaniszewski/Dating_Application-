@@ -158,8 +158,8 @@
                             Content = entity.Message,
                             IsRead = entity.IsRead,
                             DateSent = entity.DateSent,
-                            SenderProfile = PersonProfileManager.LoadById(entity.SenderId),
-                            Match = MatchManager.LoadById(entity.MatchId)
+                            //SenderProfile = PersonProfileManager.LoadById(entity.senderid),
+                            //match = matchmanager.loadbyid(entity.matchid)
                         };
                     }
                     else
@@ -188,19 +188,19 @@
                 if (profile == null) throw new Exception("User not found");
 
                 List<Message> Messages = new List<Message>();
-                foreach (Message message in allMessages)
-                {
-                    if (isSent && message.SenderProfile.Id == profile.Id)
-                    {
-                        //Grab all messages sent by User
-                        Messages.Add(message);
-                    }
-                    else if(!isSent && message.SenderProfile.Id != profile.Id)
-                    {
-                        //Grab all messages recieved by User
-                        Messages.Add(message);
-                    } 
-                }
+                //foreach (Message message in allMessages)
+                //{
+                //    if (isSent && message.SenderProfile.Id == profile.Id)
+                //    {
+                //        //Grab all messages sent by User
+                //        Messages.Add(message);
+                //    }
+                //    else if(!isSent && message.SenderProfile.Id != profile.Id)
+                //    {
+                //        //Grab all messages recieved by User
+                //        Messages.Add(message);
+                //    } 
+                //}
 
                 //Sort by date before returning
                 //If date is not in desired order, replace with Messages.OrderByDescending(...
@@ -245,8 +245,8 @@
                          Content = message.Message,
                          IsRead = message.IsRead,
                          DateSent = message.DateSent,
-                         Match = MatchManager.LoadById(message.MatchId),
-                         SenderProfile = PersonProfileManager.LoadById(message.SenderId)
+                         //Match = MatchManager.LoadById(message.MatchId),
+                         //SenderProfile = PersonProfileManager.LoadById(message.SenderId)
                      }));
                 }
 
