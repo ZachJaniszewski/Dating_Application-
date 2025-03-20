@@ -1,8 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using TMM.DatingApp.BL.Models;
-
-namespace TMM.DatingApp.UI.Controllers
+﻿namespace TMM.DatingApp.UI.Controllers
 {
     public class MessageController : Controller
     {
@@ -38,7 +34,7 @@ namespace TMM.DatingApp.UI.Controllers
 
                 if (results == 1)
                 {
-                    return Json(new { success = true });
+                    return RedirectToAction("Create");
                 }
                 else
                 {

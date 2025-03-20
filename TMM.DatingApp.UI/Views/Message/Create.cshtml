@@ -76,10 +76,6 @@
         },
         body: JSON.stringify(newMessage)
     })
-    .then(response => response.json())
-    .then(data => {
-        console.log("Message sent successfully:", data);
-    })
     .catch(error => {
         console.error("Error:", error);
     });
