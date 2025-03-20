@@ -41,13 +41,14 @@ namespace TMM.Utility
             _connection.StopAsync();
         }
 
-        public void ConnectToChannel()
+        public void ConnectToChannel(string user)
         {
             Start();
+            string message = $"{user} connection...";
 
             try
             {
-                _connection.InvokeAsync("SendMessage", "System",);
+                _connection.InvokeAsync("SendMessage", "System", message);
             }
             catch (Exception ex)
             {

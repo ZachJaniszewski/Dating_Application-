@@ -1,17 +1,9 @@
 ﻿using Microsoft.AspNetCore.SignalR;
-using TMM.DatingApp.API.Hubs;
 
 namespace TMM.DatingApp.UI.Controllers
 {
     public class MessageController : Controller
     {
-        private readonly IHubContext<TMMDatingAppHub> _hubContext;
-
-        public MessageController(IHubContext<TMMDatingAppHub> hubContext)
-        {
-            _hubContext = hubContext;
-        }
-
         // GET: MessageController
         public ActionResult Index()
         {
@@ -44,7 +36,6 @@ namespace TMM.DatingApp.UI.Controllers
 
                 if (results == 1)
                 {
-                    await _hubContext.Clients.All.SendAsync("NewMessageReceived");
                     return Json(new { success = true, message = "Message created successfully" });
                 }
                 else
