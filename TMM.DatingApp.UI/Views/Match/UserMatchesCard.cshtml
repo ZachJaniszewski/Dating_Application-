@@ -28,7 +28,7 @@
         IEnumerable<Match> matchesExcludingUserP2 = Model.Where(m => m.Person2.Id != personId);
     }
 
-    
+
     @for(int i = 1; i <= 2; i++)
     {//Going through twice: 1st time checking and grabbing person1; 2nd time checking and grabbing person2
         IEnumerable<Match> matches;
@@ -42,7 +42,7 @@
 
             <div class="card">
                 <div class="card-header rounded-top">
-                    <h4 class="card-title-border"><strong>@matchProfile.FullName</strong></h4>
+                    <h4 class="card-title-border"><strong>@matchProfile.FullName, @matchProfile.Age</strong></h4>
                 </div>
                 <div class="card-body card-text">
                     <div class="card-left">
@@ -50,11 +50,18 @@
                     </div>
                     <p class="card-right">
                         <strong>Gender:</strong> @matchProfile.Gender <br />
-                        @*<strong>Age:</strong> @matchProfile.Age <br />*@
                     </p>
                 </div>
                 <div class="card-footer">
-                    <a class="btn btn-sm btn-primary" asp-route-id="@item.Id" asp-action="Details">Details</a>
+                    @if (i == 1)
+                    {
+                        <a class="btn btn-sm btn-primary" asp-route-id="@item.Person1.Id" asp-action="ViewProfile">View Profile</a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-sm btn-primary" asp-route-id="@item.Person2.Id" asp-action="ViewProfile">View Profile</a>
+
+                    }
                 </div>
             </div>
         }

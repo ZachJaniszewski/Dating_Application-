@@ -1,9 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using TMM.DatingApp.BL.Models;
-using TMM.DatingApp.PL;
+﻿using TMM.DatingApp.BL.Models;
 
 namespace TMM.DatingApp.BL.Test
 {
@@ -20,7 +15,7 @@ namespace TMM.DatingApp.BL.Test
         public void InsertTest()
         {
             int id = 0;
-            int results = PersonProfileManager.Insert("James", "Smith", 1, "image here", "jsmith@gmail.com", "Here to find love", "Male", ref id, true);
+            int results = PersonProfileManager.Insert("James", "Smith", 1, "image here", "jsmith@gmail.com", "Here to find love", "Male", 21, ref id, true);
             Assert.AreEqual(1, results);
         }
 
@@ -37,7 +32,8 @@ namespace TMM.DatingApp.BL.Test
                 ProfilePicture = "image here",
                 Email = "sanderson@gmail.com",
                 Bio = "Love traveling the world",
-                Gender = "Male"
+                Gender = "Male",
+                Age = 21
             };
 
             int results = PersonProfileManager.Insert(profile, true);

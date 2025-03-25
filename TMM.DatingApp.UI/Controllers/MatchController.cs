@@ -23,5 +23,9 @@
                 throw;
             }
         }
+        public IActionResult ViewProfile(int id)
+        {
+            return View(PersonProfileManager.LoadById(id));
+        }
     }
 }
