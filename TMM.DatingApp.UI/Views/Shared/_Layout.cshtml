@@ -24,7 +24,7 @@
                 </a>
 
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                aria-expanded="false" aria-label="Toggle navigation">
+                        aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
@@ -38,13 +38,13 @@
                         </li>
                         @{
                             var username = HttpContextAccessor.HttpContext?.Session.GetString("username");
-                            if (username != null && username != string.Empty) {
+                            if (username != null && username != string.Empty)
+                            {
                                 <li class="nav-item">
                                     <a class="nav-link text-dark" asp-area="" asp-controller="Match" asp-action="Index">View Your Matches</a>
                                 </li>
                             }
                         }
-                        
                     </ul>
 
 
@@ -55,45 +55,27 @@
                                 int? personProfileId = null;
                                 if (user != null) personProfileId = TMM.DatingApp.BL.PersonProfileManager.LoadByUserId(user.Id).Id;
 
-                                if (personProfileId != null)
-                                {
-                                <li class="mt-2" style="margin-right: 0.5rem"><a asp-controller="personProfile" asp-action="details" asp-route-id="@personProfileId">Profile</a></li>
-                                }
+                                // if (personProfileId != null)
+                                // {
+                                // <li class="mt-2" style="margin-right: 0.5rem"><a asp-controller="personProfile" asp-action="details" asp-route-id="@personProfileId">Profile</a></li>
+                                // }
                             }
 
                             @{
                                 TMM.DatingApp.BL.UserManager.Seed();
                                 username = HttpContextAccessor.HttpContext?.Session.GetString("username");
-                                if (username != null && username != string.Empty)
-                                {
-                                    username = username.Replace("\"", "");
-                                    <li class="mt-2"><a asp-controller="User" asp-action="Logout">Logout</a></li>
+                                var profilePicture = HttpContextAccessor.HttpContext?.Session.GetString("profilePicture") ?? "~/images/default-profile.jpg";
 
-                                }
-                                else
-                                {
-                                    <li><a asp-controller="User" asp-action="Login">Login</a></li>
-                                }
-                                <a class="nav-link text-dark">@username</a>
+                                // if (username != null && username != string.Empty)
+                                // {
+                                //     username = username.Replace("\"", "");
+                                // <li class="mt-2"><a asp-controller="User" asp-action="Logout">Logout</a></li>
+                                // }
+                            // <a class="nav-link text-dark">@username</a>
                             }
-                        </li>
-                    </ul>
 
-                    @* <!-- Profile Section -->
-                    <ul class="navbar-nav">
-                        @{
-                            TMM.DatingApp.BL.UserManager.Seed();
-                            var username = HttpContextAccessor.HttpContext?.Session.GetString("username");
-                            var profilePicture = HttpContextAccessor.HttpContext?.Session.GetString("profilePicture") ?? "~/images/default-profile.jpg";
-
-                            if (!string.IsNullOrEmpty(username))
+                            @if (username != null && username != string.Empty)
                             {
-                                username = username.Replace("\"", "");
-                            }
-                        }
-
-                        @if (!string.IsNullOrEmpty(username))
-                        {
                             <li class="nav-item dropdown">
                                 <a class="nav-link d-flex align-items-center profile-dropdown" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                     <img src="@profilePicture" alt="Profile" class="profile-img">
@@ -101,37 +83,33 @@
                                 </a>
 
                                 <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
-                                    <li><a class="dropdown-item" asp-controller="User" asp-action="Profile">Profile</a></li>
+                                    <li><a class="dropdown-item" asp-controller="personProfile" asp-action="details" asp-route-id="@personProfileId"> Profile</a></li>
                                     <li><hr class="dropdown-divider"></li>
                                     <li><a class="dropdown-item" asp-controller="User" asp-action="Logout">Logout</a></li>
                                 </ul>
                             </li>
-                        }
-                        else
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="User" asp-action="Login">Login</a>
-                            </li>
-                        }
-                    </ul> *@
-                </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
+                            }
+                        </ul>
 
-    <footer class="border-top footer text-muted">
+
+                    </div>
+                </div>
+            </nav>
+        </header>
         <div class="container">
-            &copy; 2025 - TMM.DatingApp.UI - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            <main role="main" class="pb-3">
+                                        @RenderBody()
+            </main>
         </div>
-    </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
-</body>
-</html>
+
+        <footer class="border-top footer text-muted">
+            <div class="container">
+                &copy; 2025 - TMM.DatingApp.UI - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            </div>
+        </footer>
+        <script src="~/lib/jquery/dist/jquery.min.js"></script>
+        <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="~/js/site.js" asp-append-version="true"></script>
+                                @await RenderSectionAsync("Scripts", required: false)
+    </body>
+    </html>
