@@ -1,8 +1,8 @@
 ﻿namespace TMM.DatingApp.BL
 {
-   public class FoodManager
+   public static class FoodManager
     {
-        public int Insert(string name,
+        public static int Insert(string name,
                                   ref int id,
                                    bool rollback = false)
         {
@@ -26,7 +26,7 @@
             }
         }
 
-        public int Insert(Food food, bool rollback = false)
+        public static int Insert(Food food, bool rollback = false)
         {
             try
             {
@@ -57,7 +57,7 @@
 
         }
 
-        public int Update(Food food, bool rollback = false)
+        public static int Update(Food food, bool rollback = false)
         {
             try
             {
@@ -94,7 +94,7 @@
 
         }
 
-        public int Delete(int id, bool rollback = false)
+        public static int Delete(int id, bool rollback = false)
         {
             try
             {
@@ -128,7 +128,7 @@
             }
         }
 
-        public Food LoadById(int id)
+        public static Food LoadById(int id)
         {
 
             try
@@ -159,7 +159,7 @@
             }
         }
 
-        public List<Food> Load()
+        public static List<Food> Load()
         {
             try
             {

@@ -1,8 +1,8 @@
 ﻿namespace TMM.DatingApp.BL
 {
-    public class PersonProfileManager
+    public static class PersonProfileManager
     {
-        public int Insert(string firstName,
+        public static int Insert(string firstName,
                                    string lastName,
                                    int userId,
                                    string profilPicture,
@@ -40,7 +40,7 @@
             }
         }
 
-        public int Insert(PersonProfile profile, bool rollback = false)
+        public static int Insert(PersonProfile profile, bool rollback = false)
         {
             try
             {
@@ -76,7 +76,7 @@
 
         }
 
-        public int Update(PersonProfile profile, bool rollback = false)
+        public static int Update(PersonProfile profile, bool rollback = false)
         {
             try
             {
@@ -117,7 +117,7 @@
 
         }
 
-        public int Delete(int id, bool rollback = false)
+        public static int Delete(int id, bool rollback = false)
         {
             try
             {
@@ -151,7 +151,7 @@
             }
         }
 
-        public PersonProfile LoadById(int id)
+        public static PersonProfile LoadById(int id)
         {
 
             try
@@ -195,7 +195,7 @@
             }
         }
 
-        public List<PersonProfile> Load()
+        public static List<PersonProfile> Load()
         {
             try
             {
@@ -245,15 +245,14 @@
                 throw;
             }
         }
-        public List<Food> LoadFoods(IEnumerable<int> personFoodIds)
+        public static List<Food> LoadFoods(IEnumerable<int> personFoodIds)
         {
             try
             {
                 List<Food> list = new List<Food>();
-                FoodManager foodManager = new FoodManager();
                 foreach (int id in personFoodIds)
                 {
-                    list.Add(foodManager.LoadById(id));
+                    list.Add(FoodManager.LoadById(id));
                 }
                 return list;
             }
@@ -263,7 +262,7 @@
                 throw;
             }
         }
-        public List<Hobby> LoadHobbies(IEnumerable<int> personHobbyIds)
+        public static List<Hobby> LoadHobbies(IEnumerable<int> personHobbyIds)
         {
             try
             {
@@ -280,7 +279,7 @@
                 throw;
             }
         }
-        public List<Interest> LoadInterests(IEnumerable<int> personInterestIds)
+        public static List<Interest> LoadInterests(IEnumerable<int> personInterestIds)
         {
             try
             {
@@ -298,7 +297,7 @@
             }
         }
 
-        public PersonProfile LoadByUserId(int userId)
+        public static PersonProfile LoadByUserId(int userId)
         {
             try
             {
