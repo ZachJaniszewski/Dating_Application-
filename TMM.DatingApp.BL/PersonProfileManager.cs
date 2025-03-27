@@ -1,10 +1,8 @@
-﻿using static System.Runtime.InteropServices.JavaScript.JSType;
-
-namespace TMM.DatingApp.BL
+﻿namespace TMM.DatingApp.BL
 {
-    public static class PersonProfileManager
+    public class PersonProfileManager
     {
-        public static int Insert(string firstName,
+        public int Insert(string firstName,
                                    string lastName,
                                    int userId,
                                    string profilPicture,
@@ -42,7 +40,7 @@ namespace TMM.DatingApp.BL
             }
         }
 
-        public static int Insert(PersonProfile profile, bool rollback = false)
+        public int Insert(PersonProfile profile, bool rollback = false)
         {
             try
             {
@@ -78,7 +76,7 @@ namespace TMM.DatingApp.BL
 
         }
 
-        public static int Update(PersonProfile profile, bool rollback = false)
+        public int Update(PersonProfile profile, bool rollback = false)
         {
             try
             {
@@ -119,7 +117,7 @@ namespace TMM.DatingApp.BL
 
         }
 
-        public static int Delete(int id, bool rollback = false)
+        public int Delete(int id, bool rollback = false)
         {
             try
             {
@@ -153,7 +151,7 @@ namespace TMM.DatingApp.BL
             }
         }
 
-        public static PersonProfile LoadById(int id)
+        public PersonProfile LoadById(int id)
         {
 
             try
@@ -197,7 +195,7 @@ namespace TMM.DatingApp.BL
             }
         }
 
-        public static List<PersonProfile> Load()
+        public List<PersonProfile> Load()
         {
             try
             {
@@ -247,14 +245,15 @@ namespace TMM.DatingApp.BL
                 throw;
             }
         }
-        public static List<Food> LoadFoods(IEnumerable<int> personFoodIds)
+        public List<Food> LoadFoods(IEnumerable<int> personFoodIds)
         {
             try
             {
                 List<Food> list = new List<Food>();
+                FoodManager foodManager = new FoodManager();
                 foreach (int id in personFoodIds)
                 {
-                    list.Add(FoodManager.LoadById(id));
+                    list.Add(foodManager.LoadById(id));
                 }
                 return list;
             }
@@ -264,7 +263,7 @@ namespace TMM.DatingApp.BL
                 throw;
             }
         }
-        public static List<Hobby> LoadHobbies(IEnumerable<int> personHobbyIds)
+        public List<Hobby> LoadHobbies(IEnumerable<int> personHobbyIds)
         {
             try
             {
@@ -281,7 +280,7 @@ namespace TMM.DatingApp.BL
                 throw;
             }
         }
-        public static List<Interest> LoadInterests(IEnumerable<int> personInterestIds)
+        public List<Interest> LoadInterests(IEnumerable<int> personInterestIds)
         {
             try
             {
@@ -299,7 +298,7 @@ namespace TMM.DatingApp.BL
             }
         }
 
-        public static PersonProfile LoadByUserId(int userId)
+        public PersonProfile LoadByUserId(int userId)
         {
             try
             {

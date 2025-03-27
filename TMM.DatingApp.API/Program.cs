@@ -2,6 +2,11 @@ using TMM.DatingApp.API.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddDbContextPool<MatchMakerEntities>(options =>
+{
+    options.UseSqlServer(builder.Configuration.GetConnectionString("MatchMakerConnection"));
+});
+
 // Add services to the container.
 builder.Services.AddSignalR().AddJsonProtocol(options => { options.PayloadSerializerOptions.PropertyNamingPolicy = null; });
 
@@ -20,11 +25,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
 app.UseRouting();
-
 app.UseAuthorization();
-
 app.MapControllers();
 
 app.UseEndpoints(endpoints =>

@@ -145,7 +145,7 @@
             {
                 using (MatchMakerEntities dc = new MatchMakerEntities())
                 {
-                    tblMatch entity = dc.tblMatches.First(m => m.Id == id);
+                    tblMatch entity = dc.tblMatches.First(m => m.Id == id)
 
                     if (entity != null)
                     {
