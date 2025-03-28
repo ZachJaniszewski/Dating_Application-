@@ -112,7 +112,7 @@ namespace TMM.DatingApp.BL
                     }
                     else
                     {
-                        throw new Exception("User not found.");
+                        throw new Exception();
                     }
                 }
                 return results;
@@ -288,8 +288,8 @@ namespace TMM.DatingApp.BL
 
                     user = new User
                     {
-                        UserName = "MichaelDessambles",
-                        Password = "MichaelDessambles"
+                        UserName = "MichaelDessables",
+                        Password = "MichaelDessables"
                     };
                     Insert(user);
                 }

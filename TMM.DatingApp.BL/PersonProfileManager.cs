@@ -160,7 +160,7 @@ namespace TMM.DatingApp.BL
             {
                 using (MatchMakerEntities dc = new MatchMakerEntities())
                 {
-                    tblPersonProfile entity = dc.tblPersonProfiles.First(p => p.Id == id);
+                    tblPersonProfile entity = dc.tblPersonProfiles.FirstOrDefault(p => p.Id == id);
 
                     if (entity != null)
                     {
