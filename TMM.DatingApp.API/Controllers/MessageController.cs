@@ -1,9 +1,18 @@
-﻿namespace TMM.DatingApp.API.Controllers
+﻿using Microsoft.AspNetCore.SignalR;
+
+namespace TMM.DatingApp.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
     public class MessageController : ControllerBase
     {
+        private readonly IHubContext<TMMDatingAppHub> _hubContext;
+
+        public MessageController(IHubContext<TMMDatingAppHub> hubContext)
+        {
+            _hubContext = hubContext;
+        }
+
         // GET: api/<MessageController>
         [HttpGet]
         public IEnumerable<Message> Get()
@@ -20,9 +29,24 @@
 
         // POST api/<MessageController>
         [HttpPost]
-        public void Post([FromBody] Message message)
+        public async Task<IActionResult> Post([FromBody] Message message)
         {
+            // 1) Insert into DB
             int result = MessageManager.Insert(message);
+
+            if (result > 0)
+            {
+                // 2) Notify only the group for this match
+                await _hubContext.Clients
+                    .Group($"match_{message.MatchId}")
+                    .SendAsync("NewMessageReceived", message);
+
+                return Ok(message);
+            }
+            else
+            {
+                return StatusCode(500, "Error inserting message");
+            }
         }
 
         // PUT api/<MessageController>/5

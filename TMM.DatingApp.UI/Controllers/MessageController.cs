@@ -1,4 +1,7 @@
 ﻿using Microsoft.AspNetCore.SignalR;
+using Newtonsoft.Json.Linq;
+using Newtonsoft.Json;
+using System.IO;
 
 namespace TMM.DatingApp.UI.Controllers
 {
@@ -90,5 +93,149 @@ namespace TMM.DatingApp.UI.Controllers
                 return View();
             }
         }
+
+        #region "Web-API"
+        private static HttpClient InitializeClient()
+        {
+            HttpClient client = new HttpClient();
+            client.BaseAddress = new Uri("https://localhost:7136/api/");
+            return client;
+        }
+
+        public IActionResult Get()
+        {
+            ViewBag.Title = "List of All Messages";
+            HttpClient client = InitializeClient();
+
+            // Call the API
+            HttpResponseMessage response = client.GetAsync("Message").Result;
+
+            // Parse the result
+            string result = response.Content.ReadAsStringAsync().Result;
+            dynamic items = (JArray)JsonConvert.DeserializeObject(result);
+            List<Message> Messages = items.ToObject<List<Message>>();
+
+            return View(nameof(Index), Messages);
+        }
+
+        public IActionResult GetOne(int id)
+        {
+            ViewBag.Title = "Message Details";
+            HttpClient client = InitializeClient();
+
+            // Call the API
+            HttpResponseMessage response = client.GetAsync("Message/" + id).Result;
+
+            // Parse the result
+            string result = response.Content.ReadAsStringAsync().Result;
+            dynamic item = JsonConvert.DeserializeObject(result);
+            BL.Models.Message Message = item.ToObject<Message>();
+
+            return View(nameof(Details), Message);
+
+        }
+
+        public IActionResult Insert()
+        {
+            ViewBag.Title = "Create";
+            Message message = new Message();
+            return View(nameof(Create), message);
+        }
+
+        [HttpPost]
+        public IActionResult Insert(Message message)
+        {
+            try
+            {
+                HttpClient client = InitializeClient();
+
+                string serializedObject = JsonConvert.SerializeObject(message);
+                var content = new StringContent(serializedObject);
+                content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
+
+                // Call the api
+                HttpResponseMessage response = client.PostAsync("Message", content).Result;
+                return RedirectToAction(nameof(Get));
+
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Error = ex.Message;
+                return View(nameof(Create), message);
+            }
+        }
+
+        public IActionResult Update(int id)
+        {
+            ViewBag.Title = "Update";
+            HttpClient client = InitializeClient();
+
+            // Call the API
+            HttpResponseMessage response = client.GetAsync("Message/" + id).Result;
+
+            // Parse the result
+            string result = response.Content.ReadAsStringAsync().Result;
+            dynamic item = JsonConvert.DeserializeObject(result);
+            BL.Models.Message message = item.ToObject<BL.Models.Message>();
+
+            return View(nameof(Edit), message);
+        }
+
+        [HttpPost]
+        public IActionResult Update(int id, Message message)
+        {
+            try
+            {
+                HttpClient client = InitializeClient();
+                string serializedObject = JsonConvert.SerializeObject(message);
+
+                var content = new StringContent(serializedObject);
+                content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
+                HttpResponseMessage response = client.PutAsync("Message/" + id, content).Result;
+                if (!response.IsSuccessStatusCode)
+                {
+                    throw new Exception(response.StatusCode.ToString());
+                }
+                return RedirectToAction(nameof(Get));
+
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Error = ex.Message;
+                return View(nameof(Edit), message);
+            }
+        }
+
+        public IActionResult Remove(int id)
+        {
+            HttpClient client = InitializeClient();
+
+            // Call the API
+            HttpResponseMessage response = client.GetAsync("Message/" + id).Result;
+
+            // Parse the result
+            string result = response.Content.ReadAsStringAsync().Result;
+            dynamic item = JsonConvert.DeserializeObject(result);
+            Message message = item.ToObject<Message>();
+
+            return View(nameof(Delete), message);
+        }
+
+        [HttpPost]
+        public IActionResult Remove(int id, Message message)
+        {
+            try
+            {
+                HttpClient client = InitializeClient();
+                HttpResponseMessage response = client.DeleteAsync("Message/" + id).Result;
+                return RedirectToAction(nameof(Get));
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Error = ex.Message;
+                return View(nameof(Delete), message);
+            }
+        }
+        #endregion
     }
 }

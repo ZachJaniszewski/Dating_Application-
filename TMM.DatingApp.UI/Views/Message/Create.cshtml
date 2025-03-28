@@ -39,7 +39,12 @@
 
 
 <div class="parentContainer">
-    <div style="height: 100%; width: 100%">
+    // Hidden input for userId
+    <input type="hidden" id="userId" value="@userId" />
+    
+    // Hidden input for matchId
+    <input type="hidden" id="matchId" value="1" />
+    <div id="chatContainer"  style="height: 100%; width: 100%">
         @foreach (var item in Model)
         {
             <span style="margin-top: 1em;" class="@(item.SenderId == userId ? "currentUserMessage" : "otherUserMessage")">
@@ -60,24 +65,66 @@
 <script>
     document.getElementById("sendButton").addEventListener("click", function (event) {
     const userId = @userId;
-    const message = document.getElementById("message").value;
+    const messageInput = document.getElementById("message");
+    const message = messageInput.value;
 
     const newMessage = {
         MatchId: 1,
         SenderId: userId,
-        Content: message,
-        IsRead: false
+        Content: message
     };
 
-    fetch('@Url.Action("Create", "Message")', {
+        fetch("https://localhost:7136/api/Message", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
         },
         body: JSON.stringify(newMessage)
-    })
-    .catch(error => {
-        console.error("Error:", error);
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(() => {
+            messageInput.value = "";
+        })
+        .catch(error => {
+            console.error("Error:", error);
+        });
     });
-});
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.js"></script>
+<script>
+    // Define the user id
+    const userId = @userId;
+    console.log(userId)
+
+    // 1) Create a connection
+    const connection = new signalR.HubConnectionBuilder()
+        .withUrl("https://localhost:7136/TMMDatingAppHub")
+        .build();
+
+    // 2) Start the connection
+    connection.start()
+        .then(() => {
+            // Let's say you have a variable matchId in scope
+            connection.invoke("JoinMatchGroup", 1).catch(err => console.error(err.toString()));
+        })
+        .catch(err => console.error(err.toString()));
+
+    // 3) Listen for messages
+    connection.on("NewMessageReceived", (message) => {
+        console.log(message)
+       // Add the new message to the chatContainer
+        const chatContainer = document.getElementById("chatContainer");
+        const newMessage = document.createElement("span");
+        newMessage.innerText = message.Content;
+        newMessage.style.marginTop = "1em";
+        newMessage.className = message.SenderId == userId ? "currentUserMessage" : "otherUserMessage";
+        console.log(newMessage)
+        chatContainer.appendChild(newMessage);
+    });
 </script>

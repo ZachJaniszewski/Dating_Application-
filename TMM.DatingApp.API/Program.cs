@@ -1,14 +1,31 @@
-using TMM.DatingApp.API.Hubs;
-
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddDbContextPool<MatchMakerEntities>(options =>
+// Add services to the container.
+// Allow CORS
+builder.Services.AddCors(options =>
 {
-    options.UseSqlServer(builder.Configuration.GetConnectionString("MatchMakerConnection"));
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.WithOrigins("https://localhost:7080")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontend",
+        policy => policy
+            .WithOrigins("https://localhost:7080")
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+            .AllowCredentials());
 });
 
 // Add services to the container.
-builder.Services.AddSignalR().AddJsonProtocol(options => { options.PayloadSerializerOptions.PropertyNamingPolicy = null; });
+builder.Services.AddSignalR().AddJsonProtocol(options => { 
+    options.PayloadSerializerOptions.PropertyNamingPolicy = null; 
+});
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
@@ -25,14 +42,19 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.UseRouting();
+
+app.UseCors("AllowFrontend");
+
 app.UseAuthorization();
+
 app.MapControllers();
+
+app.UseRouting();
 
 app.UseEndpoints(endpoints =>
 {
     endpoints.MapControllers();
-    endpoints.MapHub<TMMDatingAppHub>("/tmmdatingapphub");
+    endpoints.MapHub<TMMDatingAppHub>("/TMMDatingAppHub");
 });
 
 app.Run();
