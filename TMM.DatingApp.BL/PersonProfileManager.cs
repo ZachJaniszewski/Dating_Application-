@@ -11,6 +11,7 @@ namespace TMM.DatingApp.BL
                                    string email,
                                    string bio,
                                    string gender,
+                                   DateTime birthday,
                                    ref int id,
                                    bool rollback = false)
         {
@@ -25,7 +26,8 @@ namespace TMM.DatingApp.BL
                     ProfilePicture = profilPicture,
                     Email = email,
                     Bio = bio,
-                    Gender = gender
+                    Gender = gender,
+                    Birthday = birthday
 
                 };
 
@@ -61,6 +63,7 @@ namespace TMM.DatingApp.BL
                     entity.Email = profile.Email;
                     entity.Bio = profile.Bio;
                     entity.Gender = profile.Gender;
+                    entity.Birthday = profile.Birthday;
 
                     profile.Id = entity.Id;
                     dc.tblPersonProfiles.Add(entity);
@@ -100,6 +103,7 @@ namespace TMM.DatingApp.BL
                         entity.Email = profile.Email;
                         entity.Bio = profile.Bio;
                         entity.Gender = profile.Gender;
+                        entity.Birthday = profile.Birthday;
                         results = dc.SaveChanges();
                     }
                     else
@@ -174,6 +178,7 @@ namespace TMM.DatingApp.BL
                             Email = entity.Email,
                             Bio = entity.Bio,
                             Gender = entity.Gender,
+                            Birthday = entity.Birthday,
                             PersonFoods = PersonFoodManager.Load(entity.Id),
                             PersonHobbies = PersonHobbyManager.Load(entity.Id),
                             PersonInterests = PersonInterestManager.Load(entity.Id),
@@ -215,7 +220,8 @@ namespace TMM.DatingApp.BL
                          p.ProfilePicture,
                          p.Email,
                          p.Bio,
-                         p.Gender
+                         p.Gender,
+                         p.Birthday
                      })
                      .ToList()
                      .ForEach(profile => list.Add(new PersonProfile
@@ -228,6 +234,7 @@ namespace TMM.DatingApp.BL
                          Email = profile.Email,
                          Bio = profile.Bio,
                          Gender = profile.Gender,
+                         Birthday = profile.Birthday,
                          PersonFoods = PersonFoodManager.Load(profile.Id),
                          PersonHobbies = PersonHobbyManager.Load(profile.Id),
                          PersonInterests = PersonInterestManager.Load(profile.Id),
@@ -319,6 +326,7 @@ namespace TMM.DatingApp.BL
                             Email = entity.Email,
                             Bio = entity.Bio,
                             Gender = entity.Gender,
+                            Birthday = entity.Birthday,
                             PersonFoods = PersonFoodManager.Load(entity.Id),
                             PersonHobbies = PersonHobbyManager.Load(entity.Id),
                             PersonInterests = PersonInterestManager.Load(entity.Id),

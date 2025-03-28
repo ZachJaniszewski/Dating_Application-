@@ -20,4 +20,6 @@ public partial class tblPersonProfile
     public string Bio { get; set; } = null!;
 
     public string Gender { get; set; } = null!;
+
+    public DateTime? Birthday { get; set; }
 }
