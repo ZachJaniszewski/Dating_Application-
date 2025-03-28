@@ -1,0 +1,55 @@
+﻿@model TMM.DatingApp.BL.Models.PersonProfile
+
+@{
+    ViewData["Title"] = "ViewProfile";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div>
+    <a asp-controller="Match" asp-action="Index">Back to meeting new people</a> <br />
+    <h3>@Html.DisplayFor(model => model.FirstName)  @Html.DisplayFor(model => model.LastName), @Html.DisplayFor(model => model.Age)</h3>
+    <img class="card-img-sm" src="/images/default_profile_pic.png" />
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Email)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Email)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Bio)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Bio)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Gender)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Gender)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Foods)
+        </dt>
+        <dd class="col-sm-10">
+            @string.Join(", ", Model.Foods.Select(food => food.Name))
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Interests)
+        </dt>
+        <dd class="col-sm-10">
+            @string.Join(", ", Model.Interests.Select(interest => interest.Name))
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Hobbies)
+        </dt>
+        <dd class="col-sm-10">
+            @string.Join(", ", Model.Hobbies.Select(hobby => hobby.Name))
+        </dd>
+    </dl>
+
+    @{
+        //Add ability to "like" a person
+    }
+</div>
