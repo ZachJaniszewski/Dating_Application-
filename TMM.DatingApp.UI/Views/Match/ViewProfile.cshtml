@@ -4,31 +4,26 @@
     ViewData["Title"] = "ViewProfile";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
+
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    // Grabbing the user's profile
+    var user = HttpContextAccessor.HttpContext?.Session.GetObject<User>("user");
+}
 <div>
     <a asp-controller="Match" asp-action="Index">Back to meeting new people</a> <br />
     <h3>@Html.DisplayFor(model => model.FirstName)  @Html.DisplayFor(model => model.LastName), @Html.DisplayFor(model => model.Age)</h3>
     <img class="card-img-sm" src="/images/default_profile_pic.png" />
-    <hr />
 
     <dl class="row">
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Email)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Email)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Bio)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Bio)
-        </dd>
+        @* 
         <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.Gender)
         </dt>
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.Gender)
-        </dd>
+        </dd> *@
         <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.Foods)
         </dt>
@@ -47,9 +42,35 @@
         <dd class="col-sm-10">
             @string.Join(", ", Model.Hobbies.Select(hobby => hobby.Name))
         </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Bio)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Bio)
+        </dd>
     </dl>
 
     @{
+        string messageText = "";
+
         //Add ability to "like" a person
+        <button id="btnLike" onclick="LikePerson(@Model.Id, @user.Id)" class="btn-sm, rounded">Like</button>
+        <script>
+            function LikePerson(personId, userId){
+                //Grab the match with these two users and input that the User "Liked" the person
+                
+                const paragraph = document.getElementById("message");
+                paragraph.textContent = "Like person with Id: " + personId;
+            }
+            </script>
+        <button id="btnDislike" onclick="RemoveFromMatchList(@Model.Id, @user.Id)" class="btn-sm, rounded">Remove from Matches</button>
+        <script>
+            function RemoveFromMatchList(personId, userId){
+                //Grab the match with these two users and remove from the match list
+                const paragraph = document.getElementById("message");
+                paragraph.textContent = "Remove person with Id: " + personId;
+            }
+        </script>
     }
+    <p id="message"></p>
 </div>
