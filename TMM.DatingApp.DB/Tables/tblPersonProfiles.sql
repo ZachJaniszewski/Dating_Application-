@@ -7,6 +7,7 @@
 	[ProfilePicture] nvarchar(max),
 	[Email] nvarchar(255) not null,
 	[Bio] nvarchar(max) not null,
+    [Age] INT NOT NULL,
 	[Gender] nvarchar(255) not null, 
-    [Age] INT NOT NULL
+    [Birthday] DATETIME NOT NULL
 )

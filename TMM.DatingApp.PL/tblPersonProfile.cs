@@ -22,4 +22,6 @@ public partial class tblPersonProfile
     public string Gender { get; set; } = null!;
 
     public int Age { get; set; }
+
+    public DateTime? Birthday { get; set; }
 }
