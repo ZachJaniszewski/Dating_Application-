@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Humanizer.Localisation;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.CodeAnalysis.CSharp;
 using System.Security.Principal;
@@ -11,6 +12,13 @@ namespace TMM.DatingApp.UI.Controllers
 {
     public class PersonProfileController : Controller
     {
+        private readonly IWebHostEnvironment _host;
+
+        public PersonProfileController(IWebHostEnvironment host)
+        {
+            _host = host ?? throw new ArgumentNullException(nameof(host), "IWebHostEnvironment is required.");
+        }
+
         // GET: PersonProfileController
         //public ActionResult Index()
         //{
@@ -112,21 +120,70 @@ namespace TMM.DatingApp.UI.Controllers
         // GET: PersonProfileController/Edit/5
         public ActionResult Edit(int id)
         {
-            return View();
+            PersonProfileViewModel personProfileVM = new PersonProfileViewModel();
+            personProfileVM.PersonProfile = PersonProfileManager.LoadById(id);
+
+            if (personProfileVM.PersonProfile == null)
+            {
+                throw new InvalidOperationException($"No Person found with ID {id}.");
+                personProfileVM.InterestList = new List<Interest>();
+                personProfileVM.FoodList = new List<Food>();
+                personProfileVM.HobbyList = new List<Hobby>();
+            };
+
+            return View(personProfileVM);
         }
+
 
         // POST: PersonProfileController/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(int id, IFormCollection collection)
+        public ActionResult Edit(int id, PersonProfileViewModel personProfileVM, bool rollback = false)
         {
             try
             {
+                ProcessImage(personProfileVM);
+                PersonProfileManager.Update(personProfileVM.PersonProfile, rollback);
+
                 return RedirectToAction(nameof(Index));
             }
             catch
             {
-                return View();
+                return View(personProfileVM);
+            }
+        }
+
+        private void ProcessImage(PersonProfileViewModel personProfileVM)
+        {
+            try
+            {
+                if (personProfileVM != null && personProfileVM.File.Length > 0)
+                {
+                    personProfileVM.PersonProfile.ProfilePicture = personProfileVM.File.FileName;
+                    string path = Path.Combine(_host.WebRootPath, "images");
+
+                    // Ensure the directory exists
+                    if (!Directory.Exists(path))
+                    {
+                        Directory.CreateDirectory(path);
+                    }
+
+                    using (var stream = new FileStream(Path.Combine(path, personProfileVM.File.FileName), FileMode.Create))
+                    {
+                        personProfileVM.File.CopyTo(stream);
+                        ViewBag.Message = "File Uploaded Successfully.";
+                    }
+                }
+
+                else if (string.IsNullOrEmpty(personProfileVM.PersonProfile.ProfilePicture))
+                {
+                    // No new file and no existing image path
+                    throw new Exception("A picture must be uploaded.");
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error processing image: {ex.Message}");
             }
         }
 

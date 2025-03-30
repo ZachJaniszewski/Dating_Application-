@@ -48,14 +48,53 @@ body {
 }
 
 .profile-img {
-    width: 40px;
-    height: 40px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     border: 1px;
     border-color: lightgray;
     object-fit: cover;
     margin-right: 8px;
     transition: 0.3s;
+}
+
+.imagepropsmall {
+    width: 100px;
+    height: 75px;
+}
+
+.imagepropmedium {
+    width: 200px;
+    height: 200px;
+}
+
+.imageproplarge {
+    width: 625px;
+    height: 625px;
+}
+
+#overlay {
+    position: fixed;
+    display: none;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 2;
+    cursor: pointer;
+}
+
+#imageproplarge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    font-size: 50px;
+    transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%)
 }
 
 .username {

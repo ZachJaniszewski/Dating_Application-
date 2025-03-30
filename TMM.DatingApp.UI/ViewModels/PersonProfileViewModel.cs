@@ -17,17 +17,20 @@ namespace TMM.DatingApp.UI.ViewModels
         public IEnumerable<int> InterestIds { get; set; }
         public IEnumerable<int> HobbyIds { get; set; }
 
+        public IFormFile File { get; set; }
+
         public PersonProfileViewModel()
         {
-            // New mode
+            // New model
             FoodList = FoodManager.Load();
             InterestList = InterestManager.Load();
             HobbyList = HobbyManager.Load();
         }
-        public PersonProfileViewModel(int id)
+
+        public PersonProfileViewModel(int personId)
         {
-            // Edit mode
-            PersonProfile = PersonProfileManager.LoadById(id);
+            // Edit model
+            PersonProfile = PersonProfileManager.LoadById(personId);
 
             FoodIds = PersonProfile.PersonFoods.Select(f => f.FoodId);
             InterestIds = PersonProfile.PersonInterests.Select(i => i.InterestId);
