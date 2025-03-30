@@ -1,0 +1,6 @@
+@TMM.DatingApp.API_HostAddress = http://localhost:5166
+
+GET {{TMM.DatingApp.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -9,8 +9,8 @@
         public bool IsRead { get; set; }
         public DateTime DateSent { get; set; }
 
-        public string SenderName { get{ return SenderProfile.FirstName + " " + SenderProfile.LastName; } } 
-        public Match Match { get; set; } = null!;    
-        public PersonProfile SenderProfile { get; set; } = null!;
+        //public string SenderName { get { return SenderProfile.FirstName + " " + SenderProfile.LastName; } }
+        //public Match Match { get; set; } = null!;
+        //public PersonProfile SenderProfile { get; set; } = null!;
     }
 }

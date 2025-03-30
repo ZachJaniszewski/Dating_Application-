@@ -17,6 +17,7 @@
         {
             return View();
         }
+
         [HttpPost]
         public IActionResult Create([FromBody] User user)
         {

@@ -1,6 +1,4 @@
-﻿using static System.Runtime.InteropServices.JavaScript.JSType;
-
-namespace TMM.DatingApp.BL
+﻿namespace TMM.DatingApp.BL
 {
     public static class PersonProfileManager
     {

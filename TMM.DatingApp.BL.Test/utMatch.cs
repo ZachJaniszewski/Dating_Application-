@@ -52,8 +52,6 @@ namespace TMM.DatingApp.BL.Test
             Assert.AreNotEqual(0, results);
         }
 
-
-
         [TestMethod]
         public void DeleteTest()
         {

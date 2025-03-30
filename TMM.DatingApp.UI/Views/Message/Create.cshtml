@@ -1,0 +1,178 @@
+﻿@model IEnumerable<TMM.DatingApp.BL.Models.Message>
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+    var userId = HttpContextAccessor.HttpContext?.Session.GetObject<User>("user").Id;
+    var matchId = HttpContextAccessor.HttpContext?.Session.GetObject<User>("matchId");
+}
+
+<style>
+    main {
+        height: 100vh;
+    }
+
+    html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .parentContainer {
+        display: flex;
+        flex-direction: column;
+        height: 80%;
+        width: 100%;
+    }
+
+    .chatContainer {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+    }
+
+    .currentUserMessage {
+        align-self: flex-end;
+        margin: 0.5em 0;
+        padding: 0.5em;
+        background-color: #57AEFF;
+        border-radius: 4px;
+        max-width: 40%;
+        word-wrap: break-word;
+    }
+
+    .otherUserMessage {
+        align-self: flex-start;
+        margin: 0.5em 0;
+        padding: 0.5em;
+        border: 1px solid #F7C3CA;
+        border-radius: 4px;
+        max-width: 40%;
+        word-wrap: break-word;
+    }
+
+    .inputContainer {
+        display: flex;
+        width: 100%;
+        padding: 0.5em;
+        word-wrap: break-word;
+    }
+
+    .auto_height {
+        width: 100%;
+    }
+
+    #message {
+        flex: 1;
+        margin-right: 0.5em;
+        width: 100%;
+    }
+
+</style>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+
+<!-- 5) Use the .parentContainer as your top-level chat layout -->
+<div class="parentContainer">
+    <!-- The scrollable chat area -->
+    <div class="chatContainer" id="chatContainer">
+        @foreach (var item in Model)
+        {
+            <span class="@(item.SenderId == userId ? "currentUserMessage" : "otherUserMessage")">
+                @item.Content
+            </span>
+        }
+    </div>
+
+    <!-- Pinned input bar at the bottom -->
+    <div class="inputContainer">
+        @* <input type="text" id="message" /> *@
+        <textarea id="message" rows="1" class="auto_height" onInput="auto_height(this)"></textarea>
+        <button id="sendButton">Send</button>
+    </div>
+</div>
+
+<script>
+    function auto_height(elem) {  /* javascript */
+        elem.style.height = '1px';
+        elem.style.height = `${elem.scrollHeight}px`;
+    }
+</script>
+
+<!-- Script to scroll to the bottom of the chat container -->
+<script>
+    const chatContainer = document.getElementById("chatContainer");
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+</script>
+
+<script>
+    document.getElementById("sendButton").addEventListener("click", function (event) {
+        const messageInput = document.getElementById("message");
+        const message = messageInput.value;
+
+        const newMessage = {
+            MatchId: @matchId,
+            SenderId: @userId,
+            Content: message
+        };
+
+        fetch("https://localhost:7136/api/Message", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(newMessage)
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(() => {
+            messageInput.value = "";
+        })
+        .catch(error => {
+            console.error("Error:", error);
+        });
+    });
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.js"></script>
+<script>
+    // 1) Create a connection
+    const connection = new signalR.HubConnectionBuilder()
+        .withUrl("https://localhost:7136/TMMDatingAppHub")
+        .build();
+
+    // 2) Start the connection
+    connection.start()
+        .then(() => {
+            // Example: join match group
+            connection.invoke("JoinMatchGroup", 1).catch(err => console.error(err.toString()));
+        })
+        .catch(err => console.error(err.toString()));
+
+    // 3) Listen for messages
+    connection.on("NewMessageReceived", (message) => {
+        console.log("Received message:", message);
+        const chatContainer = document.getElementById("chatContainer");
+
+        // Create a new message element
+        const newMessage = document.createElement("span");
+        newMessage.innerText = message.Content;
+        newMessage.className = (message.SenderId == @userId) ? "currentUserMessage" : "otherUserMessage";
+
+        chatContainer.appendChild(newMessage);
+        // Optionally, scroll to the bottom
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    });
+</script>
