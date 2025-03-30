@@ -67,14 +67,17 @@
                             @{
                                 TMM.DatingApp.BL.UserManager.Seed();
                                 username = HttpContextAccessor.HttpContext?.Session.GetString("username");
-                                var profilePicture = HttpContextAccessor.HttpContext?.Session.GetString("profilePicture") ?? "~/images/default-profile.jpg";
+                                var profilePicture = HttpContextAccessor.HttpContext?.Session.GetString("profilePicture") ?? "~/images/profile-picture2.jpg";
 
-                                // if (username != null && username != string.Empty)
-                                // {
-                                //     username = username.Replace("\"", "");
-                                // <li class="mt-2"><a asp-controller="User" asp-action="Logout">Logout</a></li>
-                                // }
-                            // <a class="nav-link text-dark">@username</a>
+                                if (user != null)
+                                {
+                                    var profile = TMM.DatingApp.BL.PersonProfileManager.LoadByUserId(user.Id);
+                                    if (profile != null)
+                                    {
+                                        personProfileId = profile.Id;
+                                    }
+                                }
+
                             }
 
                             @if (username != null && username != string.Empty)
