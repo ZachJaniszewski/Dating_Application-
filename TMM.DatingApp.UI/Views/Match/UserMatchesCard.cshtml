@@ -22,15 +22,21 @@
             throw;
         }
 
+        string message = "";
 
         // Filter out the user's own profile from the matches
         IEnumerable<Match> matchesExcludingUserP1 = Model.Where(m => m.Person1.Id != personId);
         IEnumerable<Match> matchesExcludingUserP2 = Model.Where(m => m.Person2.Id != personId);
+        if (matchesExcludingUserP1.Count() + matchesExcludingUserP2.Count() == 0) message = "You have no matches at this time.";
     }
 
 
+    <p>@message</p>
+
     @for(int i = 1; i <= 2; i++)
     {//Going through twice: 1st time checking and grabbing person1; 2nd time checking and grabbing person2
+
+
         IEnumerable<Match> matches;
         if (i == 1) matches = matchesExcludingUserP1;
         else matches = matchesExcludingUserP2;

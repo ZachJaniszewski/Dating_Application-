@@ -268,7 +268,7 @@ namespace TMM.DatingApp.BL
                     user = new User
                     {
                        UserName = "MikaylaPeach",
-                       Password = "MikaylaPeach"
+                       Password = "mpeach"
                     };
                     Insert(user);
 

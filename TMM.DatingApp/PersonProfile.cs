@@ -1,4 +1,6 @@
-﻿namespace TMM.DatingApp.BL.Models
+﻿using System.ComponentModel;
+
+namespace TMM.DatingApp.BL.Models
 {
     public class PersonProfile
     {
@@ -17,7 +19,8 @@
         public List<PersonFood> PersonFoods { get; set; } = new List<PersonFood>();
         public List<PersonInterest> PersonInterests { get; set; } = new List<PersonInterest>();
         public List<PersonHobby> PersonHobbies { get; set; } = new List<PersonHobby>();
-        
+
+        [DisplayName("Favorite Foods")]
         public List<Food> Foods { get; set; }
         public List<Interest> Interests { get; set; }
         public List<Hobby> Hobbies { get; set; }
