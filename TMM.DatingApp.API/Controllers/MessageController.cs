@@ -31,7 +31,6 @@ namespace TMM.DatingApp.API.Controllers
         [HttpPost]
         public async Task<IActionResult> Post([FromBody] Message message)
         {
-            // 1) Insert into DB
             int result = MessageManager.Insert(message);
 
             if (result > 0)
@@ -40,6 +39,8 @@ namespace TMM.DatingApp.API.Controllers
                 await _hubContext.Clients
                     .Group($"match_{message.MatchId}")
                     .SendAsync("NewMessageReceived", message);
+
+                Console.WriteLine($"Sending message to match group match_{message.MatchId}");
 
                 return Ok(message);
             }

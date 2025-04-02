@@ -124,6 +124,8 @@
             Content: message
         };
 
+        messageInput.value = "";
+
         fetch("https://localhost:7136/api/Message", {
             method: "POST",
             headers: {
@@ -136,9 +138,6 @@
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
             return response.json();
-        })
-        .then(() => {
-            messageInput.value = "";
         })
         .catch(error => {
             console.error("Error:", error);
