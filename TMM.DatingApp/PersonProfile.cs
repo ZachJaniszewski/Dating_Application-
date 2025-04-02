@@ -13,6 +13,7 @@ namespace TMM.DatingApp.BL.Models
         public string Bio { get; set; } = null!;
         public string Gender { get; set; } = null!;
         public int Age { get; set; }
+        [DisplayName("Full Name")]
         public string FullName { get { return FirstName + " " + LastName; } }
 
         public DateTime? Birthday { get; set; }

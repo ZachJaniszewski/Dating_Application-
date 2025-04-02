@@ -1,0 +1,67 @@
+﻿@model IEnumerable<TMM.DatingApp.BL.Models.PersonProfile>
+
+@{
+    ViewData["Title"] = "Meet New People";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+ @inject IHttpContextAccessor HttpContextAccessor
+<div>
+    <form method="post" asp-action="Filter">
+        <div>
+            <label>
+                <input type="radio" name="SelectedGender" value="Male"> Male
+            </label>
+            <label>
+                <input type="radio" name="SelectedGender" value="Female"> Female
+            </label>
+            <label>
+                <input type="radio" name="SelectedGender" value="All"> All
+            </label>
+        </div>
+        <div>
+            <fieldset>
+                Select Interests:
+                @{
+                    List<Interest> listInterests = InterestManager.Load();
+                }
+                @foreach (var interest in listInterests)
+                {
+                    <label>
+                        <input type="checkbox" name="SelectedInterest" value="@interest"> @interest.Name
+                    </label>
+                }
+            </fieldset>
+
+        </div>
+        <button type="submit">Filter</button>
+    </form>
+</div>
+<br /><br />
+@{
+    // Grabbing the user's profile to exclude it from the display
+    var user = HttpContextAccessor.HttpContext?.Session.GetObject<User>("user");
+    int personId;
+    try
+    {
+        personId = PersonProfileManager.Load().First(p => p.UserId == user.Id).Id;
+    }
+    catch (Exception ex)
+    {
+        throw;
+    }
+
+    // Filter out the user's own profile
+    IEnumerable<PersonProfile> profilesExcludingUser = Model.Where(m => m.Id != personId);
+    
+    foreach (var item in profilesExcludingUser)
+    {
+        <div class="card" style="width: 225px">
+            <div class="card-body card-text">
+                <img class="card-img-m rounded-top" src="/images/default_profile_pic.png" />
+                <p class="card-title-border"><strong>@item.FullName, @item.Age</strong></p>
+                <a class="card-img-bottom btn btn-sm btn-primary" asp-route-id="@item.Id" asp-action="ViewProfile">View Profile</a>
+            </div>
+        </div>
+        <br />
+    }
+}

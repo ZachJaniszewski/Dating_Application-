@@ -23,9 +23,39 @@
                 throw;
             }
         }
+
+        public IActionResult MeetNewPeopleIndex(string gender = "All", List<Interest> interests = null)
+        {
+            try
+            {
+                List<PersonProfile> personProfiles = PersonProfileManager.Load(); 
+                if (gender != "All")
+                    personProfiles = personProfiles.Where(m => m.Gender == gender).ToList();
+                if(interests != null && interests.Any())
+                    personProfiles = personProfiles.Where(p => p.Interests.Any(i => interests.Contains(i))).ToList();
+
+                return View("MeetPeopleIndexCard", personProfiles);
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+        }
         public IActionResult ViewProfile(int id)
         {
             return View(PersonProfileManager.LoadById(id));
+        }
+        public IActionResult ViewMatchProfile(int id)
+        {
+            return View(PersonProfileManager.LoadById(id));
+        }
+
+        [HttpPost]
+        public IActionResult Filter(List<Interest> selectedInterests, string selectedGender = "All")
+        {
+            return RedirectToAction("MeetNewPeopleIndex", new { gender = selectedGender, interests = selectedInterests }); 
+
         }
     }
 }
