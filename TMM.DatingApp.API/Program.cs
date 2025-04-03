@@ -1,40 +1,30 @@
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Allow CORS
+// CORS
 builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(policy =>
     {
-        policy.WithOrigins("https://localhost:7080")
-              .AllowAnyHeader()
-              .AllowAnyMethod();
+        policy
+            .SetIsOriginAllowed(_ => true)
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+            .AllowCredentials();
     });
 });
 
-builder.Services.AddCors(options =>
+// SignalR
+builder.Services.AddSignalR().AddJsonProtocol(options =>
 {
-    options.AddPolicy("AllowFrontend",
-        policy => policy
-            .WithOrigins("https://localhost:7080")
-            .AllowAnyHeader()
-            .AllowAnyMethod()
-            .AllowCredentials());
-});
-
-// Add services to the container.
-builder.Services.AddSignalR().AddJsonProtocol(options => { 
-    options.PayloadSerializerOptions.PropertyNamingPolicy = null; 
+    options.PayloadSerializerOptions.PropertyNamingPolicy = null;
 });
 
 builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -43,14 +33,13 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.UseCors("AllowFrontend");
+app.UseRouting();
+
+app.UseCors();
 
 app.UseAuthorization();
 
-app.MapControllers();
-
-app.UseRouting();
-
+// Map endpoints AFTER routing and CORS
 app.UseEndpoints(endpoints =>
 {
     endpoints.MapControllers();
