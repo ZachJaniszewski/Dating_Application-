@@ -80,47 +80,88 @@ namespace TMM.DatingApp.BL
 
         }
 
-        public static int Update(PersonProfile profile, bool rollback = false)
-        {
-            try
+        //public static int Update(PersonProfile profile, bool rollback = false)
+        //{
+        //    try
+        //    {
+        //        int results = 0;
+        //        using (MatchMakerEntities dc = new MatchMakerEntities())
+        //        {
+
+        //            IDbContextTransaction transaction = null;
+        //            if (rollback) transaction = dc.Database.BeginTransaction();
+
+        //            tblPersonProfile entity = dc.tblPersonProfiles.First(pp => pp.Id == profile.Id);
+
+        //            if (entity != null)
+        //            {
+        //                entity.FirstName = profile.FirstName;
+        //                entity.LastName = profile.LastName;
+        //                entity.UserId = profile.UserId;
+        //                entity.ProfilePicture = profile.ProfilePicture;
+        //                entity.Email = profile.Email;
+        //                entity.Bio = profile.Bio;
+        //                entity.Gender = profile.Gender;
+        //                entity.Age = profile.Age;
+        //                results = dc.SaveChanges();
+        //            }
+        //            else
+        //            {
+        //                throw new Exception("Row does not exit");
+        //            }
+
+        //            if (rollback) transaction.Rollback();
+
+        //        }
+        //        return results;
+        //    }
+        //    catch (Exception)
+        //    {
+        //        throw;
+        //    }
+
+        //}
+
+            public static int Update(PersonProfile profile, bool rollback = false)
             {
-                int results = 0;
-                using (MatchMakerEntities dc = new MatchMakerEntities())
+                try
                 {
-
-                    IDbContextTransaction transaction = null;
-                    if (rollback) transaction = dc.Database.BeginTransaction();
-
-                    tblPersonProfile entity = dc.tblPersonProfiles.First(pp => pp.Id == profile.Id);
-
-                    if (entity != null)
+                    int results = 0;
+                    using (MatchMakerEntities dc = new MatchMakerEntities())
                     {
-                        entity.FirstName = profile.FirstName;
-                        entity.LastName = profile.LastName;
-                        entity.UserId = profile.UserId;
-                        entity.ProfilePicture = profile.ProfilePicture;
-                        entity.Email = profile.Email;
-                        entity.Bio = profile.Bio;
-                        entity.Gender = profile.Gender;
-                        entity.Age = profile.Age;
-                        results = dc.SaveChanges();
-                    }
-                    else
-                    {
-                        throw new Exception("Row does not exit");
+                        IDbContextTransaction transaction = null;
+                        if (rollback) transaction = dc.Database.BeginTransaction();
+
+                        var entity = dc.tblPersonProfiles.FirstOrDefault(p => p.Id == profile.Id);
+                        if (entity != null)
+                        {
+                            entity.FirstName = profile.FirstName;
+                            entity.LastName = profile.LastName;
+                            entity.Email = profile.Email;
+                            entity.Bio = profile.Bio;
+                            entity.Gender = profile.Gender;
+                            entity.Age = profile.Age;
+
+                            if (!string.IsNullOrEmpty(profile.ProfilePicture))
+                                entity.ProfilePicture = profile.ProfilePicture;
+
+                            results = dc.SaveChanges();
+                            if (rollback) transaction.Rollback();
+                        }
+                        else
+                        {
+                            throw new Exception($"Profile with ID {profile.Id} not found.");
+                        }
                     }
 
-                    if (rollback) transaction.Rollback();
-
+                    return results;
                 }
-                return results;
-            }
-            catch (Exception)
-            {
-                throw;
+                catch (Exception)
+                {
+                    throw;
+                }
             }
 
-        }
 
         public static int Delete(int id, bool rollback = false)
         {
@@ -311,7 +352,7 @@ namespace TMM.DatingApp.BL
             {
                 using (MatchMakerEntities dc = new MatchMakerEntities())
                 {
-                    tblPersonProfile entity = dc.tblPersonProfiles.First(p => p.UserId == userId);
+                    tblPersonProfile entity = dc.tblPersonProfiles.FirstOrDefault(p => p.UserId == userId);
 
                     if (entity != null)
                     {

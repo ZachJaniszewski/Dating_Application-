@@ -145,7 +145,7 @@ namespace TMM.DatingApp.UI.Controllers
                 ProcessImage(personProfileVM);
                 PersonProfileManager.Update(personProfileVM.PersonProfile, rollback);
 
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction("Details", new { id = personProfileVM.PersonProfile.Id });
             }
             catch
             {
@@ -157,6 +157,9 @@ namespace TMM.DatingApp.UI.Controllers
         {
             try
             {
+                Console.WriteLine($"File: {personProfileVM.File?.FileName ?? "null"}");
+                Console.WriteLine($"FirstName: {personProfileVM.PersonProfile.FirstName}");
+
                 if (personProfileVM != null && personProfileVM.File.Length > 0)
                 {
                     personProfileVM.PersonProfile.ProfilePicture = personProfileVM.File.FileName;
@@ -170,9 +173,10 @@ namespace TMM.DatingApp.UI.Controllers
 
                     using (var stream = new FileStream(Path.Combine(path, personProfileVM.File.FileName), FileMode.Create))
                     {
-                        personProfileVM.File.CopyTo(stream);
-                        ViewBag.Message = "File Uploaded Successfully.";
+                        personProfileVM.File.CopyTo(stream);                    
                     }
+
+                    ViewBag.Message = "File Uploaded Successfully.";
                 }
 
                 else if (string.IsNullOrEmpty(personProfileVM.PersonProfile.ProfilePicture))

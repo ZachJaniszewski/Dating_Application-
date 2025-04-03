@@ -10,7 +10,7 @@
 <hr />
 <div class="row">
     <div class="col-md-4">
-        <form asp-action="Edit">
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
             <input hidden asp-for="PersonProfile.Id" class="form-control" />
@@ -21,7 +21,7 @@
                      alt="@Model.PersonProfile.LastName"
                      id="personimage"
                      onclick="on('/images/@Model.PersonProfile.ProfilePicture')"
-                     src=" ~ /images/profile-picture.jpg" alt="Logo" class="logo-img">
+                     src="~/images/@Model.PersonProfile.ProfilePicture" />
 
                 <input hidden asp-for="PersonProfile.ProfilePicture" class="form-control" />
                 <input type="file" name="File" id="File" accept="image/" onchange="loadfile(event)" />
@@ -104,5 +104,7 @@
 </script>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }
