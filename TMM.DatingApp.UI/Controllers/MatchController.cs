@@ -15,7 +15,7 @@
 
                 //find all their matches
                 List<Match> matches = MatchManager.Load(personId);
-                return View("UserMatchesCard", matches);
+                return View("Matches/UserMatchesCard", matches);
             }
             catch (Exception)
             {
@@ -34,7 +34,7 @@
                 if(interests != null && interests.Any())
                     personProfiles = personProfiles.Where(p => p.Interests.Any(i => interests.Contains(i))).ToList();
 
-                return View("MeetPeopleIndexCard", personProfiles);
+                return View("Meet/MeetPeopleIndexCard", personProfiles);
             }
             catch (Exception)
             {
@@ -44,11 +44,11 @@
         }
         public IActionResult ViewProfile(int id)
         {
-            return View(PersonProfileManager.LoadById(id));
+            return View("Meet/ViewProfile", PersonProfileManager.LoadById(id));
         }
         public IActionResult ViewMatchProfile(int id)
         {
-            return View(PersonProfileManager.LoadById(id));
+            return View("Matches/ViewMatchProfile", PersonProfileManager.LoadById(id));
         }
 
         [HttpPost]
