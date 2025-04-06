@@ -137,3 +137,18 @@ body {
 .shadow {
     box-shadow: 0 0rem 0rem rgba(0, 0, 0, .15) !important;
 }
+
+.sidebar {
+    margin: 0px 10px;
+    border-width: 1px;
+    border-style: solid;
+    min-height: 500px;
+    padding-left: 0px;
+    padding-right: 0px;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding-left: 5px;
+    padding-right: 0px;
+}

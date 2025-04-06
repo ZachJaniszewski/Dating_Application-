@@ -22,9 +22,10 @@ namespace TMM.DatingApp.UI.Controllers
         }
 
         // GET: MessageController/Create
-        public ActionResult Create()
+        public ActionResult Create(int id)
         {
-            List<Message> messages = MessageManager.Load(1);
+            int matchId = id;
+            List<Message> messages = MessageManager.Load(matchId);
             messages = messages.OrderBy(m => m.DateSent).ToList();
             return View(messages);
         }
