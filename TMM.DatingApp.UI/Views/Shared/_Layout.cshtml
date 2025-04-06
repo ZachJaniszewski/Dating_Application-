@@ -1,4 +1,5 @@
-﻿@using TMM.DatingApp.BL.Models
+﻿@using TMM.DatingApp.BL
+@using TMM.DatingApp.BL.Models
 @inject IHttpContextAccessor HttpContextAccessor
 <!DOCTYPE html>
 <html lang="en">
@@ -46,19 +47,15 @@
                                     <a class="nav-link text-dark" asp-area="" asp-controller="Match" asp-action="Index">View Your Matches</a>
                                 </li>
                             }
-                        }  
+                        }
                     </ul>
-
-
-                    @using TMM.DatingApp.BL
-                    @using TMM.DatingApp.BL.Models
 
                     <ul class="navbar-nav">
                         @{
                             var user = HttpContextAccessor.HttpContext?.Session.GetObject<User>("user");
                             int? personProfileId = null;
                             string profilePicture = "~/images/default-picture.jpg";
-                            
+
 
                             if (user != null)
                             {
@@ -93,18 +90,60 @@
                             </li>
                         }
                     </ul>
-
-
-
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
+
+    @if (user != null && (@ViewBag.Title == "Matches List" || @ViewBag.Title == "Messages"))
+    {
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-2 sidebar rounded-top">
+                    <div class="header rounded-top">
+                        <h4>Chats</h4>
+                    </div>
+                    <div>
+                        @await Component.InvokeAsync("ChatsSidebar")
+                    </div>
+                </div>
+
+                <div id="overlay" onclick="off()">
+                    <div id="overlayposition">
+                        <img id="output" class="imgproplarge" />
+                    </div>
+                </div>
+
+                <div class="col-md-9 main body-content rounded-top">
+                    <div class="header rounded-top"><h4>@ViewBag.Title</h4></div>
+                    <div class="text-danger ms-2">@ViewBag.Error</div>
+                    <main role="main" class="pb-3">
+                        @RenderBody()
+                    </main>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="container-fluid">
+            <div class="row">
+                <div id="overlay" onclick="off()">
+                    <div id="overlayposition">
+                        <img id="output" class="imgproplarge" />
+                    </div>
+                </div>
+
+                <div class="col-md-12 main body-content rounded-top">
+                    <div class="header rounded-top"><h4>@ViewBag.Title</h4></div>
+                    <div class="text-danger ms-2">@ViewBag.Error</div>
+                    <main role="main" class="pb-3">
+                        @RenderBody()
+                    </main>
+                </div>
+            </div>
+        </div>
+    }
 
     <!--Overlay Code-->
     <div id="overlay" onclick="off()">
@@ -112,8 +151,6 @@
             <img class="imageproplarge" id="output" />
         </div>
     </div>
-
-
 
     <footer class="border-top footer text-muted">
         <div class="container">

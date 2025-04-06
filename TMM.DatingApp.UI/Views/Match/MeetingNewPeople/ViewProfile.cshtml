@@ -58,6 +58,31 @@
         <script>
             function LikePerson(personId, userId){
                 //Grab the match with these two users and input that the User "Liked" the person
+
+                const notification = {
+                    type: "match",
+                    senderId: userId,
+                    receiverId: personId
+                };
+
+                // fetch('@Url.Action("Create", "Notification")', {
+                //         method: "POST",
+                //         headers: {
+                //             "Content-Type": "application/json"
+                //         },
+                //         body: JSON.stringify(notification)
+                //     })
+                //     .then(response => response.json())
+                //     .then(data => {
+                //         console.log(data)
+                //         if (data.success) {
+                //             window.location.href = data.redirectUrl;
+                //         } else {
+                //             document.getElementById('error_message').textContent = data.message;
+                //         }
+                //     })
+                //     .catch(error => console.error("Error:", error));
+                // }
                 
                 const paragraph = document.getElementById("message");
                 paragraph.textContent = "Like person with Id: " + personId;

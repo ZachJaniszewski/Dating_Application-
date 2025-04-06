@@ -1,0 +1,24 @@
+﻿@inject IHttpContextAccessor HttpContextAccessor
+@model IEnumerable<TMM.DatingApp.BL.Models.Match>
+
+<ul>
+    @{
+        var userId = HttpContextAccessor.HttpContext?.Session.GetObject<User>("user").Id;
+        var personProfileId = PersonProfileManager.LoadByUserId((int)userId!).Id;
+    }
+    @foreach (var match in Model)
+    {
+        if (match.Person1.Id == personProfileId)
+        {
+            <li>
+                <a asp-controller="Message" asp-action="Create" asp-route-id="@match.Id">@match.Person2FullName</a>
+            </li>
+        } 
+        else
+        {
+            <li>
+                <a asp-controller="Message" asp-action="Create" asp-route-id="@match.Id">@match.Person1FullName</a>
+            </li>
+        }
+    }
+</ul>

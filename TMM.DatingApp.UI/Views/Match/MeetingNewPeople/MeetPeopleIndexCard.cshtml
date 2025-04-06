@@ -40,20 +40,23 @@
 @{
     // Grabbing the user's profile to exclude it from the display
     var user = HttpContextAccessor.HttpContext?.Session.GetObject<User>("user");
-    int personId;
-    try
-    {
-        personId = PersonProfileManager.Load().First(p => p.UserId == user.Id).Id;
-    }
-    catch (Exception ex)
-    {
-        throw;
-    }
+    int personId = PersonProfileManager.Load().First(p => p.UserId == user.Id).Id;
 
-    // Filter out the user's own profile
-    IEnumerable<PersonProfile> profilesExcludingUser = Model.Where(m => m.Id != personId);
+    // Grab all the matches involving the current user
+    var matches = MatchManager.Load(personId);
+
+    // Collect all matched person IDs excluding the current user
+    var matchedPersonIds = matches
+        .SelectMany(m => new[] { m.Person1, m.Person2 })
+        .Where(p => p.Id != personId)
+        .Select(p => p.Id)
+        .Distinct()
+        .ToHashSet(); // For faster lookups
+
+    // Now filter the Model to exclude current user and matched people
+    IEnumerable<PersonProfile> filteredProfiles = Model.Where(p => p.Id != personId && !matchedPersonIds.Contains(p.Id));
     
-    foreach (var item in profilesExcludingUser)
+    foreach (var item in filteredProfiles)
     {
         <div class="card" style="width: 225px">
             <div class="card-body card-text">
