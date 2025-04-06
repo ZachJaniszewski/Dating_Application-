@@ -44,11 +44,11 @@
         }
         public IActionResult ViewProfile(int id)
         {
-            return View(PersonProfileManager.LoadById(id));
+            return View("MeetingNewPeople/ViewProfile", PersonProfileManager.LoadById(id));
         }
         public IActionResult ViewMatchProfile(int id)
         {
-            return View(PersonProfileManager.LoadById(id));
+            return View("MeetingNewPeople/ViewProfile", PersonProfileManager.LoadById(id));
         }
 
         [HttpPost]
