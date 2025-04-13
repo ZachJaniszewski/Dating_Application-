@@ -13,6 +13,8 @@ Post-Deployment Script Template
 :r .\DefaultData\Hobbies.sql
 :r .\DefaultData\Interests.sql
 :r .\DefaultData\Locations.sql
+:r .\DefaultData\Notifications.sql
+:r .\DefaultData\Rejections.sql
 :r .\DefaultData\PersonProfile.sql
 :r .\DefaultData\PersonFoods.sql
 :r .\DefaultData\PersonHobbies.sql

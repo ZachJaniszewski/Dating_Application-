@@ -14,6 +14,8 @@ DROP TABLE IF EXISTS tblPersonInterests;
 DROP TABLE IF EXISTS tblPersonHobbies;
 DROP TABLE IF EXISTS tblPersonFoods;
 DROP TABLE IF EXISTS tblMatches;
+DROP TABLE IF EXISTS tblNotifications;
+DROP TABLE IF EXISTS tblRejections;
 DROP TABLE IF EXISTS tblPersonProfiles;
 DROP TABLE IF EXISTS tblLocations;
 DROP TABLE IF EXISTS tblInterests;

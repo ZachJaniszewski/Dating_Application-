@@ -63,7 +63,7 @@
                     entity.Bio = profile.Bio;
                     entity.Gender = profile.Gender;
                     entity.Age = profile.Age;
-                    entity.Birthday = profile.Birthday;
+                    entity.Birthday = (DateTime)profile.Birthday!;
 
                     profile.Id = entity.Id;
                     dc.tblPersonProfiles.Add(entity);
@@ -142,13 +142,14 @@
                             entity.Bio = profile.Bio;
                             entity.Gender = profile.Gender;
                             entity.Age = profile.Age;
-                            entity.Birthday = profile.Birthday;
-                        results = dc.SaveChanges();
-                            if (!string.IsNullOrEmpty(profile.ProfilePicture))
-                                entity.ProfilePicture = profile.ProfilePicture;
+                            entity.Birthday = (DateTime)profile.Birthday!;
+
+                            if (!string.IsNullOrEmpty(profile.ProfilePicture)) entity.ProfilePicture = profile.ProfilePicture;
 
                             results = dc.SaveChanges();
-                            if (rollback) transaction.Rollback(); }
+
+                            if (rollback) transaction.Rollback(); 
+                        }
                         else
                         {
                             throw new Exception($"Profile with ID {profile.Id} not found.");

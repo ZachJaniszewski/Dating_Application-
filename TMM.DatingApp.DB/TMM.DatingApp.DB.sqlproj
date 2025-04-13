@@ -75,6 +75,8 @@
     <None Include="PostDeploy\DefaultData\Matches.sql" />
     <None Include="remote.publish.xml" />
     <None Include="local.publish.xml" />
+    <None Include="PostDeploy\DefaultData\Notifications.sql" />
+    <None Include="PostDeploy\DefaultData\Rejections.sql" />
   </ItemGroup>
   <ItemGroup>
     <PostDeploy Include="PostDeploy\Script.PostDeployment1.sql" />
@@ -91,5 +93,7 @@
     <Build Include="Tables\tblLocations.sql" />
     <Build Include="Tables\tblMessages.sql" />
     <Build Include="Tables\tblMatches.sql" />
+    <Build Include="Tables\tblNotifications.sql" />
+    <Build Include="Tables\tblRejections.sql" />
   </ItemGroup>
 </Project>

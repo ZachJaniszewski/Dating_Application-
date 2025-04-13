@@ -19,9 +19,9 @@ public partial class tblPersonProfile
 
     public string Bio { get; set; } = null!;
 
-    public string Gender { get; set; } = null!;
-
     public int Age { get; set; }
 
-    public DateTime? Birthday { get; set; }
+    public string Gender { get; set; } = null!;
+
+    public DateTime Birthday { get; set; }
 }

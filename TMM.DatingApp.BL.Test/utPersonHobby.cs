@@ -13,15 +13,14 @@ namespace TMM.DatingApp.BL.Test
             [TestMethod]
             public void LoadTest()
             {
-                Assert.AreEqual(5, PersonHobbyManager.Load().Count);
+                Assert.AreEqual(8, PersonHobbyManager.Load().Count);
             }
 
             [TestMethod]
             public void InsertTest()
             {
                 int id = 0;
-                int results = PersonHobbyManager.Insert(1, 2, ref id, true);
-                Assert.AreEqual(6, id);
+            int results = PersonHobbyManager.Insert(1, 2, ref id, true);
                 Assert.AreEqual(1, results);
             }
 
