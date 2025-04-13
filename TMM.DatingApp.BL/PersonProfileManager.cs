@@ -228,7 +228,8 @@
                             Foods = LoadFoods(PersonFoodManager.Load(entity.Id).Select(f => f.FoodId)),
                             Hobbies = LoadHobbies(PersonHobbyManager.Load(entity.Id).Select(f => f.HobbyId)),
                             Interests = LoadInterests(PersonInterestManager.Load(entity.Id).Select(f => f.InterestId)),
-                            User = UserManager.LoadById(entity.UserId)
+                            User = UserManager.LoadById(entity.UserId),
+                            RejectionList = RejectionManager.Load(entity.UserId)
                         };
                     }
                     else
@@ -286,7 +287,8 @@
                          Foods = LoadFoods(PersonFoodManager.Load(profile.Id).Select(f => f.FoodId)),
                          Hobbies = LoadHobbies(PersonHobbyManager.Load(profile.Id).Select(f => f.HobbyId)),
                          Interests = LoadInterests(PersonInterestManager.Load(profile.Id).Select(f => f.InterestId)),
-                         User = UserManager.LoadById(profile.UserId)
+                         User = UserManager.LoadById(profile.UserId),
+                         RejectionList = RejectionManager.Load(profile.Id)
                      }));
 
                 }

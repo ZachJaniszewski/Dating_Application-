@@ -1,15 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore.Storage;
-using System;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TMM.DatingApp.BL.Models;
-using TMM.DatingApp.PL;
-
-
-namespace TMM.DatingApp.BL
+﻿namespace TMM.DatingApp.BL
 {
     public static class NotificationManager
     {

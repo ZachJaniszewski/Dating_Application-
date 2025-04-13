@@ -175,7 +175,7 @@ namespace TMM.DatingApp.BL
             }
         }
 
-        public static List<Rejection> Load()
+        public static List<Rejection> Load(int? userId = null)
         {
             try
             {
@@ -184,6 +184,7 @@ namespace TMM.DatingApp.BL
                 using (MatchMakerEntities dc = new MatchMakerEntities())
                 {
                     (from r in dc.tblRejections
+                     where r.UserId == userId || userId == null
                      select new
                      {
                          r.Id,
