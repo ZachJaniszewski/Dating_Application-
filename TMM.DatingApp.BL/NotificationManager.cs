@@ -184,7 +184,7 @@ namespace TMM.DatingApp.BL
             }
         }
 
-        public static List<Notification> Load()
+        public static List<Notification> Load(int? recieverId = null)
         {
             try
             {
@@ -193,6 +193,7 @@ namespace TMM.DatingApp.BL
                 using (MatchMakerEntities dc = new MatchMakerEntities())
                 {
                     (from n in dc.tblNotifications
+                     where n.RecieverId == recieverId
                      select new
                      {
                          n.Id,

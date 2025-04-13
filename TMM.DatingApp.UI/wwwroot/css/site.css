@@ -58,6 +58,16 @@ body {
     transition: 0.3s;
 }
 
+.notification-img {
+    width: 32px;
+    height: 32px;
+    border: 1px;
+    border-color: lightgray;
+    object-fit: cover;
+    margin-right: 8px;
+    transition: 0.3s;
+}
+
 .imagepropsmall {
     width: 100px;
     height: 75px;
