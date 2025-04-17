@@ -1,249 +1,211 @@
 ﻿@using TMM.DatingApp.BL
 @using TMM.DatingApp.BL.Models
 @inject IHttpContextAccessor HttpContextAccessor
-<!DOCTYPE html>
+
 @{
     var user = HttpContextAccessor.HttpContext?.Session.GetObject<User>("user");
-    <html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>@ViewData["Title"] - TMM.DatingApp.UI</title>
-        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-        <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-        <link rel="stylesheet" href="~/TMM.DatingApp.UI.styles.css" asp-append-version="true" />
-        @if (ViewData["PageCss"] != null)
+    var username = HttpContextAccessor.HttpContext?.Session.GetString("username");
+
+    int? personProfileId = null;
+    string profilePicture = "~/images/default-picture.jpg";
+
+    if (user != null)
+    {
+        var personProfile = PersonProfileManager.LoadByUserId(user.Id);
+        personProfileId = personProfile.Id;
+
+        if (!string.IsNullOrEmpty(personProfile.ProfilePicture))
         {
-            <link rel="stylesheet" href="~/css/@ViewData["PageCss"].ToString()" asp-append-version="true" />
+            profilePicture = "~/images/" + personProfile.ProfilePicture;
         }
-    </head>
-    <body>
+    }
+
+    if (!string.IsNullOrEmpty(username))
+    {
+        username = username.Replace("\"", "");
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TMM.DatingApp.UI</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/TMM.DatingApp.UI.styles.css" asp-append-version="true" />
+    @if (ViewData["PageCss"] != null)
+    {
+        <link rel="stylesheet" href="~/css/@ViewData["PageCss"]" asp-append-version="true" />
+    }
+</head>
+<body>
     <header class="stickyHeader">
         @RenderSection("Styles", required: false)
 
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-                <div class="container-fluid">
-                    <a class="navbar-logo" asp-area="" asp-controller="Home" asp-action="Index">
-                        <img src="~/images/matchmakers-logo.png" alt="Logo" class="logo-img">
-                    </a>
+            <div class="container-fluid">
+                <a class="navbar-logo" asp-area="" asp-controller="Home" asp-action="Index">
+                    <img src="~/images/matchmakers-logo.png" alt="Logo" class="logo-img">
+                </a>
 
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                            aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
 
-                    <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                        <ul class="navbar-nav flex-grow-1">
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="/Map">Map</a>
+                        </li>
+                        @if (!string.IsNullOrEmpty(username))
+                        {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                                <a class="nav-link text-dark" asp-controller="Match" asp-action="MeetNewPeopleIndex">Meet New People</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" href="/Map">Map</a>
+                                <a class="nav-link text-dark" asp-controller="Match" asp-action="Index">View Your Matches</a>
                             </li>
-                            @{
-                                var username = HttpContextAccessor.HttpContext?.Session.GetString("username");
-                                if (username != null && username != string.Empty)
-                                {
-                                    <li class="nav-item">
-                                        <a class="nav-link text-dark" asp-area="" asp-controller="Match" asp-action="MeetNewPeopleIndex">Meet New People</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link text-dark" asp-area="" asp-controller="Match" asp-action="Index">View Your Matches</a>
-                                    </li>
+                        }
+                    </ul>
+
+                    <ul class="navbar-nav">
+                        @if (!string.IsNullOrEmpty(username))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link d-flex align-items-center" href="#" id="notificationsDropdown" role="button" data-bs-toggle="dropdown">
+                                    <img src="~/images/notificationBell.png" alt="Notification Bell" class="notification-img" />
+                                </a>
+                                @{
+                                    List<Notification> notifications = NotificationManager.Load(user.Id).Where(n => n.Type == "Match").OrderBy(n => n.DateSent).ToList();
                                 }
-                            }
-                        </ul>
-
-                        <ul class="navbar-nav">
-
-                            @if (!string.IsNullOrEmpty(username))
-                            {
-                                <li class="nav-item dropdown">
-                                    <a class="nav-link d-flex align-items-center" href="#" id="notificationsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                        <img src="~/images/notificationBell.png" alt="Notification Bell" class="notification-img" />
-                                    </a>
-                                    @{
-                                        List<Notification> notifications = NotificationManager.Load(user.Id);
-                                        notifications = notifications.OrderBy(n => n.DateSent).ToList();
-
-
-                                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="notificationsDropdown" style="min-width: 400px">
-                                            @foreach (Notification notification in notifications)
-                                            {
-                                                PersonProfile personProfile = PersonProfileManager.LoadById(notification.SenderId);
-                                                if (notification.Type == "Message")
-                                                {
-                                                    // PersonProfile senderProfile = PersonProfileManager.LoadByUserId(notification.SenderId);
-                                                    // PersonProfile receiverProfile = PersonProfileManager.LoadByUserId(notification.ReceiverId);
-                                                    // var matches = MatchManager.Load();
-                                                    // var match = matches.FirstOrDefault(m => (m.PersonId1 == senderProfile.Id) || (m.PersonId2 == senderProfile.Id) && (m.PersonId1 == receiverProfile.Id) || (m.PersonId2 == receiverProfile.Id));
-
-                                                    // <ul>
-                                                    //     You have a new message from @senderProfile.FullName
-                                                    //     <br />
-                                                    //     <a class="btn btn-sm btn-outline-primary" asp-controller="message" asp-action="create" asp-route-id="@match!.Id">Open chat</a>
-                                                    // </ul>
-                                                }
-                                                else
-                                                {
-                                                    <ul style="padding: 0.5rem; width: 100%; display: flex; flex-direction: column; align-items: center">
-                                                        You have a match request from @personProfile.FullName
-                                                        <span>@notification.DateSent</span>
-                                                        <div style="
-                                                                        display: flex;
-                                                                        justify-content: center;
-                                                                        gap: 0.5rem;
-                                                                            ">
-                                                            <a class="btn btn-sm btn-outline-primary" asp-controller="Notification" asp-action="AcceptMatch" asp-route-notificationId="@notification.Id" asp-route-recieverId="@notification.ReceiverId" asp-route-senderId="@notification.SenderId">Accept</a>
-                                                            <a class="btn btn-sm btn-outline-primary" asp-controller="Notification" asp-action="DeclineMatch" asp-route-notificationId="@notification.Id" asp-route-recieverId="@notification.ReceiverId" asp-route-senderId="@notification.SenderId">Decline</a>
-                                                            <a class="btn btn-sm btn-outline-primary" asp-controller="personProfile" asp-action="details" asp-route-id="@notification.SenderId">View Profile</a>
-                                                        </div>
-                                                    </ul>
-                                                }
-
-                                                // If it is the last notificions in the list, dont' show the line
-                                                if (notification != notifications.Last())
-                                                {
-                                                    // <hr class="dropdown-divider" />
-                                                    <hr class="solid" />
-                                                }
-                                            }
-                                        </ul>
-                                    }
-                                </li>
-                            }
-                            @{
-
-                                int? personProfileId = null;
-                                string profilePicture = "~/images/default-picture.jpg";
-
-
-                                if (user != null)
-                                {
-                                    var personProfile = PersonProfileManager.LoadByUserId(user.Id);
-                                    personProfileId = personProfile.Id;
-
-                                    if (!string.IsNullOrEmpty(personProfile.ProfilePicture))
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="notificationsDropdown" style="min-width: 400px">
+                                    @for (int i = 0; i < notifications.Count; i++)
                                     {
-                                        profilePicture = "~/images/" + personProfile.ProfilePicture;
+                                        var notification = notifications[i];
+                                        var personProfile = PersonProfileManager.LoadById(notification.SenderId);
+
+                                        if (notification.Type != "Message")
+                                        {
+                                            <ul style="padding: 0.5rem; display: flex; flex-direction: column; align-items: center">
+                                                You have a match request from @personProfile.FullName
+                                                <span>@notification.DateSent</span>
+                                                <div style="display: flex; justify-content: center; gap: 0.5rem;">
+                                                    <a class="btn btn-sm btn-outline-primary"
+                                                       asp-controller="Notification"
+                                                       asp-action="AcceptMatch"
+                                                       asp-route-notificationId="@notification.Id"
+                                                       asp-route-recieverId="@notification.ReceiverId"
+                                                       asp-route-senderId="@notification.SenderId">Accept</a>
+                                                    <a class="btn btn-sm btn-outline-primary"
+                                                       asp-controller="Notification"
+                                                       asp-action="DeclineMatch"
+                                                       asp-route-notificationId="@notification.Id"
+                                                       asp-route-recieverId="@notification.ReceiverId"
+                                                       asp-route-senderId="@notification.SenderId">Decline</a>
+                                                    <a class="btn btn-sm btn-outline-primary"
+                                                       asp-controller="PersonProfile"
+                                                       asp-action="Details"
+                                                       asp-route-id="@notification.SenderId">View Profile</a>
+                                                </div>
+                                            </ul>
+
+                                            @if (i < notifications.Count - 1)
+                                            {
+                                                <hr class="solid" />
+                                            }
+                                        }
                                     }
-                                }
+                                </ul>
+                            </li>
 
-                                if (!string.IsNullOrEmpty(username))
-                                {
-                                    username = username.Replace("\"", "");
-                                }
-                            }
-
-                            @if (!string.IsNullOrEmpty(username))
-                            {
-                                <li class="nav-item dropdown">
-                                    <a class="nav-link d-flex align-items-center profile-dropdown" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                        <img src="@Url.Content(profilePicture)" alt="Profile" class="profile-img" />
-                                        <span class="username">@username</span>
-                                    </a>
-
-                                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
-                                        <li><a class="dropdown-item" asp-controller="personProfile" asp-action="details" asp-route-id="@personProfileId"> Profile</a></li>
-                                        <li><hr class="dropdown-divider"></li>
-                                        <li><a class="dropdown-item" asp-controller="User" asp-action="Logout">Logout</a></li>
-                                    </ul>
-                                </li>
-                            }
-                        </ul>
-                    </div>
-                </div>
-            </nav>
-        </header>
-
-
-        @if (user != null && (@ViewBag.Title == "Matches List" || @ViewBag.Title == "Messages"))
-        {
-            <div class="container-fluid">
-                <div class="row">
-                    <div class="col-md-2 sidebar rounded-top">
-
-
-                <div class="col-md-2 sidebar chat-content">
-                        <h5 class="fw-bold mb-3">Messages</h5>
-                        <div class="mb-3">
-                            <input type="text" class="form-control px-3" placeholder="Search" />
-                        </div>
-
-                        <div>
-                            @await Component.InvokeAsync("ChatsSidebar")
-                        </div>
-                    </div>
-
-                    <div id="overlay" onclick="off()">
-                        <div id="overlayposition">
-                            <img id="output" class="imgproplarge" />
-                        </div>
-                    </div>
-
-                    <div class="col-md-9 main body-content rounded-top">
-                        <div class="header rounded-top"><h4>@ViewBag.Title</h4></div>
-                        <div class="text-danger ms-2">@ViewBag.Error</div>
-                        <main role="main" class="pb-3">
-                            @RenderBody()
-                        </main>
-                    </div>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link d-flex align-items-center profile-dropdown" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown">
+                                    <img src="@Url.Content(profilePicture)" alt="Profile" class="profile-img" />
+                                    <span class="username">@username</span>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+                                    <li><a class="dropdown-item" asp-controller="PersonProfile" asp-action="Details" asp-route-id="@personProfileId">Profile</a></li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li><a class="dropdown-item" asp-controller="User" asp-action="Logout">Logout</a></li>
+                                </ul>
+                            </li>
+                        }
+                    </ul>
                 </div>
             </div>
-        }
-        else
-        {
-            <div class="container-fluid">
-                <div class="row">
-                    <div id="overlay" onclick="off()">
-                        <div id="overlayposition">
-                            <img id="output" class="imgproplarge" />
-                        </div>
-                    </div>
+        </nav>
+    </header>
 
-                    <div class="col-md-12 main body-content rounded-top">
-                        <div class="header rounded-top"><h4>@ViewBag.Title</h4></div>
-                        <div class="text-danger ms-2">@ViewBag.Error</div>
-                        <main role="main" class="pb-3">
-                            @RenderBody()
-                        </main>
+    @if (user != null && (ViewBag.Title == "Matches List" || ViewBag.Title == "Messages"))
+    {
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-2 sidebar chat-content rounded-top">
+                    <h5 class="fw-bold mb-3">Messages</h5>
+                    <div class="mb-3">
+                        <input type="text" class="form-control px-3" placeholder="Search" />
+                    </div>
+                    <div>
+                        @await Component.InvokeAsync("ChatsSidebar")
                     </div>
                 </div>
-            </div>
-        }
-
-
-        <!--Overlay Code-->
-        <div id="overlay" onclick="off()">
-            <div id="overlayposition">
-                <img class="imageproplarge" id="output" />
+                <div class="col-md-10 main body-content rounded-top">
+                    <div class="header rounded-top"><h4>@ViewBag.Title</h4></div>
+                    <div class="text-danger ms-2">@ViewBag.Error</div>
+                    <main role="main" class="pb-3">
+                        @RenderBody()
+                    </main>
+                </div>
             </div>
         </div>
-
-        <footer class="border-top footer text-muted">
-            <div class="container">
-                &copy; 2025 - TMM.DatingApp.UI - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    }
+    else
+    {
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-12 main body-content rounded-top">
+                    <div class="header rounded-top"><h4>@ViewBag.Title</h4></div>
+                    <div class="text-danger ms-2">@ViewBag.Error</div>
+                    <main role="main" class="pb-3">
+                        @RenderBody()
+                    </main>
+                </div>
             </div>
-        </footer>
-        <script src="~/lib/jquery/dist/jquery.min.js"></script>
-        <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-        <script src="~/js/site.js" asp-append-version="true"></script>
-        @await RenderSectionAsync("Scripts", required: false)
-    </body>
-    </html>
-
-
-}
-
-<script type="text/javascript">
-    function off() {
-        console.log('Off');
-        document.getElementById("overlay").style.display = "none";
+        </div>
     }
 
-    function on(picture) {
-        console.log('On');
-        document.getElementById("overlay").style.display = "block";
-        document.getElementById("output").src = picture;
-    }
-</script>
+    <!-- Overlay (only once) -->
+    <div id="overlay" onclick="off()">
+        <div id="overlayposition">
+            <img id="output" class="imgproplarge" />
+        </div>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2025 - TMM.DatingApp.UI - <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <script type="text/javascript">
+        function off() {
+            document.getElementById("overlay").style.display = "none";
+        }
+
+        function on(picture) {
+            document.getElementById("overlay").style.display = "block";
+            document.getElementById("output").src = picture;
+        }
+    </script>
+</body>
+</html>

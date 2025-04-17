@@ -12,16 +12,6 @@ builder.Services.AddCors(options =>
     });
 });
 
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("AllowFrontend",
-        policy => policy
-            .WithOrigins("https://localhost:7080")
-            .AllowAnyHeader()
-            .AllowAnyMethod()
-            .AllowCredentials());
-});
-
 // Add services to the container.
 builder.Services.AddSignalR().AddJsonProtocol(options => { 
     options.PayloadSerializerOptions.PropertyNamingPolicy = null; 
