@@ -19,7 +19,7 @@
         }
     </head>
     <body>
-        <header>
+        <header class="stickyHeader">
             <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
                 <div class="container-fluid">
                     <a class="navbar-logo" asp-area="" asp-controller="Home" asp-action="Index">
@@ -63,24 +63,48 @@
                                     </a>
                                     @{
                                         List<Notification> notifications = NotificationManager.Load(user.Id);
+                                        notifications = notifications.OrderBy(n => n.DateSent).ToList();
 
-                                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="notificationsDropdown">
+
+                                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="notificationsDropdown" style="min-width: 400px">
                                             @foreach (Notification notification in notifications)
                                             {
+                                                PersonProfile personProfile = PersonProfileManager.LoadById(notification.SenderId);
                                                 if (notification.Type == "Message")
                                                 {
-                                                    <ul class="dropdown-item">
-                                                        You have a message
-                                                    </ul>
+                                                    // PersonProfile senderProfile = PersonProfileManager.LoadByUserId(notification.SenderId);
+                                                    // PersonProfile receiverProfile = PersonProfileManager.LoadByUserId(notification.ReceiverId);
+                                                    // var matches = MatchManager.Load();
+                                                    // var match = matches.FirstOrDefault(m => (m.PersonId1 == senderProfile.Id) || (m.PersonId2 == senderProfile.Id) && (m.PersonId1 == receiverProfile.Id) || (m.PersonId2 == receiverProfile.Id));
 
+                                                    // <ul>
+                                                    //     You have a new message from @senderProfile.FullName
+                                                    //     <br />
+                                                    //     <a class="btn btn-sm btn-outline-primary" asp-controller="message" asp-action="create" asp-route-id="@match!.Id">Open chat</a>
+                                                    // </ul>
                                                 }
                                                 else
                                                 {
-                                                    <ul class="dropdown-item">You have a match request <br />
-                                                        <a class="btn btn-sm btn-outline-primary" asp-controller="Notification" asp-action="AcceptMatch" asp-route-notificationId="@notification.Id" asp-route-recieverId="@notification.ReceiverId" asp-route-senderId="@notification.SenderId">Accept</a>
-                                                        <a class="btn btn-sm btn-outline-primary" asp-controller="Notification" asp-action="DeclineMatch" asp-route-notificationId="@notification.Id" asp-route-recieverId="@notification.ReceiverId" asp-route-senderId="@notification.SenderId">Decline</a>
-                                                        <a class="btn btn-sm btn-outline-primary" asp-controller="personProfile" asp-action="details" asp-route-id="@notification.SenderId"> View Profile</a>
+                                                    <ul style="padding: 0.5rem; width: 100%; display: flex; flex-direction: column; align-items: center">
+                                                        You have a match request from @personProfile.FullName
+                                                        <span>@notification.DateSent</span>
+                                                        <div style="
+                                                                        display: flex;
+                                                                        justify-content: center;
+                                                                        gap: 0.5rem;
+                                                                            ">
+                                                            <a class="btn btn-sm btn-outline-primary" asp-controller="Notification" asp-action="AcceptMatch" asp-route-notificationId="@notification.Id" asp-route-recieverId="@notification.ReceiverId" asp-route-senderId="@notification.SenderId">Accept</a>
+                                                            <a class="btn btn-sm btn-outline-primary" asp-controller="Notification" asp-action="DeclineMatch" asp-route-notificationId="@notification.Id" asp-route-recieverId="@notification.ReceiverId" asp-route-senderId="@notification.SenderId">Decline</a>
+                                                            <a class="btn btn-sm btn-outline-primary" asp-controller="personProfile" asp-action="details" asp-route-id="@notification.SenderId">View Profile</a>
+                                                        </div>
                                                     </ul>
+                                                }
+
+                                                // If it is the last notificions in the list, dont' show the line
+                                                if (notification != notifications.Last())
+                                                {
+                                                    // <hr class="dropdown-divider" />
+                                                    <hr class="solid" />
                                                 }
                                             }
                                         </ul>

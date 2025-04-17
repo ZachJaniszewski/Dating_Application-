@@ -182,7 +182,7 @@
                 using (MatchMakerEntities dc = new MatchMakerEntities())
                 {
                     (from n in dc.tblNotifications
-                     where n.RecieverId == recieverId
+                     where n.RecieverId == recieverId || recieverId == null
                      select new
                      {
                          n.Id,

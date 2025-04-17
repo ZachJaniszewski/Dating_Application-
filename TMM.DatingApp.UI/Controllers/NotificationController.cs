@@ -18,6 +18,7 @@
 				throw;
 			}
         }
+
 		public IActionResult DeclineMatch(int notificationId, int recieverId, int senderId)
 		{
 			//Reciever is a UserId & Sender is a ProfileId
@@ -34,6 +35,21 @@
 			catch (Exception)
 			{
 
+				throw;
+			}
+		}
+
+		public IActionResult SendMatchRequest(int senderId, int receiverId)
+		{
+			try
+			{
+				//Add sender to user's Rejection List
+				Notification notification = new Notification { Type = "Match", SenderId = senderId, ReceiverId = receiverId };
+				int result = NotificationManager.Insert(notification);
+				return Redirect(Request.Headers["Referer"].ToString());
+			}
+			catch (Exception)
+			{
 				throw;
 			}
 		}
