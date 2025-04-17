@@ -1,8 +1,13 @@
 ﻿@model TMM.DatingApp.BL.Models.PersonProfile
 
+
 @{
     ViewData["Title"] = "ViewProfile";
     Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/viewprofile.css" asp-append-version="true" />
 }
 
 @inject IHttpContextAccessor HttpContextAccessor
@@ -10,45 +15,85 @@
 @{
     // Grabbing the user's profile
     var user = HttpContextAccessor.HttpContext?.Session.GetObject<User>("user");
+    string picture = string.IsNullOrEmpty(Model.ProfilePicture) ? "default_profile_pic.png" : Model.ProfilePicture;
 }
-<div>
-    <a asp-controller="Match" asp-action="Index">Back to meeting new people</a> <br />
-    <h3>@Html.DisplayFor(model => model.FirstName)  @Html.DisplayFor(model => model.LastName), @Html.DisplayFor(model => model.Age)</h3>
-    <img class="card-img-sm" src="/images/default_profile_pic.png" />
 
-    <dl class="row">
-        @* 
-        <dt class="col-sm-2">
+<div class="profile-view-container">
+    <div class="container mt-4">
+        <div class="back-button">
+            <a asp-controller="Match" asp-action="Index">
+                <span class="arrow-left">&#8592;</span> Back to all matches
+            </a>
+        </div>
+    </div>
+
+    <div class="container mt-4">
+        <div class="profile-card">
+            <div class="profile-left">
+                @* <img class="profile-img" src="~/images/@picture" alt="@Model.FullName" /> *@
+                <img class="profile-left-img" src="~/images/profile-picture.jpg" alt="@Model.FullName" />
+                
+            </div>
+
+            <div class="profile-right">
+                <h3>@Html.DisplayFor(model => model.FirstName)  @Html.DisplayFor(model => model.LastName), @Html.DisplayFor(model => model.Age)</h3>
+
+                @if (Model.Interests.Any())
+                {
+                    <h4>Interests</h4>
+                    <div class="tags-wrapper">
+                        @foreach (var interest in Model.Interests)
+                        {
+                            <span class="interest-tag">
+                                🎵 @interest.Name
+                            </span>
+                        }
+                    </div>
+                }
+                <div class="bio-section">
+                    <p>@Model.Bio</p>
+                </div>
+            </div>
+
+            <p id="message" class="like-message"></p>
+        </div>
+    </div>
+
+
+
+    @*  <dl class="row">
+                        @*  *@
+    @*  <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.Gender)
         </dt>
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.Gender)
-        </dd> *@
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Foods)
-        </dt>
-        <dd class="col-sm-10">
-            @string.Join(", ", Model.Foods.Select(food => food.Name))
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Interests)
-        </dt>
-        <dd class="col-sm-10">
-            @string.Join(", ", Model.Interests.Select(interest => interest.Name))
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Hobbies)
-        </dt>
-        <dd class="col-sm-10">
-            @string.Join(", ", Model.Hobbies.Select(hobby => hobby.Name))
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Bio)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Bio)
-        </dd>
-    </dl>
+        </dd> *@ 
+    @*  <dt class="col-sm-2">
+                            @Html.DisplayNameFor(model => model.Foods)
+                        </dt>
+                        <dd class="col-sm-10">
+                            @string.Join(", ", Model.Foods.Select(food => food.Name))
+                        </dd>
+                        <dt class="col-sm-2">
+                            @Html.DisplayNameFor(model => model.Interests)
+                        </dt>
+                        <dd class="col-sm-10">
+                            @string.Join(", ", Model.Interests.Select(interest => interest.Name))
+                        </dd>
+                        <dt class="col-sm-2">
+                            @Html.DisplayNameFor(model => model.Hobbies)
+                        </dt>
+                        <dd class="col-sm-10">
+                            @string.Join(", ", Model.Hobbies.Select(hobby => hobby.Name))
+                        </dd>
+                        <dt class="col-sm-2">
+                            @Html.DisplayNameFor(model => model.Bio)
+                        </dt>
+                        <dd class="col-sm-10">
+                            @Html.DisplayFor(model => model.Bio)
+                        </dd>
+                    </dl>
 
     @{
         string messageText = "";
@@ -77,51 +122,16 @@
                >
                 Remove from Match Options
             </a>
-        }
+        } -->
 
-        //Add ability to "like" a person
-        // <button id="btnLike" onclick="LikePerson(@Model.Id, @user.Id)" class="btn-sm, rounded">Send Request</button>
-        // <script>
-        //     function LikePerson(personId, userId){
-        //         //Grab the match with these two users and input that the User "Liked" the person
+    @section Scripts {
+        <script>
+            function LikePerson(personId, userId) {
+                document.getElementById("message").textContent = "Liked person with ID: " + personId;
+            }
 
-        //         const notification = {
-        //             type: "match",
-        //             senderId: userId,
-        //             receiverId: personId
-        //         };
-
-        //         // fetch('@Url.Action("Create", "Notification")', {
-        //         //         method: "POST",
-        //         //         headers: {
-        //         //             "Content-Type": "application/json"
-        //         //         },
-        //         //         body: JSON.stringify(notification)
-        //         //     })
-        //         //     .then(response => response.json())
-        //         //     .then(data => {
-        //         //         console.log(data)
-        //         //         if (data.success) {
-        //         //             window.location.href = data.redirectUrl;
-        //         //         } else {
-        //         //             document.getElementById('error_message').textContent = data.message;
-        //         //         }
-        //         //     })
-        //         //     .catch(error => console.error("Error:", error));
-        //         // }
-                
-        //         const paragraph = document.getElementById("message");
-        //         paragraph.textContent = "Like person with Id: " + personId;
-        //     }
-        //     </script>
-        // <button id="btnDislike" onclick="RemoveFromMatchList(@Model.Id, @user.Id)" class="btn-sm, rounded">Remove from Matches</button>
-        // <script>
-        //     function RemoveFromMatchList(personId, userId){
-        //         //Grab the match with these two users and remove from the match list
-        //         const paragraph = document.getElementById("message");
-        //         paragraph.textContent = "Remove person with Id: " + personId;
-        //     }
-        // </script>
+            function RemoveFromMatchList(personId, userId) {
+                document.getElementById("message").textContent = "Removed person with ID: " + personId;
+            }
+        </script>
     }
-    <p id="message"></p>
-</div>

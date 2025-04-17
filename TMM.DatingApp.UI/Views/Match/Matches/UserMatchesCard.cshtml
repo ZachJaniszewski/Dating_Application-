@@ -6,7 +6,8 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<div class="row">
+<div class="matches-row">
+    @* <div class="row"> *@
     @inject IHttpContextAccessor HttpContextAccessor
 
     @{
@@ -33,41 +34,62 @@
 
     <p>@message</p>
 
-    @for(int i = 1; i <= 2; i++)
-    {//Going through twice: 1st time checking and grabbing person1; 2nd time checking and grabbing person2
-        IEnumerable<Match> matches;
-        if (i == 1) matches = matchesExcludingUserP1;
-        else matches = matchesExcludingUserP2;
-        foreach (var item in matches)
+    <div class="match-grid">
+        @for (int i = 1; i <= 2; i++)
         {
-            PersonProfile matchProfile;
-            if (i == 1) matchProfile = item.Person1;
-            else matchProfile = item.Person2;
+            //Going through twice: 1st time checking and grabbing person1; 2nd time checking and grabbing person2
 
-            <div class="card">
-                <div class="card-header rounded-top">
-                    <h4 class="card-title-border"><strong>@matchProfile.FullName, @matchProfile.Age</strong></h4>
-                </div>
-                <div class="card-body card-text">
-                    <div class="card-left">
-                        <img class="card-img-m" src="/images/default_profile_pic.png" />
+            IEnumerable<Match> matches;
+            if (i == 1) matches = matchesExcludingUserP1;
+            else matches = matchesExcludingUserP2;
+
+            foreach (var item in matches)
+            {
+                var matchProfile = (i == 1) ? item.Person1 : item.Person2;
+                var matchId = matchProfile.Id;
+                var fullName = matchProfile.FullName;
+                var age = matchProfile.Age;
+                var profilePic = string.IsNullOrEmpty(matchProfile.ProfilePicture)
+                ? "default_profile_pic.png"
+                : matchProfile.ProfilePicture;
+                <div class="match-card" onclick="location.href='@Url.Action("ViewMatchProfile", "Match", new { id = matchId })'">
+                   <img src="~/images/profile-picture.jpg" alt="@fullName" class="match-image" />
+                    <div class="photo-card-overlay">
+                        <div class="match-card-name">@fullName, @age</div>
+                        <div class="match-card-job">Graphic Design</div>
                     </div>
-                    <p class="card-right">
-                        <strong>Gender:</strong> @matchProfile.Gender <br />
-                    </p>
                 </div>
-                <div class="card-footer">
-                    @if (i == 1)
-                    {
-                        <a class="btn btn-sm btn-primary" asp-route-id="@item.Person1.Id" asp-action="ViewMatchProfile">View Profile</a>
-                    }
-                    else
-                    {
-                        <a class="btn btn-sm btn-primary" asp-route-id="@item.Person2.Id" asp-action="ViewMatchProfile">View Profile</a>
 
-                    }
-                </div>
-            </div>
+                // PersonProfile matchProfile;
+                // if (i == 1) matchProfile = item.Person1;
+                // else matchProfile = item.Person2;
+
+                // <div class="match-card">
+                //     <div class="card-header rounded-top">
+                //         <h4 class="card-title-border"><strong>@matchProfile.FullName, @matchProfile.Age</strong></h4>
+                //     </div>
+                //     <div class="card-body card-text">
+                //         <div class="card-left">
+                //             <img class="card-img-m" src="/images/default_profile_pic.png" />
+                //         </div>
+                //         <p class="card-right">
+                //             <strong>Gender:</strong> @matchProfile.Gender <br />
+                //         </p>
+                //     </div>
+
+                //     <div class="card-footer">
+                //         @if (i == 1)
+                //         {
+                //             <a class="btn btn-sm btn-primary" asp-route-id="@item.Person1.Id" asp-action="ViewMatchProfile">View Profile</a>
+                //         }
+                //         else
+                //         {
+                //             <a class="btn btn-sm btn-primary" asp-route-id="@item.Person2.Id" asp-action="ViewMatchProfile">View Profile</a>
+
+                //         }
+                //     </div>
+                // </div>
+            }
         }
-    }
+    </div>
 </div>

@@ -3,7 +3,6 @@
 @inject IHttpContextAccessor HttpContextAccessor
 <!DOCTYPE html>
 @{
-
     var user = HttpContextAccessor.HttpContext?.Session.GetObject<User>("user");
     <html lang="en">
     <head>
@@ -19,8 +18,10 @@
         }
     </head>
     <body>
-        <header class="stickyHeader">
-            <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+    <header class="stickyHeader">
+        @RenderSection("Styles", required: false)
+
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
                 <div class="container-fluid">
                     <a class="navbar-logo" asp-area="" asp-controller="Home" asp-action="Index">
                         <img src="~/images/matchmakers-logo.png" alt="Logo" class="logo-img">
@@ -155,14 +156,20 @@
             </nav>
         </header>
 
+
         @if (user != null && (@ViewBag.Title == "Matches List" || @ViewBag.Title == "Messages"))
         {
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-md-2 sidebar rounded-top">
-                        <div class="header rounded-top">
-                            <h4>Chats</h4>
+
+
+                <div class="col-md-2 sidebar chat-content">
+                        <h5 class="fw-bold mb-3">Messages</h5>
+                        <div class="mb-3">
+                            <input type="text" class="form-control px-3" placeholder="Search" />
                         </div>
+
                         <div>
                             @await Component.InvokeAsync("ChatsSidebar")
                         </div>
@@ -204,6 +211,7 @@
                 </div>
             </div>
         }
+
 
         <!--Overlay Code-->
         <div id="overlay" onclick="off()">
