@@ -4,67 +4,89 @@
     ViewData["Title"] = "Meet New People";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
- @inject IHttpContextAccessor HttpContextAccessor
-<div>
-    <form method="post" asp-action="Filter">
-        <div>
-            <label>
-                <input type="radio" name="SelectedGender" value="Male"> Male
-            </label>
-            <label>
-                <input type="radio" name="SelectedGender" value="Female"> Female
-            </label>
-            <label>
-                <input type="radio" name="SelectedGender" value="All"> All
-            </label>
-        </div>
-        <div>
-            <fieldset>
-                Select Interests:
-                @{
-                    List<Interest> listInterests = InterestManager.Load();
-                }
-                @foreach (var interest in listInterests)
-                {
-                    <label>
-                        <input type="checkbox" name="SelectedInterest" value="@interest"> @interest.Name
-                    </label>
-                }
-            </fieldset>
 
-        </div>
-        <button type="submit">Filter</button>
-    </form>
-</div>
-<br /><br />
-@{
-    // Grabbing the user's profile to exclude it from the display
-    var user = HttpContextAccessor.HttpContext?.Session.GetObject<User>("user");
-    int personId = PersonProfileManager.Load().First(p => p.UserId == user.Id).Id;
+<div class="meet-people-page">
+    @inject IHttpContextAccessor HttpContextAccessor
 
-    // Grab all the matches involving the current user
-    var matches = MatchManager.Load(personId);
-
-    // Collect all matched person IDs excluding the current user
-    var matchedPersonIds = matches
-        .SelectMany(m => new[] { m.Person1, m.Person2 })
-        .Where(p => p.Id != personId)
-        .Select(p => p.Id)
-        .Distinct()
-        .ToHashSet(); // For faster lookups
-
-    // Now filter the Model to exclude current user and matched people
-    IEnumerable<PersonProfile> filteredProfiles = Model.Where(p => p.Id != personId && !matchedPersonIds.Contains(p.Id));
-    
-    foreach (var item in filteredProfiles)
-    {
-        <div class="card" style="width: 225px">
-            <div class="card-body card-text">
-                <img class="card-img-m rounded-top" src="/images/default_profile_pic.png" />
-                <p class="card-title-border"><strong>@item.FullName, @item.Age</strong></p>
-                <a class="card-img-bottom btn btn-sm btn-primary" asp-route-id="@item.Id" asp-action="ViewProfile">View Profile</a>
+    @* <div class="meet-people-row"> *@
+    <div class="meet-people-container mt-4">
+        <form method="post" asp-action="Filter">
+            <div>
+                <label>
+                    <input type="radio" name="SelectedGender" value="Male"> Male
+                </label>
+                <label>
+                    <input type="radio" name="SelectedGender" value="Female"> Female
+                </label>
+                <label>
+                    <input type="radio" name="SelectedGender" value="All"> All
+                </label>
             </div>
+            <div>
+                <fieldset>
+                    Select Interests:
+                    @{
+                        List<Interest> listInterests = InterestManager.Load();
+                    }
+                    @foreach (var interest in listInterests)
+                    {
+                        <label>
+                            <input type="checkbox" name="SelectedInterest" value="@interest"> @interest.Name
+                        </label>
+                    }
+                </fieldset>
+
+            </div>
+            <button type="submit">Filter</button>
+        </form>
+    </div>
+    <br />
+    <br />
+
+
+    <div class="matches-row">
+        <div class="match-grid">
+            @{
+                // Grabbing the user's profile to exclude it from the display
+                var user = HttpContextAccessor.HttpContext?.Session.GetObject<User>("user");
+                int personId = PersonProfileManager.Load().First(p => p.UserId == user.Id).Id;
+
+                // Grab all the matches involving the current user
+                var matches = MatchManager.Load(personId);
+
+                // Collect all matched person IDs excluding the current user
+                var matchedPersonIds = matches
+                .SelectMany(m => new[] { m.Person1, m.Person2 })
+                .Where(p => p.Id != personId)
+                .Select(p => p.Id)
+                .Distinct()
+                .ToHashSet(); // For faster lookups
+
+                // Now filter the Model to exclude current user and matched people
+                IEnumerable<PersonProfile> filteredProfiles = Model.Where(p => p.Id != personId && !matchedPersonIds.Contains(p.Id));
+
+                foreach (var item in filteredProfiles)
+                {
+                    var picture = string.IsNullOrEmpty(item.ProfilePicture) ? "default_profile_pic.png" : item.ProfilePicture;
+
+                    <div class="match-card" onclick="location.href='@Url.Action("ViewProfile", "Match", new { id = item.Id })'">
+                        <img src="~/images/@picture" alt="@item.FullName" class="match-image" />
+                        <div class="photo-card-overlay">
+                            <div class="match-card-name">@item.FullName, @item.Age</div>
+                            <div class="match-card-job">Graphic Design</div> @* Replace with real field if needed *@
+                        </div>
+                    </div>
+
+                    // <div class="match-card" style="width: 225px">
+                    //     <div class="card-body card-text">
+                    //         <img class="card-img-m rounded-top" src="/images/default_profile_pic.png" />
+                    //         <p class="card-title-border"><strong>@item.FullName, @item.Age</strong></p>
+                    //         <a class="card-img-bottom btn btn-sm btn-primary" asp-route-id="@item.Id" asp-action="ViewProfile">View Profile</a>
+                    //     </div>
+                // </div>
+                    <br />
+                }
+            }
         </div>
-        <br />
-    }
-}
+    </div>
+</div>

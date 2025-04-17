@@ -1,70 +1,81 @@
 ﻿@model TMM.DatingApp.UI.ViewModels.PersonProfileViewModel
 
-@{
-    ViewData["Title"] = "Edit";
-}
 
-<h1>Edit</h1>
+<div class="container mt-4">
+    <div class="card shadow rounded-3">
+        <div class="card-body">
 
-<h4>PersonProfileViewModel</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit" method="post" enctype="multipart/form-data">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <form asp-action="Edit" method="post" enctype="multipart/form-data">
 
-            <input hidden asp-for="PersonProfile.Id" class="form-control" />
+                        <div class="d-flex align-items-center mb-4">
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-            <div class="form-group">
-                <label hidden asp-for="PersonProfile.ProfilePicture" class="control-label"></label>
-                <img class="imagepropmedium m-2"
-                     alt="@Model.PersonProfile.LastName"
-                     id="personimage"
-                     onclick="on('/images/@Model.PersonProfile.ProfilePicture')"
-                     src="~/images/@Model.PersonProfile.ProfilePicture" />
+                            <input hidden asp-for="PersonProfile.Id" class="form-control" />
 
-                <input hidden asp-for="PersonProfile.ProfilePicture" class="form-control" />
-                <input type="file" name="File" id="File" accept="image/" onchange="loadfile(event)" />
-                <span asp-validation-for="PersonProfile.ProfilePicture" class="text-danger"></span>
-            </div>
+                        <div class="form-group mb-3">
+                                <label hidden asp-for="PersonProfile.ProfilePicture" class="control-label"></label>
+                                <img class="imagepropmedium m-2"
+                                     alt="@Model.PersonProfile.LastName"
+                                     id="personimage"
+                                     onclick="on('/images/@Model.PersonProfile.ProfilePicture')"
+                                     src="~/images/@Model.PersonProfile.ProfilePicture" />
 
-            <div class="form-group">
-                <label asp-for="PersonProfile.FirstName" class="control-label"></label>
-                <input asp-for="PersonProfile.FirstName" class="form-control" />
-                <span asp-validation-for="PersonProfile.FirstName" class="text-danger"></span>
-            </div>
+                                <input hidden asp-for="PersonProfile.ProfilePicture" class="form-control" />
+                                <input type="file" name="File" id="File" accept="image/" onchange="loadfile(event)" />
+                                <span asp-validation-for="PersonProfile.ProfilePicture" class="text-danger"></span>
+                            </div>
+                        </div>
 
-            <div class="form-group">
-                <label asp-for="PersonProfile.LastName" class="control-label"></label>
-                <input asp-for="PersonProfile.LastName" class="form-control" />
-                <span asp-validation-for="PersonProfile.LastName" class="text-danger"></span>
-            </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6 mt-3">
+                                <div class="form-group">
+                                    <label asp-for="PersonProfile.FirstName" class="control-label"></label>
+                                    <input asp-for="PersonProfile.FirstName" class="form-control" />
+                                    <span asp-validation-for="PersonProfile.FirstName" class="text-danger"></span>
+                                </div>
+                            </div>
 
-            <div class="form-group">
-                <label asp-for="PersonProfile.Email" class="control-label"></label>
-                <input asp-for="PersonProfile.Email" class="form-control" />
-                <span asp-validation-for="PersonProfile.Email" class="text-danger"></span>
-            </div>
+                            <div class="col-md-6 mt-3">
+                                <div class="form-group">
+                                    <label asp-for="PersonProfile.LastName" class="control-label"></label>
+                                    <input asp-for="PersonProfile.LastName" class="form-control" />
+                                    <span asp-validation-for="PersonProfile.LastName" class="text-danger"></span>
+                                </div>
+                            </div>
 
-            <div class="form-group">
-                <label asp-for="PersonProfile.Bio" class="control-label"></label>
-                <input asp-for="PersonProfile.Bio" class="form-control" />
-                <span asp-validation-for="PersonProfile.Bio" class="text-danger"></span>
-            </div>
+                            <div class="col-md-6 mt-3">
+                                <div class="form-group">
+                                    <label asp-for="PersonProfile.Email" class="control-label"></label>
+                                    <input asp-for="PersonProfile.Email" class="form-control" />
+                                    <span asp-validation-for="PersonProfile.Email" class="text-danger"></span>
+                                </div>
+                            </div>
 
-            <div class="form-group">
-                <label asp-for="PersonProfile.Gender" class="control-label"></label>
-                <input asp-for="PersonProfile.Gender" class="form-control" />
-                <span asp-validation-for="PersonProfile.Gender" class="text-danger"></span>
-            </div>
+                            <div class="col-md-6 mt-3">
+                                <div class="form-group">
+                                    <label asp-for="PersonProfile.Bio" class="control-label"></label>
+                                    <input asp-for="PersonProfile.Bio" class="form-control" />
+                                    <span asp-validation-for="PersonProfile.Bio" class="text-danger"></span>
+                                </div>
+                            </div>
 
-            <div class="form-group">
-                <label asp-for="PersonProfile.Age" class="control-label"></label>
-                <input asp-for="PersonProfile.Age" class="form-control" />
-                <span asp-validation-for="PersonProfile.Age" class="text-danger"></span>
-            </div>
+                            <div class="col-md-6 mt-3">
+                                <div class="form-group">
+                                    <label asp-for="PersonProfile.Gender" class="control-label"></label>
+                                    <input asp-for="PersonProfile.Gender" class="form-control" />
+                                    <span asp-validation-for="PersonProfile.Gender" class="text-danger"></span>
+                                </div>
+                            </div>
 
-            @* <div class="form-group">
+                            <div class="col-md-6 mt-3">
+                                <div class="form-group">
+                                    <label asp-for="PersonProfile.Age" class="control-label"></label>
+                                    <input asp-for="PersonProfile.Age" class="form-control" />
+                                    <span asp-validation-for="PersonProfile.Age" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            @* <div class="form-group">
                 <label asp-for="PersonProfile.Foods" class="control-label"></label>
                 <select asp-for="PersonProfile.Foods" class="form-control"
                         asp-items="@(new SelectList(Model.FoodList, "Id", "Description"))"></select>
@@ -85,26 +96,30 @@
                 <span asp-validation-for="PersonProfile.Hobbies" class="text-danger"></span>
             </div> *@
 
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
+                        </div>
+
+                        <div class="form-group">
+                            <input type="submit" value="Save" class="btn btn-primary" />
+                        </div>
+                    </form>
+
+            <div>
+                <a asp-action="Index">Back to List</a>
             </div>
-        </form>
+
+            <script>
+                    var loadfile = function(event){
+                        var output = document.getElementById('personimage');
+                    output.src= URL.createObjectURL(event.target.files[0]);
+                }
+            </script>
+
+            @section Scripts {
+                @{
+                    await Html.RenderPartialAsync("_ValidationScriptsPartial");
+                }
+            }
+
+        </div>
     </div>
 </div>
-
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
-
-<script>
-        var loadfile = function(event){
-            var output = document.getElementById('personimage');
-        output.src= URL.createObjectURL(event.target.files[0]);
-    }
-</script>
-
-@section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
-}
