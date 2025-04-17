@@ -52,50 +52,76 @@
 
     @{
         string messageText = "";
+        List<Notification> notifications = NotificationManager.Load();
+        Notification? notification = notifications.FirstOrDefault(n => n.SenderId == user.Id && n.ReceiverId == Model.Id );
+        bool notificationExists = notification != null ? true : false;
+
+        <a 
+            class="btn btn-sm btn-outline-primary"
+            asp-controller="Notification"
+            asp-action="SendMatchRequest"
+            asp-route-senderId="@user!.Id"
+            asp-route-receiverId="@Model.Id"
+            style="@(notificationExists ? "pointer-events: none; opacity: 0.5" : "")"
+        >
+            @(notificationExists ? "Request Sent" : "Send Request")
+        </a>
+
+        if (!notificationExists)
+        {
+            <a class="btn btn-sm btn-outline-primary"
+                asp-controller="Rejection"
+                asp-action="MakeRejection"
+                asp-route-userId="@user!.Id"
+                asp-route-rejectedProfileId="@Model.Id"
+               >
+                Remove from Match Options
+            </a>
+        }
 
         //Add ability to "like" a person
-        <button id="btnLike" onclick="LikePerson(@Model.Id, @user.Id)" class="btn-sm, rounded">Like</button>
-        <script>
-            function LikePerson(personId, userId){
-                //Grab the match with these two users and input that the User "Liked" the person
+        // <button id="btnLike" onclick="LikePerson(@Model.Id, @user.Id)" class="btn-sm, rounded">Send Request</button>
+        // <script>
+        //     function LikePerson(personId, userId){
+        //         //Grab the match with these two users and input that the User "Liked" the person
 
-                const notification = {
-                    type: "match",
-                    senderId: userId,
-                    receiverId: personId
-                };
+        //         const notification = {
+        //             type: "match",
+        //             senderId: userId,
+        //             receiverId: personId
+        //         };
 
-                // fetch('@Url.Action("Create", "Notification")', {
-                //         method: "POST",
-                //         headers: {
-                //             "Content-Type": "application/json"
-                //         },
-                //         body: JSON.stringify(notification)
-                //     })
-                //     .then(response => response.json())
-                //     .then(data => {
-                //         console.log(data)
-                //         if (data.success) {
-                //             window.location.href = data.redirectUrl;
-                //         } else {
-                //             document.getElementById('error_message').textContent = data.message;
-                //         }
-                //     })
-                //     .catch(error => console.error("Error:", error));
-                // }
+        //         // fetch('@Url.Action("Create", "Notification")', {
+        //         //         method: "POST",
+        //         //         headers: {
+        //         //             "Content-Type": "application/json"
+        //         //         },
+        //         //         body: JSON.stringify(notification)
+        //         //     })
+        //         //     .then(response => response.json())
+        //         //     .then(data => {
+        //         //         console.log(data)
+        //         //         if (data.success) {
+        //         //             window.location.href = data.redirectUrl;
+        //         //         } else {
+        //         //             document.getElementById('error_message').textContent = data.message;
+        //         //         }
+        //         //     })
+        //         //     .catch(error => console.error("Error:", error));
+        //         // }
                 
-                const paragraph = document.getElementById("message");
-                paragraph.textContent = "Like person with Id: " + personId;
-            }
-            </script>
-        <button id="btnDislike" onclick="RemoveFromMatchList(@Model.Id, @user.Id)" class="btn-sm, rounded">Remove from Matches</button>
-        <script>
-            function RemoveFromMatchList(personId, userId){
-                //Grab the match with these two users and remove from the match list
-                const paragraph = document.getElementById("message");
-                paragraph.textContent = "Remove person with Id: " + personId;
-            }
-        </script>
+        //         const paragraph = document.getElementById("message");
+        //         paragraph.textContent = "Like person with Id: " + personId;
+        //     }
+        //     </script>
+        // <button id="btnDislike" onclick="RemoveFromMatchList(@Model.Id, @user.Id)" class="btn-sm, rounded">Remove from Matches</button>
+        // <script>
+        //     function RemoveFromMatchList(personId, userId){
+        //         //Grab the match with these two users and remove from the match list
+        //         const paragraph = document.getElementById("message");
+        //         paragraph.textContent = "Remove person with Id: " + personId;
+        //     }
+        // </script>
     }
     <p id="message"></p>
 </div>

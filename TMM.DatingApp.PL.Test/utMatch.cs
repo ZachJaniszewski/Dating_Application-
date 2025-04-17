@@ -25,7 +25,7 @@
         public void LoadTest()
         {
             int actual = dc.tblMatches.Count();
-            Assert.AreEqual(5, actual);
+            Assert.AreEqual(6, actual);
         }
 
         [TestMethod]

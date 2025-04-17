@@ -19,7 +19,6 @@
             }
             catch (Exception)
             {
-
                 throw;
             }
         }
@@ -28,7 +27,16 @@
         {
             try
             {
-                List<PersonProfile> personProfiles = PersonProfileManager.Load(); 
+                List<PersonProfile> personProfiles = PersonProfileManager.Load();
+                // Grab the current user
+                User user = HttpContext.Session.GetObject<User>("user");
+
+                // Grab all of the users rejections
+                List<Rejection> rejections = RejectionManager.Load(user.Id);
+
+                // Filter out the rejected profiles
+                personProfiles = personProfiles.Where(p => !rejections.Any(r => r.RejectedProfileId == p.Id)).ToList();
+
                 if (gender != "All")
                     personProfiles = personProfiles.Where(m => m.Gender == gender).ToList();
                 if(interests != null && interests.Any())
@@ -55,7 +63,6 @@
         public IActionResult Filter(List<Interest> selectedInterests, string selectedGender = "All")
         {
             return RedirectToAction("MeetNewPeopleIndex", new { gender = selectedGender, interests = selectedInterests }); 
-
         }
     }
 }

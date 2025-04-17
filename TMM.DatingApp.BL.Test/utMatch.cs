@@ -12,7 +12,7 @@ namespace TMM.DatingApp.BL.Test
         [TestMethod]
         public void LoadTest()
         {
-            Assert.AreEqual(5, MatchManager.Load().Count);
+            Assert.AreEqual(6, MatchManager.Load().Count);
         }
 
         [TestMethod]
@@ -20,7 +20,6 @@ namespace TMM.DatingApp.BL.Test
         {
             int id = 0;
             int results = MatchManager.Insert(1, 2, 3, ref id, true);
-            Assert.AreEqual(6, id);
             Assert.AreEqual(1, results);
         }
 

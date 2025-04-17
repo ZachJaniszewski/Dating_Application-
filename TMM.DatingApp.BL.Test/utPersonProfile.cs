@@ -33,7 +33,8 @@ namespace TMM.DatingApp.BL.Test
                 Email = "sanderson@gmail.com",
                 Bio = "Love traveling the world",
                 Gender = "Male",
-                Age = 21
+                Age = 21,
+                Birthday = DateTime.Now
             };
 
             int results = PersonProfileManager.Insert(profile, true);

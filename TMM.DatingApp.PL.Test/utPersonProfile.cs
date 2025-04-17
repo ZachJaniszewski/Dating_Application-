@@ -45,6 +45,7 @@
             entity.Email = "test";
             entity.Bio = "test";
             entity.Gender = "Male";
+            entity.Birthday = DateTime.Now;
 
             // Add the entity to the table
             dc.tblPersonProfiles.Add(entity);

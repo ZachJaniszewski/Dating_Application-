@@ -8,6 +8,13 @@ html {
     }
 }
 
+.stickyHeader {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    /*background-color: #FFFBFB;*/
+}
+
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
     box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
@@ -51,6 +58,16 @@ body {
     width: 32px;
     height: 32px;
     border-radius: 50%;
+    border: 1px;
+    border-color: lightgray;
+    object-fit: cover;
+    margin-right: 8px;
+    transition: 0.3s;
+}
+
+.notification-img {
+    width: 32px;
+    height: 32px;
     border: 1px;
     border-color: lightgray;
     object-fit: cover;
@@ -151,4 +168,8 @@ body {
     list-style-type: none;
     padding-left: 5px;
     padding-right: 0px;
+}
+
+hr.solid {
+    border-top: 3px solid black;
 }

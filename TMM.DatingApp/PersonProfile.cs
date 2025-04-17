@@ -20,6 +20,7 @@ namespace TMM.DatingApp.BL.Models
         public List<PersonFood> PersonFoods { get; set; } = new List<PersonFood>();
         public List<PersonInterest> PersonInterests { get; set; } = new List<PersonInterest>();
         public List<PersonHobby> PersonHobbies { get; set; } = new List<PersonHobby>();
+        public List<Rejection> RejectionList { get; set; } = new List<Rejection>();
 
         [DisplayName("Favorite Foods")]
         public List<Food> Foods { get; set; }
