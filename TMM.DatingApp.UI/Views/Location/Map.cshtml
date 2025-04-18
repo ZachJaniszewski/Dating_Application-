@@ -1,17 +1,19 @@
 ﻿@using System.Linq
 @{
-    ViewData["Title"] = "Set Your Location";
+    ViewData["PageCss"] = "forms.css";
 }
+
 
 <div class="container">
 <h1>Set Your Location & Find Matches Near You</h1>
 <p>CLick the "Use my location" to enable google maps and find matches near you"</p>
 
 <!-- Map section for google map -->
-    <div class="row mb-4">
-        <div class="col">
-            <!-- Button for user to click to find their location via gps on google -->
-            <div class="mb-3">
+<div class="map-container">
+<h1>Set Your Location</h1>
+<p>CLick the "Use my location to enable google maps and find matches near you"</p>
+
+<div class="mapbutton">
                 <button id="useMyLocation" class="btn btn-primary">Use My Location</button>
             </div>
             <!-- Map container for the google map -->
