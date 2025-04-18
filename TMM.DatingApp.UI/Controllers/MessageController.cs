@@ -99,7 +99,8 @@ namespace TMM.DatingApp.UI.Controllers
         private static HttpClient InitializeClient()
         {
             HttpClient client = new HttpClient();
-            client.BaseAddress = new Uri("https://localhost:7136/api/");
+            //client.BaseAddress = new Uri("https://localhost:7136/api/");
+            client.BaseAddress = new Uri("https://l37zmt41-7136.use.devtunnels.ms/api/");
             return client;
         }
 

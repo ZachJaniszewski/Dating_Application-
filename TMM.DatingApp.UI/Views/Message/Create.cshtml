@@ -9,6 +9,11 @@
 @{
     var userId = HttpContextAccessor.HttpContext?.Session.GetObject<User>("user").Id;
     var matchId = HttpContextAccessor.HttpContext?.Session.GetObject<User>("matchId");
+    // Find the base url of the current request
+    // var request = HttpContextAccessor.HttpContext?.Request;
+
+    // var apiUrl = "https://localhost:7136/";
+    var apiUrl = "https://l37zmt41-7136.use.devtunnels.ms/";
 }
 
 <style>
@@ -124,7 +129,7 @@
             Content: message
         };
 
-        fetch("https://localhost:7136/api/Message", {
+        fetch("@(apiUrl)api/Message", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -149,9 +154,11 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.js"></script>
 <script>
     // 1) Create a connection
+    console.log("@(apiUrl)TMMDatingAppHub")
     const connection = new signalR.HubConnectionBuilder()
-        .withUrl("https://localhost:7136/TMMDatingAppHub")
-        .build();
+    .withUrl("@(apiUrl)TMMDatingAppHub")
+    .build();
+
 
     // 2) Start the connection
     connection.start()
