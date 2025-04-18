@@ -1,7 +1,6 @@
 ﻿@model TMM.DatingApp.BL.Models.PersonProfile
 
 @{
-    ViewData["Title"] = "ViewProfile";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
@@ -20,8 +19,8 @@
 <div class="profile-view-container">
     <div class="container mt-4">
         <div class="back-button">
-            <a asp-controller="Match" asp-action="Index">
-                <span class="arrow-left">&#8592;</span> Back to all matches
+            <a asp-controller="Match" asp-action="MeetNewPeopleIndex">
+                <span class="arrow-left">&#8592;</span> Meet More People
             </a>
         </div>
     </div>
@@ -36,43 +35,50 @@
 
             <div class="profile-right">
                 <h3>@Html.DisplayFor(model => model.FirstName) @Html.DisplayFor(model => model.LastName), @Html.DisplayFor(model => model.Age)</h3>
+                <h3>
+                    @Html.DisplayFor(model => model.Gender)
 
-                @if (Model.Interests.Any())
-                {
-                    <h4>Interests</h4>
-                    <div class="tags-wrapper">
-                        @foreach (var interest in Model.Interests)
-                        {
-                            <span class="interest-tag">🎵 @interest.Name</span>
-                        }
+                    @if (Model.Interests.Any())
+                    {
+                        <h4>Interests</h4>
+                        <div class="tags-wrapper">
+                            @foreach (var interest in Model.Interests)
+                            {
+                                <span class="interest-tag">🎵 @interest.Name</span>
+                            }
+                        </div>
+                    }
+
+                    @if (Model.Foods.Any())
+                    {
+                        <h4>Foods</h4>
+                        <div class="tags-wrapper">
+                            @foreach (var food in Model.Foods)
+                            {
+                                <span class="food-tag"> @food.Name</span>
+                            }
+                        </div>
+                    }
+
+                    @if (Model.Hobbies.Any())
+                    {
+                        <h4>Hobbies</h4>
+                        <div class="tags-wrapper">
+                            @foreach (var hobby in Model.Hobbies)
+                            {
+                                <span class="hobby-tag"> @hobby.Name,</span>
+                            }
+                        </div>
+                    }
+
+                    <div class="bio-section">
+                        <p>@Model.Bio</p>
                     </div>
-                }
-
-                <div class="bio-section">
-                    <p>@Model.Bio</p>
-                </div>
             </div>
 
             <p id="message" class="like-message"></p>
         </div>
     </div>
-
-    <dl class="row">
-        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Gender)</dt>
-        <dd class="col-sm-10">@Html.DisplayFor(model => model.Gender)</dd>
-
-        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Foods)</dt>
-        <dd class="col-sm-10">@string.Join(", ", Model.Foods.Select(food => food.Name))</dd>
-
-        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Interests)</dt>
-        <dd class="col-sm-10">@string.Join(", ", Model.Interests.Select(interest => interest.Name))</dd>
-
-        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Hobbies)</dt>
-        <dd class="col-sm-10">@string.Join(", ", Model.Hobbies.Select(hobby => hobby.Name))</dd>
-
-        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Bio)</dt>
-        <dd class="col-sm-10">@Html.DisplayFor(model => model.Bio)</dd>
-    </dl>
 
     <div class="container mt-3">
         @{
@@ -80,7 +86,6 @@
             List<Notification> notifications = NotificationManager.Load();
             Notification? notification = notifications.FirstOrDefault(n => n.SenderId == user.Id && n.ReceiverId == Model.Id);
             bool notificationExists = notification != null;
-
         }
 
         <a class="btn btn-sm btn-outline-primary"

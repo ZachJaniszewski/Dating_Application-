@@ -78,45 +78,54 @@
                         {
                             <li class="nav-item dropdown">
                                 <a class="nav-link d-flex align-items-center" href="#" id="notificationsDropdown" role="button" data-bs-toggle="dropdown">
-                                    <img src="~/images/notificationBell.png" alt="Notification Bell" class="notification-img" />
+                                    <img src="~/images/notification-bell.svg" alt="Notification Bell" class="notification-img" data-black-src="~/images/notification-bell-black.svg" />
                                 </a>
                                 @{
                                     List<Notification> notifications = NotificationManager.Load(user.Id).Where(n => n.Type == "Match").OrderBy(n => n.DateSent).ToList();
                                 }
                                 <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="notificationsDropdown" style="min-width: 400px">
-                                    @for (int i = 0; i < notifications.Count; i++)
+
+                                    @if (notifications.Count == 0)
                                     {
-                                        var notification = notifications[i];
-                                        var personProfile = PersonProfileManager.LoadById(notification.SenderId);
+                                        <li class="text-center text-muted">You have zero notifications</li>
+                                    }
+                                    else
+                                    {
 
-                                        if (notification.Type != "Message")
+                                        @for (int i = 0; i < notifications.Count; i++)
                                         {
-                                            <ul style="padding: 0.5rem; display: flex; flex-direction: column; align-items: center">
-                                                You have a match request from @personProfile.FullName
-                                                <span>@notification.DateSent</span>
-                                                <div style="display: flex; justify-content: center; gap: 0.5rem;">
-                                                    <a class="btn btn-sm btn-outline-primary"
-                                                       asp-controller="Notification"
-                                                       asp-action="AcceptMatch"
-                                                       asp-route-notificationId="@notification.Id"
-                                                       asp-route-recieverId="@notification.ReceiverId"
-                                                       asp-route-senderId="@notification.SenderId">Accept</a>
-                                                    <a class="btn btn-sm btn-outline-primary"
-                                                       asp-controller="Notification"
-                                                       asp-action="DeclineMatch"
-                                                       asp-route-notificationId="@notification.Id"
-                                                       asp-route-recieverId="@notification.ReceiverId"
-                                                       asp-route-senderId="@notification.SenderId">Decline</a>
-                                                    <a class="btn btn-sm btn-outline-primary"
-                                                       asp-controller="PersonProfile"
-                                                       asp-action="Details"
-                                                       asp-route-id="@notification.SenderId">View Profile</a>
-                                                </div>
-                                            </ul>
+                                            var notification = notifications[i];
+                                            var personProfile = PersonProfileManager.LoadById(notification.SenderId);
 
-                                            @if (i < notifications.Count - 1)
+                                            if (notification.Type != "Message")
                                             {
-                                                <hr class="solid" />
+                                                <ul style="padding: 0.5rem; display: flex; flex-direction: column; align-items: center">
+                                                    You have a match request from @personProfile.FullName
+                                                    <span>@notification.DateSent</span>
+                                                    <div style="display: flex; justify-content: center; gap: 0.5rem;">
+                                                        <a class="btn btn-sm btn-outline-primary"
+                                                           asp-controller="Notification"
+                                                           asp-action="AcceptMatch"
+                                                           asp-route-notificationId="@notification.Id"
+                                                           asp-route-recieverId="@notification.ReceiverId"
+                                                           asp-route-senderId="@notification.SenderId">Accept</a>
+                                                        <a class="btn btn-sm btn-outline-primary"
+                                                           asp-controller="Notification"
+                                                           asp-action="DeclineMatch"
+                                                           asp-route-notificationId="@notification.Id"
+                                                           asp-route-recieverId="@notification.ReceiverId"
+                                                           asp-route-senderId="@notification.SenderId">Decline</a>
+                                                        <a class="btn btn-sm btn-outline-primary"
+                                                           asp-controller="PersonProfile"
+                                                           asp-action="Details"
+                                                           asp-route-id="@notification.SenderId">View Profile</a>
+                                                    </div>
+                                                </ul>
+
+                                                @if (i < notifications.Count - 1)
+                                                {
+                                                    <hr class="solid" />
+                                                }
                                             }
                                         }
                                     }
@@ -145,7 +154,7 @@
     {
         <div class="container-fluid">
             <div class="row">
-                <div class="col-md-2 sidebar rounded-top">
+                <div class="col-md-2 sidebar">
                     <div class="header rounded-top" style="text-align: center">
                         <h4>Messages</h4>
                     </div>
