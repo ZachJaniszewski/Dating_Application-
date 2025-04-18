@@ -1,4 +1,7 @@
-﻿namespace TMM.DatingApp.UI.Controllers
+﻿using TMM.DatingApp.UI.ViewModels;
+using static System.Runtime.InteropServices.JavaScript.JSType;
+
+namespace TMM.DatingApp.UI.Controllers
 {
     public class MatchController : Controller
     {
@@ -39,7 +42,7 @@
 
                 if (gender != "All")
                     personProfiles = personProfiles.Where(m => m.Gender == gender).ToList();
-                if(interests != null && interests.Any())
+                if (interests != null && interests.Any())
                     personProfiles = personProfiles.Where(p => p.Interests.Any(i => interests.Contains(i))).ToList();
 
                 return View("MeetingNewPeople/MeetPeopleIndexCard", personProfiles);
@@ -62,7 +65,12 @@
         [HttpPost]
         public IActionResult Filter(List<Interest> selectedInterests, string selectedGender = "All")
         {
-            return RedirectToAction("MeetNewPeopleIndex", new { gender = selectedGender, interests = selectedInterests }); 
+            return RedirectToAction("MeetNewPeopleIndex", new { gender = selectedGender, interests = selectedInterests });
         }
+
     }
 }
+
+
+    
+
