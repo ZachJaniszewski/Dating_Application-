@@ -141,20 +141,31 @@
         </nav>
     </header>
 
-    @if (user != null && (ViewBag.Title == "Matches List" || ViewBag.Title == "Messages"))
+    @if (user != null && (@ViewBag.Title == "Matches List" || @ViewBag.Title == "Messages"))
     {
         <div class="container-fluid">
             <div class="row">
-                <div class="col-md-2 sidebar chat-content rounded-top">
-                    <h5 class="fw-bold mb-3">Messages</h5>
-                    <div class="mb-3">
+                <div class="col-md-2 sidebar rounded-top">
+                    <div class="header rounded-top" style="text-align: center">
+                        <h4>Messages</h4>
+                    </div>
+
+                    <div class="m-3">
                         <input type="text" class="form-control px-3" placeholder="Search" />
                     </div>
+
                     <div>
                         @await Component.InvokeAsync("ChatsSidebar")
                     </div>
                 </div>
-                <div class="col-md-10 main body-content rounded-top">
+
+                <div id="overlay" onclick="off()">
+                    <div id="overlayposition">
+                        <img id="output" class="imgproplarge" />
+                    </div>
+                </div>
+
+                <div class="col-md-9 main body-content rounded-top">
                     <div class="header rounded-top"><h4>@ViewBag.Title</h4></div>
                     <div class="text-danger ms-2">@ViewBag.Error</div>
                     <main role="main" class="pb-3">
@@ -168,6 +179,12 @@
     {
         <div class="container-fluid">
             <div class="row">
+                <div id="overlay" onclick="off()">
+                    <div id="overlayposition">
+                        <img id="output" class="imgproplarge" />
+                    </div>
+                </div>
+
                 <div class="col-md-12 main body-content rounded-top">
                     <div class="header rounded-top"><h4>@ViewBag.Title</h4></div>
                     <div class="text-danger ms-2">@ViewBag.Error</div>
