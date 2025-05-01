@@ -106,7 +106,7 @@
 </div>
 
 <script>
-    function auto_height(elem) {  /* javascript */
+    function auto_height(elem) {
         elem.style.height = '1px';
         elem.style.height = `${elem.scrollHeight}px`;
     }
@@ -170,7 +170,6 @@
 
     // 3) Listen for messages
     connection.on("NewMessageReceived", (message) => {
-        console.log("Received message:", message);
         const chatContainer = document.getElementById("chatContainer");
 
         // Create a new message element
@@ -181,5 +180,12 @@
         chatContainer.appendChild(newMessage);
         // Optionally, scroll to the bottom
         chatContainer.scrollTop = chatContainer.scrollHeight;
+    });
+</script>
+
+<script>
+    // Close the connection when the user leaves the page
+    window.addEventListener("beforeunload", function () {
+        connection.stop();
     });
 </script>

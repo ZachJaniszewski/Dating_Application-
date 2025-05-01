@@ -1,4 +1,8 @@
-﻿namespace TMM.DatingApp.UI.Controllers
+﻿using Microsoft.SqlServer.Server;
+using Microsoft.VisualStudio.Web.CodeGenerators.Mvc.Templates.Blazor;
+using Newtonsoft.Json;
+
+namespace TMM.DatingApp.UI.Controllers
 {
     public class NotificationController : Controller
     {
@@ -45,7 +49,7 @@
 			{
 				//Add sender to user's Rejection List
 				Notification notification = new Notification { Type = "Match", SenderId = senderId, ReceiverId = receiverId };
-				int result = NotificationManager.Insert(notification);
+				Insert(notification);
 				return Redirect(Request.Headers["Referer"].ToString());
 			}
 			catch (Exception)
@@ -53,5 +57,48 @@
 				throw;
 			}
 		}
+
+        public IActionResult GetUserNotificationsPartial()
+        {
+            var user = HttpContext.Session.GetObject<User>("user");
+            var notifications = NotificationManager.Load(user.Id)
+                .Where(n => n.Type == "Match")
+                .OrderBy(n => n.DateSent)
+                .ToList();
+
+            return PartialView("_NotificationListPartial", notifications);
+        }
+
+        // API SECTION
+        private static HttpClient InitializeClient()
+        {
+            HttpClient client = new HttpClient();
+            // var apiUrl = "https://localhost:7136/";
+            var apiUrl = "https://l37zmt41-7136.use.devtunnels.ms/";
+            client.BaseAddress = new Uri($"{apiUrl}api/");
+            return client;
+        }
+
+        [HttpPost]
+        public IActionResult Insert(Notification notification)
+        {
+            try
+            {
+                HttpClient client = InitializeClient();
+
+                string serializedObject = JsonConvert.SerializeObject(notification);
+                var content = new StringContent(serializedObject);
+                content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
+
+                // Call the api
+                HttpResponseMessage response = client.PostAsync("Notification", content).Result;
+                return Redirect(Request.Headers["Referer"].ToString());
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Error = ex.Message;
+                return Redirect(Request.Headers["Referer"].ToString());
+            }
+        }
     }
 }

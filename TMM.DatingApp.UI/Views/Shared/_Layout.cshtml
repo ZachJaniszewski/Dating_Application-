@@ -3,6 +3,9 @@
 @inject IHttpContextAccessor HttpContextAccessor
 
 @{
+    // var apiUrl = "https://localhost:7136/";
+    var apiUrl = "https://l37zmt41-7136.use.devtunnels.ms/";
+
     var user = HttpContextAccessor.HttpContext?.Session.GetObject<User>("user");
     var username = HttpContextAccessor.HttpContext?.Session.GetString("username");
 
@@ -77,13 +80,10 @@
                     <ul class="navbar-nav">
                         @if (!string.IsNullOrEmpty(username))
                         {
-                            <li class="nav-item dropdown">
+                            @* li class="nav-item dropdown">
                                 <a class="nav-link d-flex align-items-center" href="#" id="notificationsDropdown" role="button" data-bs-toggle="dropdown">
                                     <img src="~/images/notification-bell.svg" alt="Notification Bell" class="notification-img" data-black-src="~/images/notification-bell-black.svg" />
                                 </a>
-                                @{
-                                    List<Notification> notifications = NotificationManager.Load(user.Id).Where(n => n.Type == "Match").OrderBy(n => n.DateSent).ToList();
-                                }
                                 <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="notificationsDropdown" style="min-width: 400px">
 
                                     @if (notifications.Count == 0)
@@ -131,7 +131,14 @@
                                         }
                                     }
                                 </ul>
-                            </li>
+                            </li> *@
+                            List<Notification> notifications = NotificationManager.Load(user.Id).Where(n => n.Type == "Match").OrderBy(n => n.DateSent).ToList();
+                            <a class="nav-link d-flex align-items-center" href="#" id="notificationsDropdown" role="button" data-bs-toggle="dropdown">
+                                <img src="~/images/notification-bell.svg" alt="Notification Bell" class="notification-img" data-black-src="~/images/notification-bell-black.svg" />
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="notificationsDropdown" style="min-width: 400px" id="notificationsListContainer">
+                                <li class="text-center text-muted">Loading...</li>
+                            </ul>
 
                             <li class="nav-item dropdown">
                                 <a class="nav-link d-flex align-items-center profile-dropdown" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown">
@@ -236,3 +243,49 @@
     </script>
 </body>
 </html>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.js"></script>
+<script>
+    // 1) Create a connection
+    console.log("@(apiUrl)TMMDatingAppHub")
+    const connection = new signalR.HubConnectionBuilder()
+    .withUrl("@(apiUrl)TMMDatingAppHub")
+    .build();
+
+    // 2) Start the connection
+    connection.start()
+        .then(() => {
+            // Example: join match group
+            connection.invoke("JoinMatchGroup", 1).catch(err => console.error(err.toString()));
+        })
+        .catch(err => console.error(err.toString()));
+
+    // 3) Listen for messages
+        connection.on("NewNotificationReceived", (notification) => {
+        console.log('notifiaction'. notification);
+        const dropdown = document.getElementById("notificationsDropdown");
+        const isOpen = dropdown?.getAttribute("aria-expanded") === "true";
+
+        if (notification.type === "Match") {
+            alert("New Match Notification");
+        }
+
+        if (isOpen) {
+            fetch('/Notification/GetUserNotificationsPartial')
+                .then(res => res.text())
+                .then(html => {
+                    document.getElementById("notificationsListContainer").innerHTML = html;
+                });
+        }
+    });
+</script>
+
+<script>
+    document.getElementById("notificationsDropdown").addEventListener("click", function () {
+        fetch('/Notification/GetUserNotificationsPartial')
+            .then(res => res.text())
+            .then(html => {
+                document.getElementById("notificationsListContainer").innerHTML = html;
+            });
+    });
+</script>

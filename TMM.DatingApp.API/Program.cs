@@ -1,4 +1,6 @@
-﻿var builder = WebApplication.CreateBuilder(args);
+﻿using Microsoft.AspNetCore.SignalR;
+
+var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddCors(options =>
 {
@@ -10,6 +12,8 @@ builder.Services.AddCors(options =>
               .AllowAnyMethod()
               .AllowCredentials());
 });
+
+builder.Services.AddSingleton<IUserIdProvider, NotificationProvider>();
 
 builder.Services.AddSignalR()
        .AddJsonProtocol(o => o.PayloadSerializerOptions.PropertyNamingPolicy = null);
