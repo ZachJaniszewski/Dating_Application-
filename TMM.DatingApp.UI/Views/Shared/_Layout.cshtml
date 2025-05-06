@@ -65,7 +65,7 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" href="/Map">Find Matches Near You</a>
                         </li>
-                        
+
                         @if (!string.IsNullOrEmpty(username))
                         {
                             <li class="nav-item">
@@ -78,8 +78,7 @@
                     </ul>
 
                     <ul class="navbar-nav">
-                        @if (!string.IsNullOrEmpty(username))
-                        {
+                        @if (user != null && !string.IsNullOrEmpty(username)) {
                             @* li class="nav-item dropdown">
                                 <a class="nav-link d-flex align-items-center" href="#" id="notificationsDropdown" role="button" data-bs-toggle="dropdown">
                                     <img src="~/images/notification-bell.svg" alt="Notification Bell" class="notification-img" data-black-src="~/images/notification-bell-black.svg" />
@@ -132,7 +131,7 @@
                                     }
                                 </ul>
                             </li> *@
-                            List<Notification> notifications = NotificationManager.Load(user.Id).Where(n => n.Type == "Match").OrderBy(n => n.DateSent).ToList();
+                            List<Notification> notifications = NotificationManager.Load(user!.Id).Where(n => n.Type == "Match").OrderBy(n => n.DateSent).ToList();
                             <a class="nav-link d-flex align-items-center" href="#" id="notificationsDropdown" role="button" data-bs-toggle="dropdown">
                                 <img src="~/images/notification-bell.svg" alt="Notification Bell" class="notification-img" data-black-src="~/images/notification-bell-black.svg" />
                             </a>
@@ -246,13 +245,16 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.js"></script>
 <script>
-    // 1) Create a connection
+    const user = @Html.Raw(user)
+    console.log('user', user)
+    // Create a connection
     console.log("@(apiUrl)TMMDatingAppHub")
     const connection = new signalR.HubConnectionBuilder()
+    // .withUrl("@(apiUrl)TMMDatingAppHub?userId=@(user?.Id)")
     .withUrl("@(apiUrl)TMMDatingAppHub")
     .build();
 
-    // 2) Start the connection
+    // Start the connection
     connection.start()
         .then(() => {
             // Example: join match group
@@ -260,13 +262,13 @@
         })
         .catch(err => console.error(err.toString()));
 
-    // 3) Listen for messages
+    // Listen for messages
         connection.on("NewNotificationReceived", (notification) => {
-        console.log('notifiaction'. notification);
+        console.log('notification', notification);
         const dropdown = document.getElementById("notificationsDropdown");
         const isOpen = dropdown?.getAttribute("aria-expanded") === "true";
 
-        if (notification.type === "Match") {
+        if (notification.Type === "Match") {
             alert("New Match Notification");
         }
 

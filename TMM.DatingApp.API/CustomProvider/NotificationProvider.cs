@@ -3,8 +3,10 @@ using System.Security.Claims;
 
 public class NotificationProvider : IUserIdProvider
 {
-    public virtual string? GetUserId(HubConnectionContext connection)
+    public string? GetUserId(HubConnectionContext connection)
     {
-        return connection.User?.FindFirst(ClaimTypes.Email)?.Value;
+        //var httpContext = connection.GetHttpContext();
+        //var userId = httpContext?.Request.Query["userId"];
+        return "";
     }
 }

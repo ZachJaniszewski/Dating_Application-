@@ -39,6 +39,9 @@ namespace TMM.DatingApp.API.Controllers
                 await _hubContext.Clients
                     .User(notification.ReceiverId.ToString())
                     .SendAsync("NewNotificationReceived", notification);
+                //await _hubContext.Clients
+                //    .All
+                //    .SendAsync("NewNotificationReceived", notification);
 
                 return Ok(notification);
             }
