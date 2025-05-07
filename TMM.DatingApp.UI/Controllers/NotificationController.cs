@@ -74,7 +74,8 @@ namespace TMM.DatingApp.UI.Controllers
         {
             HttpClient client = new HttpClient();
             // var apiUrl = "https://localhost:7136/";
-            var apiUrl = "https://l37zmt41-7136.use.devtunnels.ms/";
+            //var apiUrl = "https://l37zmt41-7136.use.devtunnels.ms/";
+            var apiUrl = "https://qb2l6397-7136.use.devtunnels.ms/";
             client.BaseAddress = new Uri($"{apiUrl}api/");
             return client;
         }

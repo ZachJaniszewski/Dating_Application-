@@ -4,7 +4,9 @@
 
 @{
     // var apiUrl = "https://localhost:7136/";
-    var apiUrl = "https://l37zmt41-7136.use.devtunnels.ms/";
+    // var apiUrl = "https://l37zmt41-7136.use.devtunnels.ms/";
+    // var apiUrl = "https://9br68flp-7136.use.devtunnels.ms/";
+    var apiUrl = "https://qb2l6397-7136.use.devtunnels.ms/";
 
     var user = HttpContextAccessor.HttpContext?.Session.GetObject<User>("user");
     var username = HttpContextAccessor.HttpContext?.Session.GetString("username");
@@ -37,6 +39,7 @@
     <title>@ViewData["Title"] - TMM.DatingApp.UI</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/snackbar.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/TMM.DatingApp.UI.styles.css" asp-append-version="true" />
     @if (ViewData["PageCss"] != null)
     {
@@ -78,7 +81,8 @@
                     </ul>
 
                     <ul class="navbar-nav">
-                        @if (user != null && !string.IsNullOrEmpty(username)) {
+                        @if (user != null && !string.IsNullOrEmpty(username))
+                        {
                             @* li class="nav-item dropdown">
                                 <a class="nav-link d-flex align-items-center" href="#" id="notificationsDropdown" role="button" data-bs-toggle="dropdown">
                                     <img src="~/images/notification-bell.svg" alt="Notification Bell" class="notification-img" data-black-src="~/images/notification-bell-black.svg" />
@@ -240,46 +244,63 @@
             document.getElementById("output").src = picture;
         }
     </script>
+
+    <div id="snackbar">New Match!</div>
 </body>
 </html>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.js"></script>
+@if (user != null)
+{
+    <script>
+        function showSnackbar() {
+            // Get the snackbar DIV
+            var x = document.getElementById("snackbar");
+
+            // Add the "show" class to DIV
+            x.className = "show";
+
+            // After 3 seconds, remove the show class from DIV
+            setTimeout(() => {
+                x.className = x.className.replace("show", "");
+            }, 3000);
+        }
+
+        console.log('user', @(user?.Id))
+        // Create a connection
+        console.log("@(apiUrl)TMMDatingAppHub")
+        const connection = new signalR.HubConnectionBuilder()
+        .withUrl("@(apiUrl)TMMDatingAppHub?userId=@(user?.Id)")
+        .build();
+
+        // Start the connection
+        connection.start()
+
+        // Listen for messages
+            connection.on("NewNotificationReceived", (notification) => {
+            console.log('notification', notification);
+            const dropdown = document.getElementById("notificationsDropdown");
+            const isOpen = dropdown?.getAttribute("aria-expanded") === "true";
+
+            if (notification.Type === "Match") {
+        @* alert("New Match Notification"); *@
+                showSnackbar();
+            }
+
+            if (isOpen) {
+                fetch('/Notification/GetUserNotificationsPartial')
+                    .then(res => res.text())
+                    .then(html => {
+                        document.getElementById("notificationsListContainer").innerHTML = html;
+                    });
+            }
+        });
+    </script>
+}
+
+// Script to create the show snackbar function
 <script>
-    const user = @Html.Raw(user)
-    console.log('user', user)
-    // Create a connection
-    console.log("@(apiUrl)TMMDatingAppHub")
-    const connection = new signalR.HubConnectionBuilder()
-    // .withUrl("@(apiUrl)TMMDatingAppHub?userId=@(user?.Id)")
-    .withUrl("@(apiUrl)TMMDatingAppHub")
-    .build();
-
-    // Start the connection
-    connection.start()
-        .then(() => {
-            // Example: join match group
-            connection.invoke("JoinMatchGroup", 1).catch(err => console.error(err.toString()));
-        })
-        .catch(err => console.error(err.toString()));
-
-    // Listen for messages
-        connection.on("NewNotificationReceived", (notification) => {
-        console.log('notification', notification);
-        const dropdown = document.getElementById("notificationsDropdown");
-        const isOpen = dropdown?.getAttribute("aria-expanded") === "true";
-
-        if (notification.Type === "Match") {
-            alert("New Match Notification");
-        }
-
-        if (isOpen) {
-            fetch('/Notification/GetUserNotificationsPartial')
-                .then(res => res.text())
-                .then(html => {
-                    document.getElementById("notificationsListContainer").innerHTML = html;
-                });
-        }
-    });
+        
 </script>
 
 <script>
