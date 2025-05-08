@@ -10,14 +10,20 @@
     {
         if (match.Person1.Id == personProfileId)
         {
-            <li>
-                <a asp-controller="Message" asp-action="Create" asp-route-id="@match.Id">@match.Person2FullName</a>
+            <li class="chat-card">
+                <img class="chat-avatar" src="/images/default_profile_pic.png" alt="User Image" />
+                <a asp-controller="Message" asp-action="Create" asp-route-id="@match.Id">@match.Person2FullName
+                    <span class="chat-time">11:54 PM</span>
+                </a>
             </li>
         } 
         else
         {
-            <li>
-                <a asp-controller="Message" asp-action="Create" asp-route-id="@match.Id">@match.Person1FullName</a>
+            <li class="chat-card">
+                <img class="chat-avatar" src="/images/default_profile_pic.png" alt="User Image" />
+                <a asp-controller="Message" asp-action="Create" asp-route-id="@match.Id">@match.Person1FullName
+                    <span class="chat-time">11:54 PM</span>
+                </a>
             </li>
         }
     }
