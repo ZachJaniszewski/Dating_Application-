@@ -30,7 +30,11 @@
             <div class="profile-left">
                 @* You can uncomment this to use dynamic profile pictures *@
                 @* <img class="profile-img" src="~/images/@picture" alt="@Model.FullName" /> *@
-                <img class="profile-left-img" src="~/images/profile-picture.jpg" alt="@Model.FullName" />
+                <img class="profile-left-img"
+                     src="@(Model.ProfilePicture != null ? Url.Content("~/ProfilePictures/" + Model.ProfilePicture) : Url.Content("~/images/profile-picture.jpg"))"
+                     alt="@Model.FullName" 
+                />
+
             </div>
 
             <div class="profile-right">

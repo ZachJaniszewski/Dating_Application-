@@ -70,7 +70,7 @@
                     var picture = string.IsNullOrEmpty(item.ProfilePicture) ? "default_profile_pic.png" : item.ProfilePicture;
 
                     <div class="match-card" onclick="location.href='@Url.Action("ViewProfile", "Match", new { id = item.Id })'">
-                        <img src="~/images/@picture" alt="@item.FullName" class="match-image" />
+                        <img src="~/ProfilePictures/@picture" alt="@item.FullName" class="match-image" />
                         <div class="photo-card-overlay">
                             <div class="match-card-name">@item.FullName, @item.Age</div>
                             <div class="match-card-job">Graphic Design</div> @* Replace with real field if needed *@

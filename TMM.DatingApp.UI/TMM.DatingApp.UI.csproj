@@ -19,4 +19,8 @@
 		<ProjectReference Include="..\TMM.DatingApp\TMM.DatingApp.BL.Models.csproj" />
 		<ProjectReference Include="..\TMM.Unitlity\TMM.Unitlity.csproj" />
 	</ItemGroup>
+	
+	<ItemGroup>
+	  <Folder Include="wwwroot\ProfilePictures\" />
+	</ItemGroup>
 </Project>
