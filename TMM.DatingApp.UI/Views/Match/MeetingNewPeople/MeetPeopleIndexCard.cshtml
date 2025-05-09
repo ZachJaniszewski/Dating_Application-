@@ -11,33 +11,37 @@
     @* <div class="meet-people-row"> *@
     <div class="meet-people-container mt-4">
         <form method="post" asp-action="Filter">
-            <div>
-                <label>
+            <div class="gender-group mb-3">
+                <h4>Select Gender:</h4>
+                <label class="gender-btn">
                     <input type="radio" name="SelectedGender" value="Male"> Male
                 </label>
-                <label>
+                <label class="gender-btn">
                     <input type="radio" name="SelectedGender" value="Female"> Female
                 </label>
-                <label>
+@*                 <label class="gender-btn">
                     <input type="radio" name="SelectedGender" value="All"> All
-                </label>
+                </label> *@
             </div>
-            <div>
+
+            <div class="interest-group mb-3">
+                <h4>Select Interests:</h4>
                 <fieldset>
-                    Select Interests:
                     @{
                         List<Interest> listInterests = InterestManager.Load();
                     }
                     @foreach (var interest in listInterests)
                     {
-                        <label>
+                        <label class="gender-btn">
                             <input type="checkbox" name="SelectedInterest" value="@interest"> @interest.Name
                         </label>
                     }
                 </fieldset>
-
             </div>
-            <button type="submit">Filter</button>
+
+            <button type="submit" class="filter-btn">
+                <i class="fa fa-filter"></i> Filter
+            </button>
         </form>
     </div>
     <br />
