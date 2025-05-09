@@ -83,58 +83,6 @@
                     <ul class="navbar-nav">
                         @if (user != null && !string.IsNullOrEmpty(username))
                         {
-                            @* li class="nav-item dropdown">
-                                <a class="nav-link d-flex align-items-center" href="#" id="notificationsDropdown" role="button" data-bs-toggle="dropdown">
-                                    <img src="~/images/notification-bell.svg" alt="Notification Bell" class="notification-img" data-black-src="~/images/notification-bell-black.svg" />
-                                </a>
-                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="notificationsDropdown" style="min-width: 400px">
-
-                                    @if (notifications.Count == 0)
-                                    {
-                                        <li class="text-center text-muted">You have zero notifications</li>
-                                    }
-                                    else
-                                    {
-
-                                        @for (int i = 0; i < notifications.Count; i++)
-                                        {
-                                            var notification = notifications[i];
-                                            var personProfile = PersonProfileManager.LoadById(notification.SenderId);
-
-                                            if (notification.Type != "Message")
-                                            {
-                                                <ul style="padding: 0.5rem; display: flex; flex-direction: column; align-items: center">
-                                                    You have a match request from @personProfile.FullName
-                                                    <span>@notification.DateSent</span>
-                                                    <div style="display: flex; justify-content: center; gap: 0.5rem;">
-                                                        <a class="btn btn-sm btn-outline-primary"
-                                                           asp-controller="Notification"
-                                                           asp-action="AcceptMatch"
-                                                           asp-route-notificationId="@notification.Id"
-                                                           asp-route-recieverId="@notification.ReceiverId"
-                                                           asp-route-senderId="@notification.SenderId">Accept</a>
-                                                        <a class="btn btn-sm btn-outline-primary"
-                                                           asp-controller="Notification"
-                                                           asp-action="DeclineMatch"
-                                                           asp-route-notificationId="@notification.Id"
-                                                           asp-route-recieverId="@notification.ReceiverId"
-                                                           asp-route-senderId="@notification.SenderId">Decline</a>
-                                                        <a class="btn btn-sm btn-outline-primary"
-                                                           asp-controller="PersonProfile"
-                                                           asp-action="Details"
-                                                           asp-route-id="@notification.SenderId">View Profile</a>
-                                                    </div>
-                                                </ul>
-
-                                                @if (i < notifications.Count - 1)
-                                                {
-                                                    <hr class="solid" />
-                                                }
-                                            }
-                                        }
-                                    }
-                                </ul>
-                            </li> *@
                             List<Notification> notifications = NotificationManager.Load(user!.Id).Where(n => n.Type == "Match").OrderBy(n => n.DateSent).ToList();
                             <a class="nav-link d-flex align-items-center" href="#" id="notificationsDropdown" role="button" data-bs-toggle="dropdown">
                                 <img src="~/images/notification-bell.svg" alt="Notification Bell" class="notification-img" data-black-src="~/images/notification-bell-black.svg" />
@@ -266,9 +214,7 @@
             }, 3000);
         }
 
-        console.log('user', @(user?.Id))
         // Create a connection
-        console.log("@(apiUrl)TMMDatingAppHub")
         const connection = new signalR.HubConnectionBuilder()
         .withUrl("@(apiUrl)TMMDatingAppHub?userId=@(user?.Id)")
         .build();
@@ -278,12 +224,10 @@
 
         // Listen for messages
             connection.on("NewNotificationReceived", (notification) => {
-            console.log('notification', notification);
             const dropdown = document.getElementById("notificationsDropdown");
             const isOpen = dropdown?.getAttribute("aria-expanded") === "true";
 
             if (notification.Type === "Match") {
-        @* alert("New Match Notification"); *@
                 showSnackbar();
             }
 
