@@ -84,9 +84,19 @@
                         @if (user != null && !string.IsNullOrEmpty(username))
                         {
                             List<Notification> notifications = NotificationManager.Load(user!.Id).Where(n => n.Type == "Match").OrderBy(n => n.DateSent).ToList();
-                            <a class="nav-link d-flex align-items-center" href="#" id="notificationsDropdown" role="button" data-bs-toggle="dropdown">
+                            int notificationsCount = notifications.Count;
+                            <a class="nav-link d-flex align-items-center position-relative" href="#" id="notificationsDropdown" role="button" data-bs-toggle="dropdown">
                                 <img src="~/images/notification-bell.svg" alt="Notification Bell" class="notification-img" data-black-src="~/images/notification-bell-black.svg" />
+
+                                @if (notificationsCount > 0)
+                                {
+                                    <span class="notification-count badge rounded-pill bg-danger">
+                                        @notificationsCount
+                                        <span class="visually-hidden">unread notifications</span>
+                                    </span>
+                                }
                             </a>
+
                             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="notificationsDropdown" style="min-width: 400px" id="notificationsListContainer">
                                 <li class="text-center text-muted">Loading...</li>
                             </ul>
