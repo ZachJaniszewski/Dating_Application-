@@ -2,11 +2,20 @@
 using Newtonsoft.Json.Linq;
 using Newtonsoft.Json;
 using System.IO;
+using Microsoft.Extensions.Configuration;
 
 namespace TMM.DatingApp.UI.Controllers
 {
     public class MessageController : Controller
     {
+        private readonly IConfiguration _configuration;
+
+        public MessageController(IConfiguration configuration)
+        {
+            _configuration = configuration;
+        }
+
+
         // GET: MessageController
         public ActionResult Index()
         {
@@ -27,6 +36,12 @@ namespace TMM.DatingApp.UI.Controllers
             int matchId = id;
             List<Message> messages = MessageManager.Load(matchId);
             messages = messages.OrderBy(m => m.DateSent).ToList();
+
+            // Load API URL from appsettings
+            var ApiUrls = _configuration.GetSection("ApiUrls").Get<string[]>();
+            var activeUrl = ApiUrls[0];
+            ViewBag.ApiUrl = activeUrl;
+
             return View(messages);
         }
 

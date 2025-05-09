@@ -9,13 +9,7 @@
 @{
     var userId = HttpContextAccessor.HttpContext?.Session.GetObject<User>("user").Id;
     var matchId = HttpContextAccessor.HttpContext?.Session.GetObject<User>("matchId");
-    // Find the base url of the current request
-    // var request = HttpContextAccessor.HttpContext?.Request;
-
-    // var apiUrl = "https://localhost:7136/";
-    // var apiUrl = "https://l37zmt41-7136.use.devtunnels.ms/";
-    // var apiUrl = "https://9br68flp-7136.use.devtunnels.ms/";
-    var apiUrl = "https://qb2l6397-7136.use.devtunnels.ms/";
+    var apiUrl = ViewBag.ApiUrl;
 }
 
 <style>
@@ -80,7 +74,6 @@
         margin-right: 0.5em;
         width: 100%;
     }
-
 </style>
 
 <p>
@@ -126,7 +119,7 @@
         const message = messageInput.value;
 
         const newMessage = {
-            MatchId: 1,
+            MatchId: @matchId,
             SenderId: @userId,
             Content: message
         };
@@ -156,17 +149,15 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.js"></script>
 <script>
     // 1) Create a connection
-    console.log("@(apiUrl)TMMDatingAppHub")
     const connection = new signalR.HubConnectionBuilder()
     .withUrl("@(apiUrl)TMMDatingAppHub")
     .build();
-
 
     // 2) Start the connection
     connection.start()
         .then(() => {
             // Example: join match group
-            connection.invoke("JoinMatchGroup", 1).catch(err => console.error(err.toString()));
+            connection.invoke("JoinMatchGroup", "match_@(matchId)").catch(err => console.error(err.toString()));
         })
         .catch(err => console.error(err.toString()));
 
