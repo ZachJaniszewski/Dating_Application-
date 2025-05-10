@@ -2,7 +2,6 @@
 using Newtonsoft.Json.Linq;
 using Newtonsoft.Json;
 using System.IO;
-using Microsoft.Extensions.Configuration;
 
 namespace TMM.DatingApp.UI.Controllers
 {
@@ -14,7 +13,6 @@ namespace TMM.DatingApp.UI.Controllers
         {
             _configuration = configuration;
         }
-
 
         // GET: MessageController
         public ActionResult Index()
@@ -34,6 +32,8 @@ namespace TMM.DatingApp.UI.Controllers
         public ActionResult Create(int id)
         {
             int matchId = id;
+            // Set the match id to sesson storage
+            HttpContext.Session.SetInt32("matchId", matchId);
             List<Message> messages = MessageManager.Load(matchId);
             messages = messages.OrderBy(m => m.DateSent).ToList();
 

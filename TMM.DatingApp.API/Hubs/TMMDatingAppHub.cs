@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.SignalR;
+using System.Linq;
 using System.Security.Claims;
 using System.Text.RegularExpressions;
 
@@ -39,5 +40,11 @@ public class TMMDatingAppHub : Hub
     public async Task CreateUserGroup(int userId)
     {
         await Groups.AddToGroupAsync(Context.ConnectionId, $"user_{userId}");
+    }
+
+    // Static method to check presence
+    public static bool IsUserInGroup(string groupName, int userId)
+    {
+        return GroupUsers.TryGetValue(groupName, out var users) && users.Contains(userId);
     }
 }

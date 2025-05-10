@@ -1,11 +1,16 @@
-﻿using Microsoft.SqlServer.Server;
-using Microsoft.VisualStudio.Web.CodeGenerators.Mvc.Templates.Blazor;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 
 namespace TMM.DatingApp.UI.Controllers
 {
     public class NotificationController : Controller
     {
+        private readonly IConfiguration _configuration;
+
+        public NotificationController(IConfiguration configuration)
+        {
+            _configuration = configuration;
+        }
+
         public IActionResult AcceptMatch(int notificationId, int recieverId, int senderId)
         {
 			try
@@ -70,12 +75,14 @@ namespace TMM.DatingApp.UI.Controllers
         }
 
         // API SECTION
-        private static HttpClient InitializeClient()
+        private HttpClient InitializeClient()
         {
             HttpClient client = new HttpClient();
-            // var apiUrl = "https://localhost:7136/";
-            //var apiUrl = "https://l37zmt41-7136.use.devtunnels.ms/";
-            var apiUrl = "https://qb2l6397-7136.use.devtunnels.ms/";
+            // Load API URL from appsettings
+            var ApiUrls = _configuration.GetSection("ApiUrls").Get<string[]>();
+            var apiUrl = ApiUrls[0];
+            
+
             client.BaseAddress = new Uri($"{apiUrl}api/");
             return client;
         }
