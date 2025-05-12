@@ -8,16 +8,34 @@
     }
     @foreach (var match in Model)
     {
+        // Find all of the unread messages for the current user
+        var messages = MessageManager.Load(match.Id);
+        var unreadMessages = messages.Where(m => m.SenderId != personProfileId && !m.IsRead).ToList();
+        var unreadCount = unreadMessages.Count;
         if (match.Person1.Id == personProfileId)
         {
             <li>
                 <a asp-controller="Message" asp-action="Create" asp-route-id="@match.Id">@match.Person2FullName</a>
+                @if (unreadCount > 0)
+                {
+                    <span class="badge rounded-pill bg-danger">
+                        @unreadCount
+                        <span class="visually-hidden">unread notifications</span>
+                    </span>
+                }
             </li>
         } 
         else
         {
             <li>
                 <a asp-controller="Message" asp-action="Create" asp-route-id="@match.Id">@match.Person1FullName</a>
+                @if (unreadCount > 0)
+                {
+                    <span class="badge rounded-pill bg-danger">
+                        @unreadCount
+                        <span class="visually-hidden">unread notifications</span>
+                    </span>
+                }
             </li>
         }
     }

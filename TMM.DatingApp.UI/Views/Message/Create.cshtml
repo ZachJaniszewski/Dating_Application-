@@ -16,7 +16,7 @@
     <a asp-action="Create">Create New</a>
 </p>
 
-<!-- 5) Use the .parentContainer as your top-level chat layout -->
+<!-- Use the .parentContainer as your top-level chat layout -->
 <div class="parentContainer">
     <!-- The scrollable chat area -->
     <div class="chatContainer" id="chatContainer">
@@ -59,8 +59,6 @@
             SenderId: @userId,
             Content: message
         };
-
-        console.log(newMessage)
 
         fetch("@(apiUrl)api/Message", {
             method: "POST",

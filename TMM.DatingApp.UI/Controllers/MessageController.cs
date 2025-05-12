@@ -42,6 +42,18 @@ namespace TMM.DatingApp.UI.Controllers
             var activeUrl = ApiUrls[0];
             ViewBag.ApiUrl = activeUrl;
 
+            // Find any messages in the current match and the current user
+            var user = HttpContext.Session.GetObject<User>("user");
+            if (user != null)
+            {
+                // Update any messages that are unread
+                var userMessages = messages.Where(m => m.SenderId != user.Id && !m.IsRead).ToList();
+                foreach (var message in userMessages) {
+                    message.IsRead = true;
+                    MessageManager.Update(message);
+                }
+            }
+
             return View(messages);
         }
 
