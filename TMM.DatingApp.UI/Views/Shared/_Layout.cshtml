@@ -120,7 +120,7 @@
         </nav>
     </header>
 
-    @if (user != null && (@ViewBag.Title == "Matches List" || @ViewBag.Title == "Messages"))
+    @if (user != null && (@ViewBag.Title == "Matches List" || @ViewBag.Title == "Messages" || @ViewBag.Title == "Matched"))
     {
         <div class="container-fluid">
             <div class="row">
@@ -145,8 +145,21 @@
                 </div>
 
                 <div class="col-md-9 main body-content rounded-top">
-                    <div class="header rounded-top"><h4>@ViewBag.Title</h4></div>
+                    <div class="header rounded-top">
+                        @{
+                            if (ViewBag.Title == "Matched")
+                            {
+                                //Not showing Title for the ViewMatchProfile page
+                            }
+                            else
+                            {
+
+                                <h4>@ViewBag.Title</h4>
+                            }
+                        }
+                    </div>
                     <div class="text-danger ms-2">@ViewBag.Error</div>
+
                     <main role="main" class="pb-3">
                         @RenderBody()
                     </main>
