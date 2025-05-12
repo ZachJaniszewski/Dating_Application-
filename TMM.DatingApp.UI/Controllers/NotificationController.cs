@@ -1,7 +1,16 @@
-﻿namespace TMM.DatingApp.UI.Controllers
+﻿using Newtonsoft.Json;
+
+namespace TMM.DatingApp.UI.Controllers
 {
     public class NotificationController : Controller
     {
+        private readonly IConfiguration _configuration;
+
+        public NotificationController(IConfiguration configuration)
+        {
+            _configuration = configuration;
+        }
+
         public IActionResult AcceptMatch(int notificationId, int recieverId, int senderId)
         {
 			try
@@ -45,7 +54,7 @@
 			{
 				//Add sender to user's Rejection List
 				Notification notification = new Notification { Type = "Match", SenderId = senderId, ReceiverId = receiverId };
-				int result = NotificationManager.Insert(notification);
+				Insert(notification);
 				return Redirect(Request.Headers["Referer"].ToString());
 			}
 			catch (Exception)
@@ -53,5 +62,51 @@
 				throw;
 			}
 		}
+
+        public IActionResult GetUserNotificationsPartial()
+        {
+            var user = HttpContext.Session.GetObject<User>("user");
+            var notifications = NotificationManager.Load(user.Id)
+                .Where(n => n.Type == "Match")
+                .OrderBy(n => n.DateSent)
+                .ToList();
+
+            return PartialView("_NotificationListPartial", notifications);
+        }
+
+        // API SECTION
+        private HttpClient InitializeClient()
+        {
+            HttpClient client = new HttpClient();
+            // Load API URL from appsettings
+            var ApiUrls = _configuration.GetSection("ApiUrls").Get<string[]>();
+            var apiUrl = ApiUrls[0];
+            
+
+            client.BaseAddress = new Uri($"{apiUrl}api/");
+            return client;
+        }
+
+        [HttpPost]
+        public IActionResult Insert(Notification notification)
+        {
+            try
+            {
+                HttpClient client = InitializeClient();
+
+                string serializedObject = JsonConvert.SerializeObject(notification);
+                var content = new StringContent(serializedObject);
+                content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
+
+                // Call the api
+                HttpResponseMessage response = client.PostAsync("Notification", content).Result;
+                return Redirect(Request.Headers["Referer"].ToString());
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Error = ex.Message;
+                return Redirect(Request.Headers["Referer"].ToString());
+            }
+        }
     }
 }

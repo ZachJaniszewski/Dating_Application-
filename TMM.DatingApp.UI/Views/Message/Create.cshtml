@@ -8,84 +8,15 @@
 
 @{
     var userId = HttpContextAccessor.HttpContext?.Session.GetObject<User>("user").Id;
-    var matchId = HttpContextAccessor.HttpContext?.Session.GetObject<User>("matchId");
-    // Find the base url of the current request
-    // var request = HttpContextAccessor.HttpContext?.Request;
-
-    // var apiUrl = "https://localhost:7136/";
-    var apiUrl = "https://l37zmt41-7136.use.devtunnels.ms/";
+    var matchId = HttpContextAccessor.HttpContext?.Session.GetInt32("matchId");
+    var apiUrl = ViewBag.ApiUrl;
 }
-
-<style>
-    main {
-        height: 100vh;
-    }
-
-    html, body {
-        height: 100%;
-        margin: 0;
-        padding: 0;
-        overflow: hidden;
-    }
-
-    .parentContainer {
-        display: flex;
-        flex-direction: column;
-        height: 80%;
-        width: 100%;
-    }
-
-    .chatContainer {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        overflow-y: auto;
-    }
-
-    .currentUserMessage {
-        align-self: flex-end;
-        margin: 0.5em 0;
-        padding: 0.5em;
-        background-color: #57AEFF;
-        border-radius: 4px;
-        max-width: 40%;
-        word-wrap: break-word;
-    }
-
-    .otherUserMessage {
-        align-self: flex-start;
-        margin: 0.5em 0;
-        padding: 0.5em;
-        border: 1px solid #F7C3CA;
-        border-radius: 4px;
-        max-width: 40%;
-        word-wrap: break-word;
-    }
-
-    .inputContainer {
-        display: flex;
-        width: 100%;
-        padding: 0.5em;
-        word-wrap: break-word;
-    }
-
-    .auto_height {
-        width: 100%;
-    }
-
-    #message {
-        flex: 1;
-        margin-right: 0.5em;
-        width: 100%;
-    }
-
-</style>
 
 <p>
     <a asp-action="Create">Create New</a>
 </p>
 
-<!-- 5) Use the .parentContainer as your top-level chat layout -->
+<!-- Use the .parentContainer as your top-level chat layout -->
 <div class="parentContainer">
     <!-- The scrollable chat area -->
     <div class="chatContainer" id="chatContainer">
@@ -106,7 +37,7 @@
 </div>
 
 <script>
-    function auto_height(elem) {  /* javascript */
+    function auto_height(elem) {
         elem.style.height = '1px';
         elem.style.height = `${elem.scrollHeight}px`;
     }
@@ -124,7 +55,7 @@
         const message = messageInput.value;
 
         const newMessage = {
-            MatchId: 1,
+            MatchId: @matchId,
             SenderId: @userId,
             Content: message
         };
@@ -154,23 +85,20 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.js"></script>
 <script>
     // 1) Create a connection
-    console.log("@(apiUrl)TMMDatingAppHub")
-    const connection = new signalR.HubConnectionBuilder()
+    const messageConnection = new signalR.HubConnectionBuilder()
     .withUrl("@(apiUrl)TMMDatingAppHub")
     .build();
 
-
     // 2) Start the connection
-    connection.start()
+    messageConnection.start()
         .then(() => {
             // Example: join match group
-            connection.invoke("JoinMatchGroup", 1).catch(err => console.error(err.toString()));
+            messageConnection.invoke("JoinMatchGroup", "match_@(matchId)", @userId).catch(err => console.error(err.toString()));
         })
         .catch(err => console.error(err.toString()));
 
     // 3) Listen for messages
-    connection.on("NewMessageReceived", (message) => {
-        console.log("Received message:", message);
+    messageConnection.on("NewMessageReceived", (message) => {
         const chatContainer = document.getElementById("chatContainer");
 
         // Create a new message element
@@ -181,5 +109,12 @@
         chatContainer.appendChild(newMessage);
         // Optionally, scroll to the bottom
         chatContainer.scrollTop = chatContainer.scrollHeight;
+    });
+</script>
+
+<script>
+    // Close the connection when the user leaves the page
+    window.addEventListener("beforeunload", function () {
+        messageConnection.stop();
     });
 </script>

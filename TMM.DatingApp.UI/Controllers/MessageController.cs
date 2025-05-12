@@ -7,6 +7,13 @@ namespace TMM.DatingApp.UI.Controllers
 {
     public class MessageController : Controller
     {
+        private readonly IConfiguration _configuration;
+
+        public MessageController(IConfiguration configuration)
+        {
+            _configuration = configuration;
+        }
+
         // GET: MessageController
         public ActionResult Index()
         {
@@ -25,8 +32,28 @@ namespace TMM.DatingApp.UI.Controllers
         public ActionResult Create(int id)
         {
             int matchId = id;
+            // Set the match id to sesson storage
+            HttpContext.Session.SetInt32("matchId", matchId);
             List<Message> messages = MessageManager.Load(matchId);
             messages = messages.OrderBy(m => m.DateSent).ToList();
+
+            // Load API URL from appsettings
+            var ApiUrls = _configuration.GetSection("ApiUrls").Get<string[]>();
+            var activeUrl = ApiUrls[0];
+            ViewBag.ApiUrl = activeUrl;
+
+            // Find any messages in the current match and the current user
+            var user = HttpContext.Session.GetObject<User>("user");
+            if (user != null)
+            {
+                // Update any messages that are unread
+                var userMessages = messages.Where(m => m.SenderId != user.Id && !m.IsRead).ToList();
+                foreach (var message in userMessages) {
+                    message.IsRead = true;
+                    MessageManager.Update(message);
+                }
+            }
+
             return View(messages);
         }
 

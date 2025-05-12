@@ -15,7 +15,7 @@ namespace TMM.DatingApp.BL.Test
         public void InsertTest()
         {
             int id = 0;
-            int results = MessageManager.Insert(1, 2, "How's it going", ref id, true);
+            int results = MessageManager.Insert(1, 2, "How's it going", true, ref id, true);
             Assert.AreEqual(1, results);
         }
 

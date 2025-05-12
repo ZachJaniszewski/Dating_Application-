@@ -5,6 +5,7 @@
         public static int Insert(int matchId,
                                       int senderId,
                                       string content,
+                                      Boolean isRead,
                                       ref int id,
                                       bool rollback = false)
         {
@@ -16,7 +17,7 @@
                     MatchId = matchId,
                     SenderId = senderId,
                     Content = content,
-                    IsRead = false,
+                    IsRead = isRead,
                     DateSent = DateTime.Now,
                 };
 

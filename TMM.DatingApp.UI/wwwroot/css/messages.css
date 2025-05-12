@@ -1,0 +1,61 @@
+﻿main {
+    height: 100vh;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.parentContainer {
+    display: flex;
+    flex-direction: column;
+    height: 75%;
+    width: 100%;
+}
+
+.chatContainer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.currentUserMessage {
+    align-self: flex end;
+    margin: 0.5em 0;
+    padding: 0.5em;
+    background-color: #57AEFF;
+    border-radius: 4px;
+    max-width: 40%;
+    word-wrap: break-word;
+}
+
+.otherUserMessage {
+    align-self: flex-start;
+    margin: 0.5em 0;
+    padding: 0.5em;
+    border: 1px solid #F7C3CA;
+    border-radius: 4px;
+    max-width: 40%;
+    word-wrap: break-word;
+}
+
+.inputContainer {
+    display: flex;
+    width: 100%;
+    padding: 0.5em;
+    word-wrap: break-word;
+}
+
+.auto_height {
+    width: 100%;
+}
+
+#message {
+    flex: 1;
+    margin-right: 0.5em;
+    width: 100%;
+}

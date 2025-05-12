@@ -1,8 +1,13 @@
 ﻿@using TMM.DatingApp.BL
 @using TMM.DatingApp.BL.Models
+@using Microsoft.Extensions.Options
+@inject IOptions<RootSettings> ApiSettings
+
 @inject IHttpContextAccessor HttpContextAccessor
 
 @{
+    var apiUrl = ApiSettings.Value.ActiveApiUrl;
+
     var user = HttpContextAccessor.HttpContext?.Session.GetObject<User>("user");
     var username = HttpContextAccessor.HttpContext?.Session.GetString("username");
 
@@ -16,7 +21,7 @@
 
         if (!string.IsNullOrEmpty(personProfile.ProfilePicture))
         {
-            profilePicture = "~/images/" + personProfile.ProfilePicture;
+            profilePicture = "~/ProfilePictures/" + personProfile.ProfilePicture;
         }
     }
 
@@ -34,6 +39,8 @@
     <title>@ViewData["Title"] - TMM.DatingApp.UI</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/snackbar.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/messages.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/TMM.DatingApp.UI.styles.css" asp-append-version="true" />
     @if (ViewData["PageCss"] != null)
     {
@@ -59,6 +66,10 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="/Map">Find Matches Near You</a>
+                        </li>
+
                         @if (!string.IsNullOrEmpty(username))
                         {
                             <li class="nav-item">
@@ -71,63 +82,25 @@
                     </ul>
 
                     <ul class="navbar-nav">
-                        @if (!string.IsNullOrEmpty(username))
+                        @if (user != null && !string.IsNullOrEmpty(username))
                         {
-                            <li class="nav-item dropdown">
-                                <a class="nav-link d-flex align-items-center" href="#" id="notificationsDropdown" role="button" data-bs-toggle="dropdown">
-                                    <img src="~/images/notification-bell.svg" alt="Notification Bell" class="notification-img" data-black-src="~/images/notification-bell-black.svg" />
-                                </a>
-                                @{
-                                    List<Notification> notifications = NotificationManager.Load(user.Id).Where(n => n.Type == "Match").OrderBy(n => n.DateSent).ToList();
+                            List<Notification> notifications = NotificationManager.Load(user!.Id).Where(n => n.Type == "Match").OrderBy(n => n.DateSent).ToList();
+                            int notificationsCount = notifications.Count;
+                            <a class="nav-link d-flex align-items-center position-relative" href="#" id="notificationsDropdown" role="button" data-bs-toggle="dropdown">
+                                <img src="~/images/notification-bell.svg" alt="Notification Bell" class="notification-img" data-black-src="~/images/notification-bell-black.svg" />
+
+                                @if (notificationsCount > 0)
+                                {
+                                    <span class="notification-count badge rounded-pill bg-danger">
+                                        @notificationsCount
+                                        <span class="visually-hidden">unread notifications</span>
+                                    </span>
                                 }
-                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="notificationsDropdown" style="min-width: 400px">
+                            </a>
 
-                                    @if (notifications.Count == 0)
-                                    {
-                                        <li class="text-center text-muted">You have zero notifications</li>
-                                    }
-                                    else
-                                    {
-
-                                        @for (int i = 0; i < notifications.Count; i++)
-                                        {
-                                            var notification = notifications[i];
-                                            var personProfile = PersonProfileManager.LoadById(notification.SenderId);
-
-                                            if (notification.Type != "Message")
-                                            {
-                                                <ul style="padding: 0.5rem; display: flex; flex-direction: column; align-items: center">
-                                                    You have a match request from @personProfile.FullName
-                                                    <span>@notification.DateSent</span>
-                                                    <div style="display: flex; justify-content: center; gap: 0.5rem;">
-                                                        <a class="btn btn-sm btn-outline-primary"
-                                                           asp-controller="Notification"
-                                                           asp-action="AcceptMatch"
-                                                           asp-route-notificationId="@notification.Id"
-                                                           asp-route-recieverId="@notification.ReceiverId"
-                                                           asp-route-senderId="@notification.SenderId">Accept</a>
-                                                        <a class="btn btn-sm btn-outline-primary"
-                                                           asp-controller="Notification"
-                                                           asp-action="DeclineMatch"
-                                                           asp-route-notificationId="@notification.Id"
-                                                           asp-route-recieverId="@notification.ReceiverId"
-                                                           asp-route-senderId="@notification.SenderId">Decline</a>
-                                                        <a class="btn btn-sm btn-outline-primary"
-                                                           asp-controller="PersonProfile"
-                                                           asp-action="Details"
-                                                           asp-route-id="@notification.SenderId">View Profile</a>
-                                                    </div>
-                                                </ul>
-
-                                                @if (i < notifications.Count - 1)
-                                                {
-                                                    <hr class="solid" />
-                                                }
-                                            }
-                                        }
-                                    }
-                                </ul>
-                            </li>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="notificationsDropdown" style="min-width: 400px" id="notificationsListContainer">
+                                <li class="text-center text-muted">Loading...</li>
+                            </ul>
 
                             <li class="nav-item dropdown">
                                 <a class="nav-link d-flex align-items-center profile-dropdown" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown">
@@ -230,5 +203,61 @@
             document.getElementById("output").src = picture;
         }
     </script>
+
+    <div id="snackbar-match">New Match!</div>
+    <div id="snackbar-message">New Message!</div>
 </body>
 </html>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.js"></script>
+@if (user != null)
+{
+    <script>
+        function showSnackbar(type) {
+            // Get the snackbar DIV
+            var x = document.getElementById("snackbar-" + type);
+
+            // Add the "show" class to DIV
+            x.className = "show";
+
+            // After 3 seconds, remove the show class from DIV
+            setTimeout(() => {
+                x.className = x.className.replace("show", "");
+            }, 3000);
+        }
+
+        // Create a connection
+        const notificationConnection = new signalR.HubConnectionBuilder()
+        .withUrl("@(apiUrl)TMMDatingAppHub?userId=@(user?.Id)")
+        .build();
+
+        // Start the connection
+        notificationConnection.start()
+
+        // Listen for messages
+            notificationConnection.on("NewNotificationReceived", (notification) => {
+            const dropdown = document.getElementById("notificationsDropdown");
+            const isOpen = dropdown?.getAttribute("aria-expanded") === "true";
+
+            showSnackbar();
+
+            if (isOpen) {
+                fetch('/Notification/GetUserNotificationsPartial')
+                    .then(res => res.text())
+                    .then(html => {
+                        document.getElementById("notificationsListContainer").innerHTML = html;
+                    });
+            }
+        });
+    </script>
+}
+
+<script>
+    document.getElementById("notificationsDropdown").addEventListener("click", function () {
+        fetch('/Notification/GetUserNotificationsPartial')
+            .then(res => res.text())
+            .then(html => {
+                document.getElementById("notificationsListContainer").innerHTML = html;
+            });
+    });
+</script>

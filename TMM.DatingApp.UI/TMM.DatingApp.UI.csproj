@@ -23,4 +23,7 @@
 	<ItemGroup>
 	  <Folder Include="Views\Location\" />
 	</ItemGroup>
+	<ItemGroup>
+	  <Folder Include="wwwroot\ProfilePictures\" />
+	</ItemGroup>
 </Project>

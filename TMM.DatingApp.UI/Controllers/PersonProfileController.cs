@@ -160,10 +160,10 @@ namespace TMM.DatingApp.UI.Controllers
                 Console.WriteLine($"File: {personProfileVM.File?.FileName ?? "null"}");
                 Console.WriteLine($"FirstName: {personProfileVM.PersonProfile.FirstName}");
 
-                if (personProfileVM != null && personProfileVM.File.Length > 0)
+                if (personProfileVM != null && personProfileVM.File?.FileName != null && personProfileVM.File.Length > 0)
                 {
                     personProfileVM.PersonProfile.ProfilePicture = personProfileVM.File.FileName;
-                    string path = Path.Combine(_host.WebRootPath, "images");
+                    string path = Path.Combine(_host.WebRootPath, "ProfilePictures");
 
                     // Ensure the directory exists
                     if (!Directory.Exists(path))
