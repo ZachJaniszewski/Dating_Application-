@@ -53,7 +53,7 @@
                 ? "default_profile_pic.png"
                 : matchProfile.ProfilePicture;
                 <div class="match-card" onclick="location.href='@Url.Action("ViewMatchProfile", "Match", new { id = matchId })'">
-                   <img src="~/images/profile-picture.jpg" alt="@fullName" class="match-image" />
+                   <img src="~/images/@profilePic" alt="@fullName" class="match-image" />
                     <div class="photo-card-overlay">
                         <div class="match-card-name">@fullName, @age</div>
                         <div class="match-card-job">Graphic Design</div>
