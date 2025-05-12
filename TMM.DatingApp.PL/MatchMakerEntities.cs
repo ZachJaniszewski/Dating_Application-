@@ -141,6 +141,9 @@ public partial class MatchMakerEntities : DbContext
             entity.Property(e => e.FirstName).HasMaxLength(255);
             entity.Property(e => e.Gender).HasMaxLength(255);
             entity.Property(e => e.LastName).HasMaxLength(255);
+            entity.Property(e => e.HomeLatitude);
+            entity.Property(e => e.HomeLongitude);
+            entity.Property(e => e.HomeLocationName).HasMaxLength(255);
         });
 
         modelBuilder.Entity<tblRejection>(entity =>

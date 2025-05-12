@@ -1,14 +1,12 @@
 ﻿@model IEnumerable<TMM.DatingApp.BL.Models.PersonProfile>
-
 @{
     ViewData["Title"] = "Meet New People";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
-
 <div class="meet-people-page">
     @inject IHttpContextAccessor HttpContextAccessor
 
-    @* <div class="meet-people-row"> *@
+    <!-- Filtering options -->
     <div class="meet-people-container mt-4">
         <form method="post" asp-action="Filter">
             <div class="gender-group mb-3">
@@ -45,19 +43,17 @@
         </form>
     </div>
     <br />
-    <br />
 
-
-    <div class="matches-row">
+    <!-- Browse matches section -->
+    <div class="matches-section">
+        <h2>Browse All Potential Matches</h2>
         <div class="match-grid">
             @{
                 // Grabbing the user's profile to exclude it from the display
                 var user = HttpContextAccessor.HttpContext?.Session.GetObject<User>("user");
                 int personId = PersonProfileManager.Load().First(p => p.UserId == user.Id).Id;
-
                 // Grab all the matches involving the current user
                 var matches = MatchManager.Load(personId);
-
                 // Collect all matched person IDs excluding the current user
                 var matchedPersonIds = matches
                 .SelectMany(m => new[] { m.Person1, m.Person2 })
@@ -65,14 +61,11 @@
                 .Select(p => p.Id)
                 .Distinct()
                 .ToHashSet(); // For faster lookups
-
                 // Now filter the Model to exclude current user and matched people
                 IEnumerable<PersonProfile> filteredProfiles = Model.Where(p => p.Id != personId && !matchedPersonIds.Contains(p.Id));
-
                 foreach (var item in filteredProfiles)
                 {
                     var picture = string.IsNullOrEmpty(item.ProfilePicture) ? "default_profile_pic.png" : item.ProfilePicture;
-
                     <div class="match-card" onclick="location.href='@Url.Action("ViewProfile", "Match", new { id = item.Id })'">
                         <img src="~/images/@picture" alt="@item.FullName" class="match-image" />
                         <div class="photo-card-overlay">
@@ -80,17 +73,372 @@
                             <div class="match-card-job">Graphic Design</div> @* Replace with real field if needed *@
                         </div>
                     </div>
-
-                    // <div class="match-card" style="width: 225px">
-                    //     <div class="card-body card-text">
-                    //         <img class="card-img-m rounded-top" src="/images/default_profile_pic.png" />
-                    //         <p class="card-title-border"><strong>@item.FullName, @item.Age</strong></p>
-                    //         <a class="card-img-bottom btn btn-sm btn-primary" asp-route-id="@item.Id" asp-action="ViewProfile">View Profile</a>
-                    //     </div>
-                // </div>
                     <br />
                 }
             }
         </div>
     </div>
+
+    <!-- Or Find By Location -->
+    <div class="location-section mt-5">
+        <h2>Or Find Matches By Location</h2>
+        <p>Set your location to discover nearby potential matches</p>
+
+        <!-- Location options -->
+        <div class="mb-3">
+            @if (ViewBag.HasHomeLocation ?? false)
+            {
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="locationOption" id="useHomeLocation" value="home" @((ViewBag.UseHomeLocation ?? false) ? "checked" : "")>
+                    <label class="form-check-label" for="useHomeLocation">
+                        Use my home location
+                    </label>
+                </div>
+            }
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="radio" name="locationOption" id="useCurrentLocation" value="current" @(!(ViewBag.HasHomeLocation ?? false) || !(ViewBag.UseHomeLocation ?? false) ? "checked" : "")>
+                <label class="form-check-label" for="useCurrentLocation">
+                    Use my current location
+                </label>
+            </div>
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="radio" name="locationOption" id="useMapLocation" value="map">
+                <label class="form-check-label" for="useMapLocation">
+                    Select a custom location on the map
+                </label>
+            </div>
+        </div>
+
+        <div class="mapbutton">
+            <button id="useMyLocation" class="btn btn-primary">Get My Current Location</button>
+            @if (!(ViewBag.HasHomeLocation ?? false))
+            {
+                <button id="saveHomeLocation" class="btn btn-outline-primary ms-2 d-none">Save as Home Location</button>
+            }
+        </div>
+
+        <!-- Map container -->
+        <div id="map" style="width:100%;height:400px;border:1px solid #ccc;border-radius:8px;margin:15px 0;"></div>
+
+        <!-- Form to find matches -->
+        <form asp-controller="Match" asp-action="FindNearbyMatches" method="post" class="mt-3">
+            <!-- Hidden inputs for location -->
+            <input type="hidden" id="latitude" name="Latitude" value="@(ViewBag.LocationSet ?? false ? ViewBag.UserLatitude?.ToString() : "")" />
+            <input type="hidden" id="longitude" name="Longitude" value="@(ViewBag.LocationSet ?? false ? ViewBag.UserLongitude?.ToString() : "")" />
+            <input type="hidden" id="locationSource" name="LocationSource" value="@((ViewBag.UseHomeLocation ?? false) ? "home" : "custom")" />
+            <input type="hidden" id="saveAsHome" name="SaveAsHome" value="false" />
+
+            <div class="row align-items-end">
+                @if (ViewBag.LocationSet ?? false)
+                {
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label>Search Radius:</label>
+                            <!-- Dropdown for radius selection -->
+                            <select name="radius" class="form-select">
+                                @if ((ViewBag.Radius ?? 10) == 5)
+                                {
+                                    <option value="5" selected>5 miles</option>
+                                }
+                                else
+                                {
+                                    <option value="5">5 miles</option>
+                                }
+
+                                @if ((ViewBag.Radius ?? 10) == 10)
+                                {
+                                    <option value="10" selected>10 miles</option>
+                                }
+                                else
+                                {
+                                    <option value="10">10 miles</option>
+                                }
+
+                                @if ((ViewBag.Radius ?? 10) == 25)
+                                {
+                                    <option value="25" selected>25 miles</option>
+                                }
+                                else
+                                {
+                                    <option value="25">25 miles</option>
+                                }
+
+                                @if ((ViewBag.Radius ?? 10) == 50)
+                                {
+                                    <option value="50" selected>50 miles</option>
+                                }
+                                else
+                                {
+                                    <option value="50">50 miles</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                }
+                <div class="col">
+                    <!-- Status message -->
+                    <div id="locationStatus" class="alert alert-info @(ViewBag.LocationSet ?? false ? "" : "d-none")">
+                        Your location has been set.
+                    </div>
+                </div>
+                <div class="col-md-3 text-end">
+                    <!-- Submit button -->
+                    <button type="submit" class="btn btn-primary">Find Nearby Matches</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Display nearby matches if available -->
+    @if (ViewBag.NearbyMatches != null && ViewBag.LocationSet == true)
+    {
+        <div class="nearby-matches mt-4">
+            <h3>Potential Matches Within @ViewBag.Radius Miles</h3>
+
+            @if (ViewBag.NearbyMatches.Count > 0)
+            {
+                <div class="match-grid">
+                    @foreach (var match in ViewBag.NearbyMatches)
+                    {
+                        var profile = match.Profile;
+                        var picture = string.IsNullOrEmpty(profile.ProfilePicture) ? "default_profile_pic.png" : profile.ProfilePicture;
+                        <div class="match-card" onclick="location.href='@Url.Action("ViewProfile", "Match", new { id = profile.Id })'">
+                            <img src="~/images/@picture" alt="@profile.FullName" class="match-image" />
+                            <div class="photo-card-overlay">
+                                <div class="match-card-name">@profile.FullName, @profile.Age</div>
+                                <div class="match-card-distance">@match.DisplayDistance</div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <!-- Message if no matches are found near the user -->
+                <div class="alert alert-info">
+                    No matches found nearby. Try increasing your search radius.
+                </div>
+            }
+        </div>
+    }
 </div>
+
+@section Scripts {
+    <script>
+        // Variables which will store the map and user marker
+        let map;
+        let marker;
+        let homeLocationSet = @(Json.Serialize(ViewBag.HasHomeLocation ?? false));
+        let useHomeLocation = @(Json.Serialize(ViewBag.UseHomeLocation ?? false));
+
+        // Get DOM references
+        const useHomeLocationRadio = document.getElementById("useHomeLocation");
+        const useCurrentLocationRadio = document.getElementById("useCurrentLocation");
+        const useMapLocationRadio = document.getElementById("useMapLocation");
+        const saveHomeLocationBtn = document.getElementById("saveHomeLocation");
+        const locationSourceInput = document.getElementById("locationSource");
+        const saveAsHomeInput = document.getElementById("saveAsHome");
+
+        //function called once the google maps API loads
+        function initMap() {
+            // Default location or user's set location
+            const defaultLocation = {
+                lat: @(ViewBag.LocationSet ?? false ? ViewBag.UserLatitude ?? 44.2619 : 44.2619),
+                lng: @(ViewBag.LocationSet ?? false ? ViewBag.UserLongitude ?? -88.4154 : -88.4154)
+                    };
+
+            // Create the Google Map within the Map Div
+            map = new google.maps.Map(document.getElementById("map"), {
+                zoom: @(ViewBag.LocationSet ?? false ? 9 : 10),
+                center: defaultLocation
+            });
+
+            // Set up event listeners for location option radios
+            if (useHomeLocationRadio) {
+                useHomeLocationRadio.addEventListener("change", function () {
+                    if (this.checked) {
+                        locationSourceInput.value = "home";
+                        // Set marker to home location
+                        setLocationMarker(new google.maps.LatLng(
+        @(ViewBag.HomeLatitude ?? 0),
+        @(ViewBag.HomeLongitude ?? 0)
+                                ));
+                        map.setCenter(marker.getPosition());
+                        map.setZoom(14);
+
+                        // Hide save home button
+                        if (saveHomeLocationBtn) {
+                            saveHomeLocationBtn.classList.add("d-none");
+                        }
+                    }
+                });
+            }
+
+            useCurrentLocationRadio.addEventListener("change", function () {
+                if (this.checked) {
+                    locationSourceInput.value = "current";
+                    // Trigger get location
+                    document.getElementById("useMyLocation").click();
+
+                    // Show save home button if user doesn't have home location
+                    if (!homeLocationSet && saveHomeLocationBtn) {
+                        saveHomeLocationBtn.classList.remove("d-none");
+                    }
+                }
+            });
+
+            useMapLocationRadio.addEventListener("change", function () {
+                if (this.checked) {
+                    locationSourceInput.value = "custom";
+                    // Ensure we show save home button if needed
+                    if (!homeLocationSet && saveHomeLocationBtn) {
+                        saveHomeLocationBtn.classList.remove("d-none");
+                    }
+                }
+            });
+
+            // Allow user to click on map to set a location
+            map.addListener("click", function (event) {
+                // Select the custom map option when clicking
+                if (useMapLocationRadio) {
+                    useMapLocationRadio.checked = true;
+                    locationSourceInput.value = "custom";
+
+                    // Show save home button if needed
+                    if (!homeLocationSet && saveHomeLocationBtn) {
+                        saveHomeLocationBtn.classList.remove("d-none");
+                    }
+                }
+
+                setLocationMarker(event.latLng);
+            });
+
+            // Or use my location button
+            document.getElementById("useMyLocation").addEventListener("click", function () {
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(function (position) {
+                        // Create user location with using googgle maps LatLng
+                        const userLocation = new google.maps.LatLng(
+                            position.coords.latitude,
+                            position.coords.longitude
+                        );
+
+                        // Center map and zoom in on pin
+                        map.setCenter(userLocation);
+                        map.setZoom(14);
+
+                        // Set pin at user location
+                        setLocationMarker(userLocation);
+
+                        // Select current location radio
+                        if (useCurrentLocationRadio) {
+                            useCurrentLocationRadio.checked = true;
+                            locationSourceInput.value = "current";
+                        }
+
+                        // Show save home button if needed
+                        if (!homeLocationSet && saveHomeLocationBtn) {
+                            saveHomeLocationBtn.classList.remove("d-none");
+                        }
+
+                        // Log coordinates to console
+                        console.log("Location set to:", userLocation.lat(), userLocation.lng());
+
+                        // Make sure form fields were updated
+                        document.getElementById("latitude").value = userLocation.lat();
+                        document.getElementById("longitude").value = userLocation.lng();
+                    }, function (error) {
+                        //error message if unable to find user's locaiton
+                        alert("Unable to get your location. Drop a map pin instead");
+                    });
+                }
+            });
+
+            // Save as home location button
+            if (saveHomeLocationBtn) {
+                saveHomeLocationBtn.addEventListener("click", function () {
+                    saveAsHomeInput.value = "true";
+                    alert("This location will be saved as your home location.");
+                });
+            }
+
+            // Show the location once its set
+        @if (ViewBag.LocationSet ?? false)
+        {
+            <text>
+                    // Set marker at the user's' location
+                    setLocationMarker(new google.maps.LatLng(@ViewBag.UserLatitude, @ViewBag.UserLongitude));
+
+                // Add radius circle
+                new google.maps.Circle({
+                    strokeColor: "#FF0000",
+                    strokeOpacity: 0.6,
+                    strokeWeight: 2,
+                    fillColor: "#FF0000",
+                    fillOpacity: 0.1,
+                    map: map,
+                    center: { lat: @ViewBag.UserLatitude, lng: @ViewBag.UserLongitude },
+                    radius: @(ViewBag.Radius ?? 10) * 1609.34
+                });
+
+                // Add marker for all matches within the radius
+                @if (ViewBag.NearbyMatches != null)
+                {
+                    foreach (var match in ViewBag.NearbyMatches)
+                    {
+                        <text>
+                            // Add marker for match
+                            new google.maps.Marker({
+                                position: { lat: @match.TempLatitude, lng: @match.TempLongitude },
+                                map: map,
+                                title: "@match.Profile.FirstName @match.Profile.LastName"
+                            });
+                        </text>
+                    }
+                }
+
+                    // If user has home location and it's different from current, show it as a special marker
+                @if ((ViewBag.HasHomeLocation ?? false) && !(ViewBag.UseHomeLocation ?? false))
+                {
+                    <text>
+                        // Add home marker
+                        new google.maps.Marker({
+                            position: { lat: @ViewBag.HomeLatitude, lng: @ViewBag.HomeLongitude },
+                            map: map,
+                            title: "Your Home Location",
+                            icon: {
+                                url: "http://maps.google.com/mapfiles/ms/icons/blue-dot.png"
+                            }
+                        });
+                    </text>
+                }
+            </text>
+        }
+                }
+
+        // Function to set marker
+        function setLocationMarker(position) {
+            // Remove existing marker if there is one
+            if (marker) {
+                marker.setMap(null);
+            }
+
+            // Create new marker
+            marker = new google.maps.Marker({
+                position: position,
+                map: map,
+                animation: google.maps.Animation.DROP
+            });
+
+            // Store coordinates in hidden form fields
+            document.getElementById("latitude").value = position.lat();
+            document.getElementById("longitude").value = position.lng();
+
+            // Show success message
+            document.getElementById("locationStatus").classList.remove("d-none");
+        }
+    </script>
+
+    <!-- Google Maps API -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAWIDQ5yvdchf8K9BnAstvWyF2W8w7XZhE&callback=initMap" async defer></script>
+}
