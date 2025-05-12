@@ -61,7 +61,7 @@ namespace TMM.DatingApp.UI.Controllers
 
         public IActionResult ViewMatchProfile(int id)
         {
-            return View("MeetingNewPeople/ViewProfile", PersonProfileManager.LoadById(id));
+            return View("Matches/ViewMatchProfile", PersonProfileManager.LoadById(id));
         }
 
         [HttpPost]

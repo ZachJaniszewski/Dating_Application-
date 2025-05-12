@@ -1,14 +1,93 @@
 ﻿@model TMM.DatingApp.BL.Models.PersonProfile
-
+@inject IHttpContextAccessor HttpContextAccessor
 
 @{
-    ViewData["Title"] = $"View Profile for {Model.User.UserName}";
+    ViewBag.Title = "Matched";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
 
 <div>
-    <dl class="row">
+    <div class="container mt-4">
+        <div class="back-button">
+            <a asp-controller="Match" asp-action="Index">
+                <span class="arrow-left">&#8592;</span> Back to Your Matches
+            </a>
+        </div>
+    </div>
+    <div style="background-color: black;width: stretch; height: 200px; margin-top: 35px;">
+        <div style="width: fit-content;">
+            @{
+                string srcprofile = string.IsNullOrEmpty(Model.ProfilePicture)
+                ? "default_profile_pic.png"
+                : Model.ProfilePicture;
+
+            }
+            <img class="profile-left" style="margin-left: 70px; margin-top:50px; height: 210px; float: left; border-radius: 15px;" src="~/images/@srcprofile" alt="@Model.FullName" />
+            <div style="color: white; float: right; font-size: 20px; margin-top: 110px; margin-left: 50px;">
+                <p>
+                    @Model.FullName, @Model.Age<br />
+                    <label style="font-size:15px; font-style: italic;">@Model.User.UserName</label>
+                </p>
+            </div>
+        </div>
+        <div style="float: right; width: fit-content; margin-right: 50px; margin-top: -70px;">
+            @{
+                int? userId = HttpContextAccessor.HttpContext?.Session.GetObject<User>("user").Id;
+                var personProfileId = PersonProfileManager.LoadByUserId((int)userId!).Id;
+                var matchId = MatchManager.Load()
+                                .First(e => 
+                                    (e.PersonId1 == Model.Id && e.PersonId2 == personProfileId) || 
+                                    (e.PersonId1 == personProfileId && e.PersonId2 == Model.Id)
+                                ).Id;
+                <a class="btn btn-sm btn-light" asp-controller="Message" asp-action="Create" asp-route-id="@matchId">Chat Now</a>
+            }
+        </div>
+    </div>
+    <div style="float: none; padding: 70px; ">
+        <style>
+            .tags-wrapper{
+                margin-bottom: 20px;
+            }
+            .margin-twenty{
+                margin-bottom: 20px;
+                margin-top: 20px;
+            }
+        </style>
+        <p class="margin-twenty">
+            @Model.Bio
+        </p>
+        <p class="margin-twenty" style="font-style: italic;">
+            <strong>My Birthday:  </strong> @Model.Birthday?.ToString("MMMM d, yyyy")
+        </p>
+
+            <h4>Interests</h4>
+            <div class="tags-wrapper">
+                @foreach (var interest in Model.Interests)
+                {
+                    <span class="interest-tag">🎵 @interest.Name</span>
+                }
+            </div>
+
+            <h4>Favorite Foods</h4>
+            <div class="tags-wrapper">
+                @foreach (var food in Model.Foods)
+                {
+                    <span class="food-tag"> @food.Name</span>
+                }
+            </div>
+
+        <h4>Hobbies</h4>
+            <div class="tags-wrapper">
+                @foreach (var hobby in Model.Hobbies)
+                {
+                    <span class="hobby-tag"> @hobby.Name,</span>
+                }
+            </div>
+
+    </div>
+
+    @* <dl class="row">
         <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.ProfilePicture)
         </dt>
@@ -51,5 +130,5 @@
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.Birthday)
         </dd>
-    </dl>
+    </dl> *@
 </div>
