@@ -24,4 +24,8 @@ public partial class tblPersonProfile
     public string Gender { get; set; } = null!;
 
     public DateTime Birthday { get; set; }
+
+    public double? HomeLatitude { get; set; }
+    public double? HomeLongitude { get; set; }
+    public string? HomeLocationName { get; set; }
 }

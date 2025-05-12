@@ -12,6 +12,9 @@
                                    int age,
                                    DateTime birthday,
                                    ref int id,
+                                   double? homeLatitude = null,
+                                   double? homeLongitude = null,
+                                   string homeLocationName = null,
                                    bool rollback = false)
         {
             try
@@ -27,7 +30,10 @@
                     Bio = bio,
                     Gender = gender,
                     Age = age,
-                    Birthday = birthday
+                    Birthday = birthday,
+                    HomeLatitude = homeLatitude,
+                    HomeLongitude = homeLongitude,
+                    HomeLocationName = homeLocationName
                 };
 
                 int results = Insert(profile, rollback);
@@ -64,6 +70,9 @@
                     entity.Gender = profile.Gender;
                     entity.Age = profile.Age;
                     entity.Birthday = (DateTime)profile.Birthday!;
+                    entity.HomeLatitude = profile.HomeLatitude;
+                    entity.HomeLongitude = profile.HomeLongitude;
+                    entity.HomeLocationName = profile.HomeLocationName;
 
                     profile.Id = entity.Id;
                     dc.tblPersonProfiles.Add(entity);
@@ -143,8 +152,11 @@
                             entity.Gender = profile.Gender;
                             entity.Age = profile.Age;
                             entity.Birthday = (DateTime)profile.Birthday!;
+                            entity.HomeLatitude = profile.HomeLatitude;
+                            entity.HomeLongitude = profile.HomeLongitude;
+                            entity.HomeLocationName = profile.HomeLocationName;
 
-                            if (!string.IsNullOrEmpty(profile.ProfilePicture)) entity.ProfilePicture = profile.ProfilePicture;
+                        if (!string.IsNullOrEmpty(profile.ProfilePicture)) entity.ProfilePicture = profile.ProfilePicture;
 
                             results = dc.SaveChanges();
 
@@ -222,6 +234,9 @@
                             Gender = entity.Gender,
                             Age = entity.Age,
                             Birthday = entity.Birthday,
+                            HomeLatitude = entity.HomeLatitude,
+                            HomeLongitude = entity.HomeLongitude,
+                            HomeLocationName = entity.HomeLocationName,
                             PersonFoods = PersonFoodManager.Load(entity.Id),
                             PersonHobbies = PersonHobbyManager.Load(entity.Id),
                             PersonInterests = PersonInterestManager.Load(entity.Id),
@@ -266,7 +281,10 @@
                          p.Bio,
                          p.Age,
                          p.Gender,
-                         p.Birthday
+                         p.Birthday,
+                         p.HomeLatitude,
+                         p.HomeLongitude,
+                         p.HomeLocationName
                      })
                      .ToList()
                      .ForEach(profile => list.Add(new PersonProfile
@@ -281,6 +299,9 @@
                          Gender = profile.Gender,
                          Age = profile.Age,
                          Birthday = profile.Birthday,
+                         HomeLatitude = profile.HomeLatitude,
+                         HomeLongitude = profile.HomeLongitude,
+                         HomeLocationName = profile.HomeLocationName,
                          PersonFoods = PersonFoodManager.Load(profile.Id),
                          PersonHobbies = PersonHobbyManager.Load(profile.Id),
                          PersonInterests = PersonInterestManager.Load(profile.Id),
@@ -374,6 +395,9 @@
                             Bio = entity.Bio,
                             Gender = entity.Gender,
                             Birthday = entity.Birthday,
+                            HomeLatitude = entity.HomeLatitude,
+                            HomeLongitude = entity.HomeLongitude,
+                            HomeLocationName = entity.HomeLocationName,
                             PersonFoods = PersonFoodManager.Load(entity.Id),
                             PersonHobbies = PersonHobbyManager.Load(entity.Id),
                             PersonInterests = PersonInterestManager.Load(entity.Id),

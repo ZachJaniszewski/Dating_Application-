@@ -46,6 +46,9 @@
             entity.Bio = "test";
             entity.Gender = "Male";
             entity.Birthday = DateTime.Now;
+            entity.HomeLatitude = 43.6532;
+            entity.HomeLongitude = -79.3832;
+            entity.HomeLocationName = "Oshkosh";
 
             // Add the entity to the table
             dc.tblPersonProfiles.Add(entity);
