@@ -64,7 +64,7 @@ namespace TMM.DatingApp.UI.Controllers
                 }
                 if (!(personProfilesFiltered.Count > 0)) personProfilesFiltered = personProfiles;
 
-                    return View("MeetingNewPeople/MeetPeopleIndexCard", personProfilesFiltered);
+                    return View("MeetingNewPeople/MeetPeopleIndexCard", personProfilesFiltered.Distinct());
             }
             catch (Exception)
             {
