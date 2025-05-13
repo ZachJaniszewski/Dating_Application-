@@ -220,6 +220,9 @@
                 {
                     tblPersonProfile entity = dc.tblPersonProfiles.FirstOrDefault(p => p.Id == id);
 
+                    if (entity == null) throw new Exception($"No person profile found with ID: {id}");
+
+
                     if (entity != null)
                     {
                         return new PersonProfile

@@ -65,6 +65,7 @@
                 IEnumerable<PersonProfile> filteredProfiles = Model.Where(p => p.Id != personId && !matchedPersonIds.Contains(p.Id));
                 foreach (var item in filteredProfiles)
                 {
+                    <div>Debug: @item.FullName — ID: @item.Id</div>
                     var apiPicture = !string.IsNullOrEmpty(item.ProfilePicture) && item.ProfilePicture.StartsWith("https");
                     var picture = string.IsNullOrEmpty(item.ProfilePicture)
                     ? "default_profile_pic.png"
