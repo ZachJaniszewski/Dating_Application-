@@ -12,17 +12,19 @@
     var username = HttpContextAccessor.HttpContext?.Session.GetString("username");
 
     int? personProfileId = null;
-    string profilePicture = "~/images/default-picture.jpg";
+    string profilePicture = "default_profile_pic.png";
 
     if (user != null)
     {
         var personProfile = PersonProfileManager.LoadByUserId(user.Id);
         personProfileId = personProfile.Id;
 
-        if (!string.IsNullOrEmpty(personProfile.ProfilePicture))
-        {
-            profilePicture = "~/ProfilePictures/" + personProfile.ProfilePicture;
-        }
+        var apiPicture = !string.IsNullOrEmpty(personProfile.ProfilePicture) && personProfile.ProfilePicture.StartsWith("https");
+        profilePicture = string.IsNullOrEmpty(personProfile.ProfilePicture)
+        ? "default_profile_pic.png"
+        : apiPicture
+        ? personProfile.ProfilePicture
+        : Url.Content($"~/ProfilePictures/{personProfile.ProfilePicture}");
     }
 
     if (!string.IsNullOrEmpty(username))

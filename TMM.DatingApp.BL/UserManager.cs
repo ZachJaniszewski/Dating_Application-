@@ -246,53 +246,53 @@ namespace TMM.DatingApp.BL
 
         public static void Seed()
         {
-            using (MatchMakerEntities dc = new MatchMakerEntities())
+            using (var dc = new MatchMakerEntities())
             {
+                if (dc.tblUsers.Any()) return;   // already seeded
 
-                if (!dc.tblUsers.Any())
-                {
-                    User user = new User
-                    {
-                        UserName = "Test",
-                        Password = "Test"
-                    };
-                    Insert(user);
+                // ─── original six ──────────────────────────────────────────────────────────
+                Insert(new User { UserName = "Test", Password = "Test" });
+                Insert(new User { UserName = "StevenJirschele", Password = "StevenJirschele" });
+                Insert(new User { UserName = "MikaylaPeach", Password = "mpeach" });
+                Insert(new User { UserName = "ZachJaniszewski", Password = "ZachJaniszewski" });
+                Insert(new User { UserName = "DuskoMilanovik", Password = "DuskoMilanovik" });
+                Insert(new User { UserName = "MichaelDessables", Password = "MichaelDessables" });
 
-                    user = new User
-                    {
-                        UserName = "StevenJirschele",
-                        Password = "StevenJirschele"
-                    };
-                    Insert(user);
-
-                    user = new User
-                    {
-                       UserName = "MikaylaPeach",
-                       Password = "mpeach"
-                    };
-                    Insert(user);
-
-                    user = new User
-                    {
-                        UserName = "ZachJaniszewski",
-                        Password = "ZachJaniszewski"
-                    };
-                    Insert(user);
-
-                    user = new User
-                    {
-                        UserName = "DuskoMilanovik",
-                        Password = "DuskoMilanovik"
-                    };
-                    Insert(user);
-
-                    user = new User
-                    {
-                        UserName = "MichaelDessables",
-                        Password = "MichaelDessables"
-                    };
-                    Insert(user);
-                }
+                // ─── new 34 users (Ids 7-40) – keep **this** order ─────────────────────────
+                Insert(new User { UserName = "MichaelSmith", Password = "MichaelSmith" }); // 7
+                Insert(new User { UserName = "JessicaThompson", Password = "JessicaThompson" }); // 8
+                Insert(new User { UserName = "WilliamMiller", Password = "WilliamMiller" }); // 9
+                Insert(new User { UserName = "EmilyMiller", Password = "EmilyMiller" }); // 10
+                Insert(new User { UserName = "DanielMiller", Password = "DanielMiller" }); // 11
+                Insert(new User { UserName = "PatriciaWilson", Password = "PatriciaWilson" }); // 12
+                Insert(new User { UserName = "PaulGarcia", Password = "PaulGarcia" }); // 13
+                Insert(new User { UserName = "BarbaraWhite", Password = "BarbaraWhite" }); // 14
+                Insert(new User { UserName = "AnthonyDavis", Password = "AnthonyDavis" }); // 15
+                Insert(new User { UserName = "MichelleAnderson", Password = "MichelleAnderson" }); // 16
+                Insert(new User { UserName = "DonaldWilliams", Password = "DonaldWilliams" }); // 17
+                Insert(new User { UserName = "MargaretThomas", Password = "MargaretThomas" }); // 18
+                Insert(new User { UserName = "JosephWilliams", Password = "JosephWilliams" }); // 19
+                Insert(new User { UserName = "LindaWhite", Password = "LindaWhite" }); // 20
+                Insert(new User { UserName = "PaulHarris", Password = "PaulHarris" }); // 21
+                Insert(new User { UserName = "JessicaDavis", Password = "JessicaDavis" }); // 22
+                Insert(new User { UserName = "WilliamJennings", Password = "WilliamJennings" }); // 23
+                Insert(new User { UserName = "JenniferRobinson", Password = "JenniferRobinson" }); // 24
+                Insert(new User { UserName = "ChristopherWilson", Password = "ChristopherWilson" }); // 25
+                Insert(new User { UserName = "SarahBrown", Password = "SarahBrown" }); // 26
+                Insert(new User { UserName = "ThomasJones", Password = "ThomasJones" }); // 27
+                Insert(new User { UserName = "SarahJohnson", Password = "SarahJohnson" }); // 28
+                Insert(new User { UserName = "JohnThomas", Password = "JohnThomas" }); // 29
+                Insert(new User { UserName = "JessicaJennings", Password = "JessicaJennings" }); // 30
+                Insert(new User { UserName = "JosephMiller", Password = "JosephMiller" }); // 31
+                Insert(new User { UserName = "DonnaAnderson", Password = "DonnaAnderson" }); // 32
+                Insert(new User { UserName = "MatthewMartinez", Password = "MatthewMartinez" }); // 33
+                Insert(new User { UserName = "KimberlyTaylor", Password = "KimberlyTaylor" }); // 34
+                Insert(new User { UserName = "AnthonyMartinez", Password = "AnthonyMartinez" }); // 35
+                Insert(new User { UserName = "JessicaMiller", Password = "JessicaMiller" }); // 36
+                Insert(new User { UserName = "JamesJones", Password = "JamesJones" }); // 37
+                Insert(new User { UserName = "DonnaHarris", Password = "DonnaHarris" }); // 38
+                Insert(new User { UserName = "ChristopherAnderson", Password = "ChristopherAnderson" }); // 39
+                Insert(new User { UserName = "BettyJackson", Password = "BettyJackson" }); // 40
             }
         }
     }

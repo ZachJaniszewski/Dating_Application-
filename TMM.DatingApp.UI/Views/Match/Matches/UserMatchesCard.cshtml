@@ -49,11 +49,16 @@
                 var matchId = matchProfile.Id;
                 var fullName = matchProfile.FullName;
                 var age = matchProfile.Age;
+
+                var apiPicture = !string.IsNullOrEmpty(matchProfile.ProfilePicture) && matchProfile.ProfilePicture.StartsWith("https");
                 var profilePic = string.IsNullOrEmpty(matchProfile.ProfilePicture)
                 ? "default_profile_pic.png"
-                : matchProfile.ProfilePicture;
+                : apiPicture
+                ? matchProfile.ProfilePicture
+                : Url.Content($"~/ProfilePictures/{matchProfile.ProfilePicture}");
+
                 <div class="match-card" onclick="location.href='@Url.Action("ViewMatchProfile", "Match", new { id = matchId })'">
-                   <img src="~/ProfilePictures/@profilePic" alt="@fullName" class="match-image" />
+                    <img src="@profilePic" alt="@fullName" class="match-image" />
                     <div class="photo-card-overlay">
                         <div class="match-card-name">@fullName, @age</div>
                         <div class="match-card-job">Graphic Design</div>

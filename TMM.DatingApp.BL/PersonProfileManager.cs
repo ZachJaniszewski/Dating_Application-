@@ -256,7 +256,6 @@
             }
             catch (Exception)
             {
-
                 throw;
             }
         }

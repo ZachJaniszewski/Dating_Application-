@@ -65,9 +65,14 @@
                 IEnumerable<PersonProfile> filteredProfiles = Model.Where(p => p.Id != personId && !matchedPersonIds.Contains(p.Id));
                 foreach (var item in filteredProfiles)
                 {
-                    var picture = string.IsNullOrEmpty(item.ProfilePicture) ? "default_profile_pic.png" : item.ProfilePicture;
+                    var apiPicture = !string.IsNullOrEmpty(item.ProfilePicture) && item.ProfilePicture.StartsWith("https");
+                    var picture = string.IsNullOrEmpty(item.ProfilePicture)
+                    ? "default_profile_pic.png"
+                    : apiPicture
+                    ? item.ProfilePicture
+                    : Url.Content($"~/ProfilePictures/{item.ProfilePicture}");
                     <div class="match-card" onclick="location.href='@Url.Action("ViewProfile", "Match", new { id = item.Id })'">
-                        <img src="~/ProfilePictures/@picture" alt="@item.FullName" class="match-image" />
+                        <img src="@picture" alt="@item.FullName" class="match-image" />
                         <div class="photo-card-overlay">
                             <div class="match-card-name">@item.FullName, @item.Age</div>
                             <div class="match-card-job">Graphic Design</div> @* Replace with real field if needed *@
