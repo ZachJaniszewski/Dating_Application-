@@ -15,6 +15,7 @@
                                    double? homeLatitude = null,
                                    double? homeLongitude = null,
                                    string homeLocationName = null,
+                                   string jobTitle = null,
                                    bool rollback = false)
         {
             try
@@ -33,7 +34,8 @@
                     Birthday = birthday,
                     HomeLatitude = homeLatitude,
                     HomeLongitude = homeLongitude,
-                    HomeLocationName = homeLocationName
+                    HomeLocationName = homeLocationName,
+                    JobTitle = jobTitle
                 };
 
                 int results = Insert(profile, rollback);

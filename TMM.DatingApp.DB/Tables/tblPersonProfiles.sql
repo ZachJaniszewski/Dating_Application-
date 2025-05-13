@@ -12,5 +12,6 @@
     [Birthday] DATETIME NOT NULL,
     [HomeLatitude] FLOAT NULL,
     [HomeLongitude] FLOAT NULL,
-    [HomeLocationName] NVARCHAR(255) NULL
+    [HomeLocationName] NVARCHAR(255) NULL,
+	[JobTitle] NVARCHAR(255) NULL
 )

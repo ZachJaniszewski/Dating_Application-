@@ -44,14 +44,14 @@ public partial class MatchMakerEntities : DbContext
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         optionsBuilder.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=TMM.DatingApp.DB;Integrated Security=True");
-        //optionsBuilder.UseSqlServer("Data Source=server-101521081-700264538.database.windows.net;Initial Catalog=bigprojectdb;User ID=700264538db;Password=Test123!");
+        // optionsBuilder.UseSqlServer("Data Source=server-101521081-700264538.database.windows.net;Initial Catalog=bigprojectdb;User ID=700264538db;Password=Test123!");
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<tblFood>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__tblFoods__3214EC07E2445F8D");
+            entity.HasKey(e => e.Id).HasName("PK__tblFoods__3214EC071FF875CD");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Food).HasMaxLength(255);
@@ -59,7 +59,7 @@ public partial class MatchMakerEntities : DbContext
 
         modelBuilder.Entity<tblHobby>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__tblHobbi__3214EC0788DA4CCA");
+            entity.HasKey(e => e.Id).HasName("PK__tblHobbi__3214EC07998278C3");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Hobby).HasMaxLength(255);
@@ -67,7 +67,7 @@ public partial class MatchMakerEntities : DbContext
 
         modelBuilder.Entity<tblInterest>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__tblInter__3214EC07A686A346");
+            entity.HasKey(e => e.Id).HasName("PK__tblInter__3214EC07E6E6C3A3");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Interest).HasMaxLength(255);
@@ -75,7 +75,7 @@ public partial class MatchMakerEntities : DbContext
 
         modelBuilder.Entity<tblLocation>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__tblLocat__3214EC07D17C19A7");
+            entity.HasKey(e => e.Id).HasName("PK__tblLocat__3214EC076B756D43");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Address).HasMaxLength(50);
@@ -87,14 +87,14 @@ public partial class MatchMakerEntities : DbContext
 
         modelBuilder.Entity<tblMatch>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__tblMatch__3214EC0757C3A18B");
+            entity.HasKey(e => e.Id).HasName("PK__tblMatch__3214EC07EB81B936");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
         });
 
         modelBuilder.Entity<tblMessage>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__tblMessa__3214EC075CB016D2");
+            entity.HasKey(e => e.Id).HasName("PK__tblMessa__3214EC07579DBA33");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.DateSent).HasColumnType("datetime");
@@ -103,7 +103,7 @@ public partial class MatchMakerEntities : DbContext
 
         modelBuilder.Entity<tblNotification>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__tblNotif__3214EC079CE552B0");
+            entity.HasKey(e => e.Id).HasName("PK__tblNotif__3214EC070C88FCC0");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.DateSent).HasColumnType("datetime");
@@ -112,50 +112,49 @@ public partial class MatchMakerEntities : DbContext
 
         modelBuilder.Entity<tblPersonFood>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__tblPerso__3214EC07AA4158FF");
+            entity.HasKey(e => e.Id).HasName("PK__tblPerso__3214EC072A31A4CB");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
         });
 
         modelBuilder.Entity<tblPersonHobby>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__tblPerso__3214EC076E838A15");
+            entity.HasKey(e => e.Id).HasName("PK__tblPerso__3214EC077FEDF254");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
         });
 
         modelBuilder.Entity<tblPersonInterest>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__tblPerso__3214EC07C3BF0D94");
+            entity.HasKey(e => e.Id).HasName("PK__tblPerso__3214EC07E8051FDA");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
         });
 
         modelBuilder.Entity<tblPersonProfile>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__tblPerso__3214EC078F13005A");
+            entity.HasKey(e => e.Id).HasName("PK__tblPerso__3214EC0738332171");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Birthday).HasColumnType("datetime");
             entity.Property(e => e.Email).HasMaxLength(255);
             entity.Property(e => e.FirstName).HasMaxLength(255);
             entity.Property(e => e.Gender).HasMaxLength(255);
-            entity.Property(e => e.LastName).HasMaxLength(255);
-            entity.Property(e => e.HomeLatitude);
-            entity.Property(e => e.HomeLongitude);
             entity.Property(e => e.HomeLocationName).HasMaxLength(255);
+            entity.Property(e => e.JobTitle).HasMaxLength(255);
+            entity.Property(e => e.LastName).HasMaxLength(255);
         });
 
         modelBuilder.Entity<tblRejection>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__tblRejec__3214EC077BC9E6B3");
+            entity.HasKey(e => e.Id).HasName("PK__tblRejec__3214EC074BD42384");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
         });
 
         modelBuilder.Entity<tblUser>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__tblUsers__3214EC07531DE8E6");
+            entity.HasKey(e => e.Id).HasName("PK__tblUsers__3214EC078732CE60");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Password).HasMaxLength(28);

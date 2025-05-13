@@ -25,7 +25,7 @@
         public void LoadTest()
         {
             int actual = dc.tblPersonFoods.Count();
-            Assert.AreEqual(5, actual);
+            Assert.AreEqual(52, actual);
         }
 
         [TestMethod]
