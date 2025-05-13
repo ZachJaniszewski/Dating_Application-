@@ -7,19 +7,22 @@
     @inject IHttpContextAccessor HttpContextAccessor
 
     <!-- Filtering options -->
+    @{
+        var gender = HttpContextAccessor.HttpContext?.Session.GetString("filter_gender");
+
     <div class="meet-people-container mt-4">
         <form method="post" asp-action="Filter">
             <div class="gender-group mb-3">
                 <h4>Select Gender:</h4>
                 <label class="gender-btn">
-                    <input type="radio" name="SelectedGender" value="Male"> Male
+                    <input type="radio" name="SelectedGender" value="Male" @(gender == "Male" ? "checked" : "")> Male
                 </label>
                 <label class="gender-btn">
-                    <input type="radio" name="SelectedGender" value="Female"> Female
+                        <input type="radio" name="SelectedGender" value="Female" @(gender == "Female" ? "checked" : "")> Female
                 </label>
-@*                 <label class="gender-btn">
-                    <input type="radio" name="SelectedGender" value="All"> All
-                </label> *@
+                <label class="gender-btn">
+                        <input type="radio" name="SelectedGender" value="All" @(gender == "All" ? "checked" : "")> All
+                </label> 
             </div>
 
             <div class="interest-group mb-3">
@@ -42,7 +45,8 @@
             </button>
         </form>
     </div>
-    <br />
+        <br />
+    }
 
     <!-- Browse matches section -->
     <div class="matches-section">

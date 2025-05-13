@@ -35,6 +35,10 @@ namespace TMM.DatingApp.UI.Controllers
         {
             try
             {
+                //Using the Session on startup
+                var session_gender = HttpContext.Session.GetString("filter_gender");
+                if (session_gender != gender && session_gender != null && session_gender != string.Empty) gender = session_gender;
+
                 List<PersonProfile> personProfiles = PersonProfileManager.Load();
                 // Grab the current user
                 User user = GetUserFromSession();
@@ -65,8 +69,10 @@ namespace TMM.DatingApp.UI.Controllers
         }
 
         [HttpPost]
-        public IActionResult Filter(List<Interest> selectedInterests, string selectedGender = "All")
+        public IActionResult Filter(List<Interest> selectedInterests, string selectedGender)
         {
+            HttpContext?.Session.SetString("filter_gender", selectedGender);
+            //HttpContext?.Session.SetObject("interests", selectedInterests);
             return RedirectToAction("MeetNewPeopleIndex", new { gender = selectedGender, interests = selectedInterests });
         }
 
