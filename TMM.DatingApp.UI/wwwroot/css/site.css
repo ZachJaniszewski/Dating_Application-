@@ -28,6 +28,12 @@ body {
     margin-bottom: 60px;
     background-color: #FFFBFB;
 }
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
 
 .main-title {
     font-size: 4rem;
@@ -203,10 +209,11 @@ hr.solid {
 
 .match-grid {
     display: flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+    overflow-y: auto;
     align-self: stretch;
     align-items: center;
-    flex-wrap: wrap;
-    align-content: center;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 10px;
     padding: 1rem 0;
@@ -271,6 +278,13 @@ img.match-image {
 
 .meet-people-page {
     padding: 20px;
+}
+
+.meet-people-layout {
+    display: flex;
+    width: 100%;
+    height: calc(100vh - 60px);
+    overflow: hidden;
 }
 
 .profile-view-container {
@@ -510,4 +524,55 @@ ul {
     border-radius: 50%;
     padding: 2px 6px;
     font-size: 0.75rem;
+}
+
+/* Left Side: Filters and Matches */
+.left-panel {
+    flex: 1;
+    max-width: 50%;
+    overflow-y: auto;
+    padding-left: 30px;
+}
+
+/* Right Side: Map and Location Settings */
+.right-panel {
+    flex: 1;
+    max-width: 50%;
+    padding-right: 30px;
+}
+
+.left-panel, .right-panel {
+    height: 100%;
+    overflow-y: auto;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+    .left-panel .match-grid,
+    .right-panel .nearby-matches {
+        height: 100vh; /* Adjust based on actual content */
+        align-content: flex-start;
+    }
+
+
+/* Ensure map stays full width inside its container */
+#map {
+    width: 100% !important;
+    height: 100%;
+    min-height: 400px;
+    max-height: 100%;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+
+.footer[b-8r2on4oyma] {
+    background-color: white;
+}
+
+.page-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
 }
