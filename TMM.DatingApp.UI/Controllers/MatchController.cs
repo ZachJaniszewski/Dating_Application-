@@ -31,13 +31,15 @@ namespace TMM.DatingApp.UI.Controllers
             }
         }
 
-        public IActionResult MeetNewPeopleIndex(string gender = "All", List<Interest> interests = null)
+        public IActionResult MeetNewPeopleIndex(string gender = "All")
         {
             try
             {
                 //Using the Session on startup
                 var session_gender = HttpContext.Session.GetString("filter_gender");
                 if (session_gender != gender && session_gender != null && session_gender != string.Empty) gender = session_gender;
+
+                List<Interest> session_interests = HttpContext.Session.GetObject<List<Interest>>("filter_interests");
 
                 List<PersonProfile> personProfiles = PersonProfileManager.Load();
                 // Grab the current user
@@ -48,9 +50,21 @@ namespace TMM.DatingApp.UI.Controllers
                 personProfiles = personProfiles.Where(p => !rejections.Any(r => r.RejectedProfileId == p.Id)).ToList();
                 if (gender != "All")
                     personProfiles = personProfiles.Where(m => m.Gender == gender).ToList();
-                if (interests != null && interests.Any())
-                    personProfiles = personProfiles.Where(p => p.Interests.Any(i => interests.Contains(i))).ToList();
-                return View("MeetingNewPeople/MeetPeopleIndexCard", personProfiles);
+
+                List<PersonProfile> personProfilesFiltered = new List<PersonProfile>();
+                if (session_interests != null)
+                {
+                    foreach (var personProfile in personProfiles)
+                    {
+                        foreach (var interest in session_interests)
+                        {
+                            if (personProfile.Interests.Any(i => i.Id == interest.Id)) { personProfilesFiltered.Add(personProfile); } 
+                        }
+                    }
+                }
+                if (!(personProfilesFiltered.Count > 0)) personProfilesFiltered = personProfiles;
+
+                    return View("MeetingNewPeople/MeetPeopleIndexCard", personProfilesFiltered);
             }
             catch (Exception)
             {
@@ -69,11 +83,16 @@ namespace TMM.DatingApp.UI.Controllers
         }
 
         [HttpPost]
-        public IActionResult Filter(List<Interest> selectedInterests, string selectedGender)
+        public IActionResult Filter(List<int> selectedInterestIds, string selectedGender = "All")
         {
             HttpContext?.Session.SetString("filter_gender", selectedGender);
-            //HttpContext?.Session.SetObject("interests", selectedInterests);
-            return RedirectToAction("MeetNewPeopleIndex", new { gender = selectedGender, interests = selectedInterests });
+
+            List<Interest> interests = InterestManager.Load().Where(i => selectedInterestIds.Contains(i.Id)).ToList();
+
+            HttpContext?.Session.SetObject("filter_interests", interests);
+
+
+            return RedirectToAction("MeetNewPeopleIndex", new { gender = selectedGender });
         }
 
         [HttpPost]
