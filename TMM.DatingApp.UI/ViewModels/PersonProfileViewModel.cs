@@ -1,4 +1,5 @@
-﻿using TMM.DatingApp.BL;
+﻿using System.ComponentModel;
+using TMM.DatingApp.BL;
 using TMM.DatingApp.BL.Models;
 
 namespace TMM.DatingApp.UI.ViewModels
@@ -7,10 +8,13 @@ namespace TMM.DatingApp.UI.ViewModels
     {
         public PersonProfile PersonProfile { get; set; }
 
+        [DisplayName("Favorite Foods")]
         public List<Food> FoodList { get; set; } = new List<Food>();
 
+        [DisplayName("Interests")]
         public List<Interest> InterestList { get; set; } = new List<Interest>();
 
+        [DisplayName("Hobbies")]
         public List<Hobby> HobbyList { get; set; } = new List<Hobby>();
 
         public IEnumerable<int> FoodIds { get; set; }

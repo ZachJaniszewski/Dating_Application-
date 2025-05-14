@@ -392,6 +392,7 @@
                             LastName = entity.LastName,
                             UserId = entity.UserId,
                             ProfilePicture = entity.ProfilePicture,
+                            JobTitle = entity.JobTitle,
                             Email = entity.Email,
                             Bio = entity.Bio,
                             Gender = entity.Gender,

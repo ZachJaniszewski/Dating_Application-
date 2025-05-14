@@ -1,12 +1,4 @@
-﻿using Humanizer.Localisation;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.CodeAnalysis.CSharp;
-using System.Security.Principal;
-using TMM.DatingApp.BL;
-using TMM.DatingApp.BL.Models;
-using TMM.DatingApp.UI.Extension;
-using TMM.DatingApp.UI.ViewModels;
+﻿using TMM.DatingApp.UI.ViewModels;
 
 namespace TMM.DatingApp.UI.Controllers
 {
