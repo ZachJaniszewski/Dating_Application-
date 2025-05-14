@@ -2,13 +2,20 @@
 
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var apiPicture = !string.IsNullOrEmpty(Model.ProfilePicture) && Model.ProfilePicture.StartsWith("https");
+    var picture = string.IsNullOrEmpty(Model.ProfilePicture)
+    ? "default_profile_pic.png"
+    : apiPicture
+    ? Model.ProfilePicture
+    : Url.Content($"~/ProfilePictures/{Model.ProfilePicture}");
 }
 
 <div class="container mt-4">
     <div class="card shadow rounded-3">
         <div class="card-body">
             <div class="d-flex align-items-center mb-4">
-                <img src="~/ProfilePictures/@Model.ProfilePicture"
+                <img src="@picture"
                      alt="@Model.FirstName"
                      class="rounded-circle me-3"
                      style="width: 100px; height: 100px; object-fit: cover;" />

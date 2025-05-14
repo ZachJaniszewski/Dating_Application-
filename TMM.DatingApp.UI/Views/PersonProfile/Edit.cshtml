@@ -1,5 +1,13 @@
 ﻿@model TMM.DatingApp.UI.ViewModels.PersonProfileViewModel
 
+@{
+    var apiPicture = !string.IsNullOrEmpty(Model.PersonProfile.ProfilePicture) && Model.PersonProfile.ProfilePicture.StartsWith("https");
+    var picture = string.IsNullOrEmpty(Model.PersonProfile.ProfilePicture)
+    ? "default_profile_pic.png"
+    : apiPicture
+    ? Model.PersonProfile.ProfilePicture
+    : Url.Content($"~/ProfilePictures/{Model.PersonProfile.ProfilePicture}");
+}
 
 <div class="container mt-4">
     <div class="card shadow rounded-3">
@@ -17,8 +25,8 @@
                         <img class="imagepropmedium m-2"
                              alt="@Model.PersonProfile.LastName"
                              id="personimage"
-                             onclick="on('/ProfilePictures/@Model.PersonProfile.ProfilePicture')"
-                             src="~/ProfilePictures/@Model.PersonProfile.ProfilePicture" />
+                             onclick="on('@picture')"
+                             src="@picture" />
 
                         <input hidden asp-for="PersonProfile.ProfilePicture" class="form-control" />
                         <input type="file" name="File" id="File" accept="image/" onchange="loadfile(event)" />

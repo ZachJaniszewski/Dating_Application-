@@ -68,7 +68,7 @@ namespace TMM.DatingApp.UI.Controllers
             var user = HttpContext.Session.GetObject<User>("user");
             var notifications = NotificationManager.Load(user.Id)
                 .Where(n => n.Type == "Match")
-                .OrderBy(n => n.DateSent)
+                .OrderByDescending(n => n.DateSent)
                 .ToList();
 
             return PartialView("_NotificationListPartial", notifications);

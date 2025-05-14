@@ -76,11 +76,13 @@ namespace TMM.DatingApp.UI.Controllers
 
         public IActionResult ViewProfile(int id)
         {
+            if (id < 1) return View();
             return View("MeetingNewPeople/ViewProfile", PersonProfileManager.LoadById(id));
         }
 
         public IActionResult ViewMatchProfile(int id)
         {
+            if (id < 1) return View();
             return View("Matches/ViewMatchProfile", PersonProfileManager.LoadById(id));
         }
 

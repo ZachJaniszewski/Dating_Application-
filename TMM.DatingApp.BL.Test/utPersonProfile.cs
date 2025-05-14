@@ -8,7 +8,7 @@ namespace TMM.DatingApp.BL.Test
         [TestMethod]
         public void LoadTest()
         {
-            Assert.AreEqual(6, PersonProfileManager.Load().Count);
+            Assert.AreEqual(40, PersonProfileManager.Load().Count);
         }
 
         [TestMethod]
@@ -28,7 +28,8 @@ namespace TMM.DatingApp.BL.Test
                 ref id,
                 43.7696,        
                -79.4112,       
-               "Oshkosh",     
+               "Oshkosh",
+               "Software Developer",
                true);          
             Assert.AreEqual(1, results);
         }
@@ -50,7 +51,8 @@ namespace TMM.DatingApp.BL.Test
                 Birthday = DateTime.Now,
                 HomeLatitude = 43.6532,
                 HomeLongitude = -79.3832,
-                HomeLocationName = "Oshkosh"
+                HomeLocationName = "Oshkosh",
+                JobTitle = "Software Developer"
             };
             int results = PersonProfileManager.Insert(profile, true);
             Assert.AreEqual(1, results);

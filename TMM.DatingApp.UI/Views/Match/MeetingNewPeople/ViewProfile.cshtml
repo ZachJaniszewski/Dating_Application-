@@ -13,7 +13,12 @@
 @{
     // Grabbing the user's profile
     var user = HttpContextAccessor.HttpContext?.Session.GetObject<User>("user");
-    string picture = string.IsNullOrEmpty(Model.ProfilePicture) ? "default_profile_pic.png" : Model.ProfilePicture;
+    var apiPicture = !string.IsNullOrEmpty(Model.ProfilePicture) && Model.ProfilePicture.StartsWith("https");
+    var picture = string.IsNullOrEmpty(Model.ProfilePicture)
+    ? "default_profile_pic.png"
+    : apiPicture
+    ? Model.ProfilePicture
+    : Url.Content($"~/ProfilePictures/{Model.ProfilePicture}");
 }
 
 <div class="profile-view-container">
@@ -31,7 +36,7 @@
                 @* You can uncomment this to use dynamic profile pictures *@
                 @* <img class="profile-img" src="~/images/@picture" alt="@Model.FullName" /> *@
                 <img class="profile-left-img"
-                     src="@(Model.ProfilePicture != null ? Url.Content("~/ProfilePictures/" + Model.ProfilePicture) : Url.Content("~/images/profile-picture.jpg"))"
+                     src="@picture"
                      alt="@Model.FullName" 
                 />
 

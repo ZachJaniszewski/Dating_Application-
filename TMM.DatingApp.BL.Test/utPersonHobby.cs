@@ -13,7 +13,7 @@ namespace TMM.DatingApp.BL.Test
             [TestMethod]
             public void LoadTest()
             {
-                Assert.AreEqual(8, PersonHobbyManager.Load().Count);
+                Assert.AreEqual(80, PersonHobbyManager.Load().Count);
             }
 
             [TestMethod]

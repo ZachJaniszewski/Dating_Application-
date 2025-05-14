@@ -28,7 +28,7 @@ namespace TMM.DatingApp.PL.Test
         public void LoadTest()
         {
             int actual = dc.tblUsers.Count();
-            Assert.AreEqual(6, actual);
+            Assert.AreEqual(40, actual);
         }
 
         [TestMethod]

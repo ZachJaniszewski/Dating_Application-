@@ -25,7 +25,7 @@
         public void LoadTest()
         {
             int actual = dc.tblPersonProfiles.Count();
-            Assert.AreEqual(6, actual);
+            Assert.AreEqual(40, actual);
         }
 
         [TestMethod]
@@ -49,6 +49,7 @@
             entity.HomeLatitude = 43.6532;
             entity.HomeLongitude = -79.3832;
             entity.HomeLocationName = "Oshkosh";
+            entity.JobTitle = "Software Developer";
 
             // Add the entity to the table
             dc.tblPersonProfiles.Add(entity);
