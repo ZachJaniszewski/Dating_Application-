@@ -96,6 +96,38 @@
             }
         }
 
+        public static int DeletePersonInterest(int personId, IEnumerable<int> interestIds, bool rollback = false)
+        {
+            try
+            {
+                int results = 0;
+
+                using (MatchMakerEntities dc = new MatchMakerEntities())
+                {
+                    IDbContextTransaction transaction = null;
+                    if (rollback) transaction = dc.Database.BeginTransaction();
+
+                    var entitiesToRemove = dc.tblPersonInterests
+                                             .Where(pi => pi.PersonId == personId && interestIds.Contains(pi.InterestId))
+                                             .ToList();
+
+                    if (entitiesToRemove.Any())
+                    {
+                        dc.tblPersonInterests.RemoveRange(entitiesToRemove);
+                        results = dc.SaveChanges();
+                    }
+
+                    if (rollback) transaction.Rollback();
+                }
+
+                return results;
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+
         public static List<PersonInterest> Load(int? personId = null, int? id = null)
         {
             try

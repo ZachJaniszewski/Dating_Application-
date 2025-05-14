@@ -21,6 +21,8 @@ namespace TMM.DatingApp.UI.Controllers
         // GET: PersonProfileController/Details/5
         public ActionResult Details(int id)
         {
+            if (id < 1) return View();
+
             try
             {
                 // Find the current profile
@@ -50,7 +52,6 @@ namespace TMM.DatingApp.UI.Controllers
             }
             catch (Exception)
             {
-
                 throw;
             }
         }
@@ -176,17 +177,20 @@ namespace TMM.DatingApp.UI.Controllers
 
                 if (personProfileVM.FoodIds != null)
                 {
-                    //personProfileVM.FoodIds.ToList().ForEach(food => PersonFoodManager.Insert(new PersonFood { PersonId = id, FoodId = food }, false));
+                    PersonFoodManager.DeletePersonFood(id, personProfileVM.FoodIds);
+                    personProfileVM.FoodIds.ToList().ForEach(food => PersonFoodManager.Insert(new PersonFood { PersonId = id, FoodId = food }, false));
                 }
 
                 if (personProfileVM.InterestIds != null)
                 {
-                    //personProfileVM.InterestIds.ToList().ForEach(interest => PersonInterestManager.Insert(new PersonInterest { PersonId = id, InterestId = interest }, false));
+                    PersonInterestManager.DeletePersonInterest(id, personProfileVM.InterestIds);
+                    personProfileVM.InterestIds.ToList().ForEach(interest => PersonInterestManager.Insert(new PersonInterest { PersonId = id, InterestId = interest }, false));
                 }
 
                 if (personProfileVM.HobbyIds != null)
                 {
-                    //personProfileVM.HobbyIds.ToList().ForEach(hobby => PersonHobbyManager.Insert(new PersonHobby { PersonId = id, HobbyId = hobby }, false));
+                    PersonHobbyManager.DeletePersonHobby(id, personProfileVM.HobbyIds);
+                    personProfileVM.HobbyIds.ToList().ForEach(hobby => PersonHobbyManager.Insert(new PersonHobby { PersonId = id, HobbyId = hobby }, false));
                 }
 
                 return RedirectToAction("Details", new { id = personProfileVM.PersonProfile.Id });
