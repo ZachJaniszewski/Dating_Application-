@@ -75,7 +75,7 @@
                     <div class="form-group">
                         <label asp-for="PersonProfile.Email" class="control-label"></label>
                         <span asp-validation-for="PersonProfile.Email" class="text-danger" />
-                        <input asp-for="PersonProfile.Email" class="form-control" />
+                        <input asp-for="PersonProfile.Email" class="form-control" visible />
                     </div>
                     <div class="form-group">
                         <label asp-for="FoodList" class="control-label"></label>
@@ -123,8 +123,6 @@
                             })">
                         </select>
                     </div>
-
-
                     <div class="form-button">
                         <input type="submit" value="Submit" class="btn btn-primary" />
                     </div>

@@ -21,30 +21,38 @@ namespace TMM.DatingApp.UI.Controllers
         // GET: PersonProfileController/Details/5
         public ActionResult Details(int id)
         {
-            // Find the current profile
-            var entity = PersonProfileManager.LoadById(id);
+            try
+            {
+                // Find the current profile
+                var entity = PersonProfileManager.Load().FirstOrDefault(e => e.Id == id);
 
-            //// Find the associated food, interest, and hobby ids
-            //List<PersonFood> foodIds = PersonFoodManager.Load(id);
-            //List<PersonInterest> interestIds = PersonInterestManager.Load(id);
-            //List<PersonHobby> hobbyIds = PersonHobbyManager.Load(id);
+                //// Find the associated food, interest, and hobby ids
+                //List<PersonFood> foodIds = PersonFoodManager.Load(id);
+                //List<PersonInterest> interestIds = PersonInterestManager.Load(id);
+                //List<PersonHobby> hobbyIds = PersonHobbyManager.Load(id);
 
-            //// Create empty lists for foods, interests, and hobbies objects
-            //List<Food> foods = new List<Food>();
-            //List<Interest> interests = new List<Interest>();
-            //List<Hobby> hobbies = new List<Hobby>();
+                //// Create empty lists for foods, interests, and hobbies objects
+                //List<Food> foods = new List<Food>();
+                //List<Interest> interests = new List<Interest>();
+                //List<Hobby> hobbies = new List<Hobby>();
 
-            //// Load the associated food, interest, and hobby objects
-            //foreach (var foodId in foodIds) { foods.Add(FoodManager.LoadById(foodId.FoodId)); }
-            //foreach (var interestId in interestIds) { interests.Add(InterestManager.LoadById(interestId.InterestId)); }
-            //foreach (var hobbyId in hobbyIds) { hobbies.Add(HobbyManager.LoadById(hobbyId.HobbyId)); }
+                //// Load the associated food, interest, and hobby objects
+                //foreach (var foodId in foodIds) { foods.Add(FoodManager.LoadById(foodId.FoodId)); }
+                //foreach (var interestId in interestIds) { interests.Add(InterestManager.LoadById(interestId.InterestId)); }
+                //foreach (var hobbyId in hobbyIds) { hobbies.Add(HobbyManager.LoadById(hobbyId.HobbyId)); }
 
-            //// Set the foods, interests, and hobbies objects to the entity
-            //entity.Foods = foods;
-            //entity.Interests = interests;
-            //entity.Hobbies = hobbies;
+                //// Set the foods, interests, and hobbies objects to the entity
+                //entity.Foods = foods;
+                //entity.Interests = interests;
+                //entity.Hobbies = hobbies;
 
-            return View(entity);
+                return View(entity);
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
         }
 
         // GET: PersonProfileController/Create
@@ -57,6 +65,19 @@ namespace TMM.DatingApp.UI.Controllers
             personProfileVM.HobbyList = HobbyManager.Load();
 
             return View(personProfileVM);
+        }
+        public int CalculateAge(DateTime birthDate)
+        {
+            DateTime today = DateTime.Today;
+            int age = today.Year - birthDate.Year;
+
+            // Adjust if birthday hasn't occurred yet this year
+            if (birthDate.Date > today.AddYears(-age))
+            {
+                age--;
+            }
+
+            return age;
         }
 
         // POST: PersonProfileController/Create
@@ -106,6 +127,8 @@ namespace TMM.DatingApp.UI.Controllers
                 {
                     personProfileViewModel.HobbyIds.ToList().ForEach(hobby => PersonHobbyManager.Insert(new PersonHobby { PersonId = id, HobbyId = hobby }, false));
                 }
+                
+                personProfileViewModel.PersonProfile.Age = CalculateAge((DateTime)personProfileViewModel.PersonProfile.Birthday!);
 
                 int results = PersonProfileManager.Insert(personProfileViewModel.PersonProfile);
 
@@ -152,6 +175,7 @@ namespace TMM.DatingApp.UI.Controllers
             try
             {
                 ProcessImage(personProfileVM);
+                personProfileVM.PersonProfile.Age = CalculateAge((DateTime)personProfileVM.PersonProfile.Birthday!);
                 PersonProfileManager.Update(personProfileVM.PersonProfile, rollback);
 
                 return RedirectToAction("Details", new { id = personProfileVM.PersonProfile.Id });

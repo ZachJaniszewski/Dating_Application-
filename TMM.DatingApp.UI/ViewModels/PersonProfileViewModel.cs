@@ -34,7 +34,7 @@ namespace TMM.DatingApp.UI.ViewModels
         public PersonProfileViewModel(int personId)
         {
             // Edit model
-            PersonProfile = PersonProfileManager.LoadById(personId);
+            PersonProfile = PersonProfileManager.Load().First(e => e.Id == personId);
 
             FoodIds = PersonProfile.PersonFoods.Select(f => f.FoodId);
             InterestIds = PersonProfile.PersonInterests.Select(i => i.InterestId);
