@@ -91,13 +91,13 @@
                             <a class="nav-link d-flex align-items-center position-relative" href="#" id="notificationsDropdown" role="button" data-bs-toggle="dropdown">
                                 <img src="~/images/notification-bell.svg" alt="Notification Bell" class="notification-img" data-black-src="~/images/notification-bell-black.svg" />
 
-                                @if (notificationsCount > 0)
+                                @* @if (notificationsCount > 0)
                                 {
-                                    <span class="notification-count badge rounded-pill bg-danger">
+                                    <span id="notificationsCount" class="notification-count badge rounded-pill bg-danger">
                                         @notificationsCount
                                         <span class="visually-hidden">unread notifications</span>
                                     </span>
-                                }
+                                } *@
                             </a>
 
                             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="notificationsDropdown" style="min-width: 400px" id="notificationsListContainer">
@@ -206,8 +206,7 @@
         }
     </script>
 
-    <div id="snackbar-match">New Match!</div>
-    <div id="snackbar-message">New Message!</div>
+    <div id="snackbar" class="snackbar"></div>
 </body>
 </html>
 
@@ -215,16 +214,18 @@
 @if (user != null)
 {
     <script>
-        function showSnackbar(type) {
-            // Get the snackbar DIV
-            var x = document.getElementById("snackbar-" + type);
+        function showSnackbar() {
+            const snackbar = document.getElementById("snackbar");
 
-            // Add the "show" class to DIV
-            x.className = "show";
+            // Set the message before showing
+            snackbar.innerHTML = "New Match Request!";
 
-            // After 3 seconds, remove the show class from DIV
+            // Add the "show" class without overwriting other classes
+            snackbar.classList.add("show");
+
+            // Remove the "show" class after 3 seconds
             setTimeout(() => {
-                x.className = x.className.replace("show", "");
+                snackbar.classList.remove("show");
             }, 3000);
         }
 

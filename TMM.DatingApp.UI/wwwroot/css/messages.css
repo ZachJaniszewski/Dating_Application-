@@ -24,7 +24,7 @@ html, body {
 }
 
 .currentUserMessage {
-    align-self: flex end;
+    align-self: flex-end;
     margin: 0.5em 0;
     padding: 0.5em;
     background-color: #57AEFF;

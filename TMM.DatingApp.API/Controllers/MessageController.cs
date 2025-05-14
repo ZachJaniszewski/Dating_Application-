@@ -41,28 +41,28 @@ namespace TMM.DatingApp.API.Controllers
             // Load the match
             Match match = MatchManager.LoadById(message.MatchId);
 
-            // Determine recipient
-            int recipientUserId = match.PersonId1 == message.SenderId
-                ? match.PersonId2
-                : match.PersonId1;
+            //// Determine recipient
+            //int recipientUserId = match.PersonId1 == message.SenderId
+            //    ? match.PersonId2
+            //    : match.PersonId1;
 
-            // If the recipient is not in the SignalR group
-            if (!TMMDatingAppHub.IsUserInGroup(groupName, recipientUserId))
-            {
-                var notification = new Notification
-                {
-                    Type = "Message",
-                    SenderId = message.SenderId,
-                    ReceiverId = recipientUserId
-                };
+            //// If the recipient is not in the SignalR group
+            //if (!TMMDatingAppHub.IsUserInGroup(groupName, recipientUserId))
+            //{
+            //    var notification = new Notification
+            //    {
+            //        Type = "Message",
+            //        SenderId = message.SenderId,
+            //        ReceiverId = recipientUserId
+            //    };
 
-                NotificationInsert(notification);
-                message.IsRead = false;
-            }
-            else
-            {
-                message.IsRead = true;
-            }
+            //    NotificationInsert(notification);
+            //    message.IsRead = false;
+            //}
+            //else
+            //{
+            //    message.IsRead = true;
+            //}
 
             // Insert the message into the DB
             int result = MessageManager.Insert(message);

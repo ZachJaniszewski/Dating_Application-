@@ -68,12 +68,11 @@
             body: JSON.stringify(newMessage)
         })
         .then(response => {
+            console.log(response)
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
-            return response.json();
-        })
-        .then(() => {
+
             messageInput.value = "";
         })
         .catch(error => {
