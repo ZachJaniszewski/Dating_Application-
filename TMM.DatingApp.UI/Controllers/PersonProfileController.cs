@@ -152,8 +152,8 @@ namespace TMM.DatingApp.UI.Controllers
         // GET: PersonProfileController/Edit/5
         public ActionResult Edit(int id)
         {
-            PersonProfileViewModel personProfileVM = new PersonProfileViewModel();
-            personProfileVM.PersonProfile = PersonProfileManager.LoadById(id);
+            PersonProfileViewModel personProfileVM = new PersonProfileViewModel(id);
+            //personProfileVM.PersonProfile = PersonProfileManager.LoadById(id);
 
             if (personProfileVM.PersonProfile == null)
             {
@@ -177,6 +177,21 @@ namespace TMM.DatingApp.UI.Controllers
                 ProcessImage(personProfileVM);
                 personProfileVM.PersonProfile.Age = CalculateAge((DateTime)personProfileVM.PersonProfile.Birthday!);
                 PersonProfileManager.Update(personProfileVM.PersonProfile, rollback);
+
+                if (personProfileVM.FoodIds != null)
+                {
+                    //personProfileVM.FoodIds.ToList().ForEach(food => PersonFoodManager.Insert(new PersonFood { PersonId = id, FoodId = food }, false));
+                }
+
+                if (personProfileVM.InterestIds != null)
+                {
+                    //personProfileVM.InterestIds.ToList().ForEach(interest => PersonInterestManager.Insert(new PersonInterest { PersonId = id, InterestId = interest }, false));
+                }
+
+                if (personProfileVM.HobbyIds != null)
+                {
+                    //personProfileVM.HobbyIds.ToList().ForEach(hobby => PersonHobbyManager.Insert(new PersonHobby { PersonId = id, HobbyId = hobby }, false));
+                }
 
                 return RedirectToAction("Details", new { id = personProfileVM.PersonProfile.Id });
             }

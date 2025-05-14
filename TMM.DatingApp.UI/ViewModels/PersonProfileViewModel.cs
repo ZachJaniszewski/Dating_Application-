@@ -17,8 +17,13 @@ namespace TMM.DatingApp.UI.ViewModels
         [DisplayName("Hobbies")]
         public List<Hobby> HobbyList { get; set; } = new List<Hobby>();
 
+        [DisplayName("Favorite Foods")]
         public IEnumerable<int> FoodIds { get; set; }
+
+        [DisplayName("Favorite Interests")]
         public IEnumerable<int> InterestIds { get; set; }
+
+        [DisplayName("Favorite Hobbies")]
         public IEnumerable<int> HobbyIds { get; set; }
 
         public IFormFile File { get; set; }
@@ -34,7 +39,11 @@ namespace TMM.DatingApp.UI.ViewModels
         public PersonProfileViewModel(int personId)
         {
             // Edit model
-            PersonProfile = PersonProfileManager.Load().First(e => e.Id == personId);
+            PersonProfile = PersonProfileManager.LoadById(personId);
+
+            FoodList = FoodManager.Load();
+            InterestList = InterestManager.Load();
+            HobbyList = HobbyManager.Load();
 
             FoodIds = PersonProfile.PersonFoods.Select(f => f.FoodId);
             InterestIds = PersonProfile.PersonInterests.Select(i => i.InterestId);
