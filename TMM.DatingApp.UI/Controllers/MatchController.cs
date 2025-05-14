@@ -52,6 +52,7 @@ namespace TMM.DatingApp.UI.Controllers
                     personProfiles = personProfiles.Where(m => m.Gender == gender).ToList();
 
                 List<PersonProfile> personProfilesFiltered = new List<PersonProfile>();
+                bool haveFilteredInterests = false;
                 if (session_interests != null)
                 {
                     foreach (var personProfile in personProfiles)
@@ -61,8 +62,9 @@ namespace TMM.DatingApp.UI.Controllers
                             if (personProfile.Interests.Any(i => i.Id == interest.Id)) { personProfilesFiltered.Add(personProfile); } 
                         }
                     }
+                    haveFilteredInterests = true;
                 }
-                if (!(personProfilesFiltered.Count > 0)) personProfilesFiltered = personProfiles;
+                if (!(personProfilesFiltered.Count > 0) && !haveFilteredInterests) personProfilesFiltered = personProfiles;
 
                     return View("MeetingNewPeople/MeetPeopleIndexCard", personProfilesFiltered.Distinct());
             }
