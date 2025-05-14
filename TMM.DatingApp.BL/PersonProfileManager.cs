@@ -72,9 +72,10 @@
                     entity.Gender = profile.Gender;
                     entity.Age = profile.Age;
                     entity.Birthday = (DateTime)profile.Birthday!;
-                    entity.HomeLatitude = profile.HomeLatitude;
-                    entity.HomeLongitude = profile.HomeLongitude;
-                    entity.HomeLocationName = profile.HomeLocationName;
+                    entity.HomeLatitude = 0.0;
+                    entity.HomeLongitude = 0.0;
+                    entity.HomeLocationName = "";
+                    entity.JobTitle = profile.JobTitle;
 
                     profile.Id = entity.Id;
                     dc.tblPersonProfiles.Add(entity);
@@ -157,6 +158,7 @@
                             entity.HomeLatitude = profile.HomeLatitude;
                             entity.HomeLongitude = profile.HomeLongitude;
                             entity.HomeLocationName = profile.HomeLocationName;
+                            entity.JobTitle = profile.JobTitle;
 
                         if (!string.IsNullOrEmpty(profile.ProfilePicture)) entity.ProfilePicture = profile.ProfilePicture;
 
@@ -287,7 +289,8 @@
                          p.Birthday,
                          p.HomeLatitude,
                          p.HomeLongitude,
-                         p.HomeLocationName
+                         p.HomeLocationName,
+                         p.JobTitle
                      })
                      .ToList()
                      .ForEach(profile => list.Add(new PersonProfile
@@ -306,6 +309,7 @@
                          HomeLatitude = profile.HomeLatitude,
                          HomeLongitude = profile.HomeLongitude,
                          HomeLocationName = profile.HomeLocationName,
+                         JobTitle = profile.JobTitle,
                          PersonFoods = PersonFoodManager.Load(profile.Id),
                          PersonHobbies = PersonHobbyManager.Load(profile.Id),
                          PersonInterests = PersonInterestManager.Load(profile.Id),
@@ -403,6 +407,7 @@
                             HomeLatitude = entity.HomeLatitude,
                             HomeLongitude = entity.HomeLongitude,
                             HomeLocationName = entity.HomeLocationName,
+                            JobTitle = entity.JobTitle,
                             PersonFoods = PersonFoodManager.Load(entity.Id),
                             PersonHobbies = PersonHobbyManager.Load(entity.Id),
                             PersonInterests = PersonInterestManager.Load(entity.Id),
