@@ -57,8 +57,8 @@
                              onclick="on('@picture')"
                              src="@picture" />
 
-                        <input hidden asp-for="PersonProfile.ProfilePicture" class="form-control" />
-                        <input type="file" name="File" id="File" accept="image/*" required/>
+                        <input hidden asp-for="PersonProfile.ProfilePicture" class="form-control"/>
+                        <input type="file" name="File" id="File" accept="image/*" onchange="loadfile(event)" required />
                     </div>
 
                     <div class="form-group">
@@ -68,19 +68,19 @@
                     </div>
                     <div class="form-group">
                         <label asp-for="PersonProfile.Birthday" class="control-label"></label>
-                        <span asp-validation-for="PersonProfile.Birthday" class="text-danger" />
+                        <span asp-validation-for="PersonProfile.Birthday" class="text-danger" ></span>
                         <input asp-for="PersonProfile.Birthday" typeof="date" class="form-control" />
                     </div>
 
                     <div class="form-group">
                         <label asp-for="PersonProfile.Email" class="control-label"></label>
-                        <span asp-validation-for="PersonProfile.Email" class="text-danger" />
+                        <span asp-validation-for="PersonProfile.Email" class="text-danger"></span>
                         <input asp-for="PersonProfile.Email" class="form-control" />
                     </div>
                     <div class="form-group">
                         <label asp-for="FoodList" class="control-label"></label>
                         <small class="form-text text-muted"> Ctrl + Click to Select</small>
-                        <span asp-validation-for="FoodList" class="text-danger" />
+                        <span asp-validation-for="FoodList" class="text-danger"></span>
                         <select asp-for="FoodIds"
                                 class="form-control select-height"
                                 multiple
