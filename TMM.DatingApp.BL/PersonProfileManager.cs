@@ -284,13 +284,12 @@
                          p.Email,
                          p.Bio,
                          p.Age,
-                         p.Gender,
                          p.JobTitle,
+                         p.Gender,
                          p.Birthday,
                          p.HomeLatitude,
                          p.HomeLongitude,
-                         p.HomeLocationName,
-                         p.JobTitle
+                         p.HomeLocationName
                      })
                      .ToList()
                      .ForEach(profile => list.Add(new PersonProfile
@@ -309,7 +308,6 @@
                          HomeLatitude = profile.HomeLatitude,
                          HomeLongitude = profile.HomeLongitude,
                          HomeLocationName = profile.HomeLocationName,
-                         JobTitle = profile.JobTitle,
                          PersonFoods = PersonFoodManager.Load(profile.Id),
                          PersonHobbies = PersonHobbyManager.Load(profile.Id),
                          PersonInterests = PersonInterestManager.Load(profile.Id),
@@ -407,7 +405,6 @@
                             HomeLatitude = entity.HomeLatitude,
                             HomeLongitude = entity.HomeLongitude,
                             HomeLocationName = entity.HomeLocationName,
-                            JobTitle = entity.JobTitle,
                             PersonFoods = PersonFoodManager.Load(entity.Id),
                             PersonHobbies = PersonHobbyManager.Load(entity.Id),
                             PersonInterests = PersonInterestManager.Load(entity.Id),

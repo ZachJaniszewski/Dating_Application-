@@ -38,7 +38,11 @@ namespace TMM.DatingApp.BL.Models
 
         [DisplayName("Favorite Foods")]
         public List<Food> Foods { get; set; }
+
+        [DisplayName("Favorite Interests")]
         public List<Interest> Interests { get; set; }
+
+        [DisplayName("Favorite Hobbies")]
         public List<Hobby> Hobbies { get; set; }
 
         public User User { get; set; } = null!;

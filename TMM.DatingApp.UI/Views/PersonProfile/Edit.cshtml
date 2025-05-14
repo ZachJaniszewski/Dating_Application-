@@ -19,6 +19,7 @@
                     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
                     <input hidden asp-for="PersonProfile.Id" class="form-control" />
+                    <input hidden asp-for="PersonProfile.Age" class="form-control" />
 
                     <div class="form-group mb-3">
                         <label hidden asp-for="PersonProfile.ProfilePicture" class="control-label"></label>
@@ -61,8 +62,16 @@
 
                     <div class="col-md-6 mt-3">
                         <div class="form-group">
+                            <label asp-for="PersonProfile.JobTitle" class="control-label"></label>
+                            <input asp-for="PersonProfile.JobTitle" class="form-control" />
+                            <span asp-validation-for="PersonProfile.JobTitle" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mt-3">
+                        <div class="form-group">
                             <label asp-for="PersonProfile.Gender" class="control-label"></label>
-                            <select asp-for="PersonProfile.Gender" class="form-control" style="height: 38px;">
+                            <select style="height: 50px;" asp-for="PersonProfile.Gender" class="form-control" style="height: 38px;">
                                 <option value="Male">Male</option>
                                 <option value="Female">Female</option>
                             </select>
@@ -86,31 +95,31 @@
                         </div>
                     </div>
 
-                    @* <div class="form-group">
-                            <label asp-for="PersonProfile.Foods" class="control-label"></label>
-                            <select asp-for="PersonProfile.Foods" class="form-control"
-                                    asp-items="@(new SelectList(Model.FoodList, "Id", "Description"))"></select>
-                            <span asp-validation-for="PersonProfile.Foods" class="text-danger"></span>
-                            </div>
-
-                            <div class="form-group">
-                                <label asp-for="PersonProfile.Interests" class="control-label"></label>
-                                <select asp-for="PersonProfile.Interests" class="form-control"
-                                        asp-items="@(new SelectList(Model.InterestList, "Id", "Description"))"></select>
-                                <span asp-validation-for="PersonProfile.Interests" class="text-danger"></span>
-                            </div>
-
-                            <div class="form-group">
-                                <label asp-for="PersonProfile.Hobbies" class="control-label"></label>
-                                <select asp-for="PersonProfile.Hobbies" class="form-control"
-                                        asp-items="@(new SelectList(Model.HobbyList, "Id", "Description"))"></select>
-                                <span asp-validation-for="PersonProfile.Hobbies" class="text-danger"></span>
-                            </div>
-                        </div> *@
+                    <div class="form-group">
+                        <label asp-for="@Model.FoodIds" class="control-label"></label>
+                        <select asp-for="@Model.FoodIds" multiple class="form-control" style="height: 150px;"
+                                asp-items="@(new SelectList(Model.FoodList, "Id", "Name"))"></select>
+                        <span asp-validation-for="@Model.FoodIds" class="text-danger"></span>
+                    </div>
 
                     <div class="form-group">
-                        <input type="submit" value="Save" class="btn btn-primary" />
+                        <label asp-for="@Model.InterestIds" class="control-label"></label>
+                        <select asp-for="@Model.InterestIds" multiple class="form-control" style="height: 150px;"
+                                asp-items="@(new SelectList(Model.InterestList, "Id", "Name"))"></select>
+                        <span asp-validation-for="@Model.InterestIds" class="text-danger"></span>
                     </div>
+
+                    <div class="form-group">
+                        <label asp-for="@Model.HobbyIds" class="control-label"></label>
+                        <select asp-for="@Model.HobbyIds" multiple class="form-control" style="height: 150px;"
+                                asp-items="@(new SelectList(Model.HobbyList, "Id", "Name"))"></select>
+                        <span asp-validation-for="@Model.HobbyIds" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <input type="submit" value="Save" class="btn btn-primary" />
+                </div>
             </form>
 
             <div>
