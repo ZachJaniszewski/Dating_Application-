@@ -29,97 +29,105 @@
                 <p>This will help people know you better.</p>
 
                 <p id="error_message" class="text-danger"></p>
-
-
-                <form asp-action="Create" class="form-content">
+                <style>
+                    .select-height {
+                        min-height: 115px;
+                    }
+                </style>
+                <form asp-action="Create" enctype="multipart/form-data" class="form-content">
                     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-
                     <div class="form-group">
                         <label asp-for="PersonProfile.FirstName" class="control-label"></label>
-                        <input asp-for="PersonProfile.FirstName" class="form-control" />
                         <span asp-validation-for="PersonProfile.FirstName" class="text-danger"></span>
+                        <input asp-for="PersonProfile.FirstName" class="form-control" />
                     </div>
 
                     <div class="form-group">
                         <label asp-for="PersonProfile.LastName" class="control-label"></label>
-                        <input asp-for="PersonProfile.LastName" class="form-control" />
                         <span asp-validation-for="PersonProfile.LastName" class="text-danger"></span>
+                        <input asp-for="PersonProfile.LastName" class="form-control" />
                     </div>
 
                     <div class="form-group mb-3">
                         <label hidden asp-for="PersonProfile.ProfilePicture" class="control-label"></label>
-                        <img class="imagepropmedium m-2"
+                        <span asp-validation-for="PersonProfile.ProfilePicture" class="text-danger"></span>
+                        <img class="imagepropsmall m-2"
                              alt="@Model.PersonProfile.LastName"
                              id="personimage"
                              onclick="on('@picture')"
                              src="@picture" />
 
                         <input hidden asp-for="PersonProfile.ProfilePicture" class="form-control" />
-                        <input type="file" name="File" id="File" accept="image/" onchange="loadfile(event)" />
-                        <span asp-validation-for="PersonProfile.ProfilePicture" class="text-danger"></span>
+                        <input type="file" name="File" id="File" accept="image/*" required/>
                     </div>
 
                     <div class="form-group">
                         <label asp-for="PersonProfile.JobTitle" class="control-label"></label>
-                        <input asp-for="PersonProfile.JobTitle" class="form-control" />
                         <span asp-validation-for="PersonProfile.JobTitle" class="text-danger"></span>
+                        <input asp-for="PersonProfile.JobTitle" class="form-control" />
                     </div>
                     <div class="form-group">
                         <label asp-for="PersonProfile.Birthday" class="control-label"></label>
+                        <span asp-validation-for="PersonProfile.Birthday" class="text-danger" />
                         <input asp-for="PersonProfile.Birthday" typeof="date" class="form-control" />
-                        <span asp-validation-for="PersonProfile.Birthday" class="text-danger"></span>
                     </div>
 
                     <div class="form-group">
                         <label asp-for="PersonProfile.Email" class="control-label"></label>
-                        <input asp-for="PersonProfile.Email" class="form-control" />
-                        <span asp-validation-for="PersonProfile.Email" class="text-danger"></span>
+                        <span asp-validation-for="PersonProfile.Email" class="text-danger" />
+                        <input asp-for="PersonProfile.Email" class="form-control" visible />
                     </div>
                     <div class="form-group">
                         <label asp-for="FoodList" class="control-label"></label>
+                        <small class="form-text text-muted"> Ctrl + Click to Select</small>
+                        <span asp-validation-for="FoodList" class="text-danger" />
                         <select asp-for="FoodIds"
-                                class="form-control"
+                                class="form-control select-height"
                                 multiple
                                 asp-items=@(new MultiSelectList(Model.FoodList, "Id", "Name"))>
                         </select>
-                        <span asp-validation-for="FoodList" class="text-danger"></span>
                     </div>
                     <div class="form-group">
                         <label asp-for="InterestList" class="control-label"></label>
+                        <small class="form-text text-muted">Ctrl + Click to Select</small>
+                        <span asp-validation-for="InterestList" class="text-danger"></span>
                         <select asp-for="InterestIds"
-                                class="form-control"
+                                class="form-control select-height"
                                 multiple
                                 asp-items="@(new MultiSelectList(Model.InterestList, "Id", "Name"))">
                         </select>
-                        <span asp-validation-for="InterestList" class="text-danger"></span>
                     </div>
                     <div class="form-group">
                         <label asp-for="HobbyList" class="control-label"></label>
+                        <small class="form-text text-muted">Ctrl + Click to Select</small>
+                        <span asp-validation-for="HobbyList" class="text-danger"></span>
                         <select asp-for="HobbyIds"
-                                class="form-control"
+                                class="form-control select-height"
                                 multiple
                                 asp-items="@(new MultiSelectList(Model.HobbyList, "Id", "Name"))">
                         </select>
-                        <span asp-validation-for="HobbyList" class="text-danger"></span>
                     </div>
 
                     <div class="form-group">
-                        <label asp-for="PersonProfile.Bio" class="control-label">Tell us about yourself</label>
-                        <textarea asp-for="PersonProfile.Bio" class="form-control" rows="4" minlength="100" required></textarea>
-                        <span asp-validation-for="PersonProfile.Bio" class="text-danger"></span>
-                        <label class="control-label">Gender</label>
-                        <select class="form-control" asp-for="PersonProfile.Gender" asp-items="@(new List<SelectListItem> {
-                    new SelectListItem { Value = "Male", Text = "Male" },
-                    new SelectListItem { Value = "Female", Text = "Female" }
-                })"></select>
-                        <span asp-validation-for="PersonProfile" class="text-danger"></span>
+                        <label asp-for="PersonProfile.Bio" class="control-label">Tell us about yourself</label> <br />
                         <small id="bioHelp" class="form-text text-muted">Your biography should be at least 3 sentences (minimum 100 characters).</small>
+                        <span asp-validation-for="PersonProfile.Bio" class="text-danger"></span>
+                        <textarea asp-for="PersonProfile.Bio" class="form-control" rows="4" minlength="100" required></textarea>
                     </div>
-
+                    <div class="form-group">
+                        <label class="control-label">Gender</label>
+                        <span asp-validation-for="PersonProfile" class="text-danger"></span>
+                        <select class="form-control" asp-for="PersonProfile.Gender" asp-items="@(new List<SelectListItem> {
+                                new SelectListItem { Value = "Male", Text = "Male" },
+                                new SelectListItem { Value = "Female", Text = "Female" }
+                            })">
+                        </select>
+                    </div>
                     <div class="form-button">
-                        <input type="submit" value="Next" class="btn btn-primary w-100" />
+                        <input type="submit" value="Submit" class="btn btn-primary" />
                     </div>
                 </form>
+
             </div>
         </div>
     </div>
