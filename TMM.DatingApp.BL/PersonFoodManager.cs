@@ -95,6 +95,39 @@
             }
         }
 
+
+        public static int DeletePersonFood(int personId, IEnumerable<int> foodIds, bool rollback = false)
+        {
+            try
+            {
+                int results = 0;
+
+                using (MatchMakerEntities dc = new MatchMakerEntities())
+                {
+                    IDbContextTransaction transaction = null;
+                    if (rollback) transaction = dc.Database.BeginTransaction();
+
+                    var entitiesToRemove = dc.tblPersonFoods
+                                             .Where(pf => pf.PersonId == personId && foodIds.Contains(pf.FoodId))
+                                             .ToList();
+
+                    if (entitiesToRemove.Any())
+                    {
+                        dc.tblPersonFoods.RemoveRange(entitiesToRemove);
+                        results = dc.SaveChanges();
+                    }
+
+                    if (rollback) transaction.Rollback();
+                }
+
+                return results;
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+
         public static List<PersonFood> Load(int? personId = null, int? id = null)
         {
             try

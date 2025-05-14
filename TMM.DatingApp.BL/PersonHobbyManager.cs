@@ -96,6 +96,38 @@
             }
         }
 
+        public static int DeletePersonHobby(int personId, IEnumerable<int> hobbyIds, bool rollback = false)
+        {
+            try
+            {
+                int results = 0;
+
+                using (MatchMakerEntities dc = new MatchMakerEntities())
+                {
+                    IDbContextTransaction transaction = null;
+                    if (rollback) transaction = dc.Database.BeginTransaction();
+
+                    var entitiesToRemove = dc.tblPersonHobbies
+                                             .Where(ph => ph.PersonId == personId && hobbyIds.Contains(ph.HobbyId))
+                                             .ToList();
+
+                    if (entitiesToRemove.Any())
+                    {
+                        dc.tblPersonHobbies.RemoveRange(entitiesToRemove);
+                        results = dc.SaveChanges();
+                    }
+
+                    if (rollback) transaction.Rollback();
+                }
+
+                return results;
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+
         public static PersonHobby LoadById(int id)
         {
 
