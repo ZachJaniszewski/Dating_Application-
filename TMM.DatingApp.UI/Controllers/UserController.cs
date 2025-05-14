@@ -28,11 +28,12 @@
 
                 if (results == 1)
                 {
-                    newUser = UserManager.Load().LastOrDefault()!;
+                    newUser = UserManager.Load().First(u => u.UserName == user.UserName)!;
                 }
 
                 if (newUser != null)
                 {
+                    HttpContext.Session.SetObject("new-user", newUser);
                     return Json(new { success = true, redirectUrl = Url.Action("Create", "PersonProfile") });
                 }
                 else

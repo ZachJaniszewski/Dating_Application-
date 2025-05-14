@@ -34,10 +34,7 @@
                         min-height: 115px;
                     }
                 </style>
-
-
-
-                <form asp-action="Create" class="form-content">
+                <form asp-action="Create" enctype="multipart/form-data" class="form-content">
                     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                     <div class="form-group">
                         <label asp-for="PersonProfile.FirstName" class="control-label"></label>
@@ -61,7 +58,7 @@
                              src="@picture" />
 
                         <input hidden asp-for="PersonProfile.ProfilePicture" class="form-control" />
-                        <input type="file" name="File" id="File" accept="image/" onchange="loadfile(event)" />
+                        <input type="file" name="File" id="File" accept="image/*" required/>
                     </div>
 
                     <div class="form-group">

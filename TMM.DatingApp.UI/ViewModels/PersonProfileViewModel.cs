@@ -6,7 +6,7 @@ namespace TMM.DatingApp.UI.ViewModels
 {
     public class PersonProfileViewModel
     {
-        public PersonProfile PersonProfile { get; set; }
+        public PersonProfile PersonProfile { get; set; } = new PersonProfile();
 
         [DisplayName("Favorite Foods")]
         public List<Food> FoodList { get; set; } = new List<Food>();

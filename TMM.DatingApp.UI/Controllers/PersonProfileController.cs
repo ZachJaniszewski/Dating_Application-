@@ -1,4 +1,5 @@
-﻿using TMM.DatingApp.UI.ViewModels;
+﻿using TMM.DatingApp.BL.Models;
+using TMM.DatingApp.UI.ViewModels;
 
 namespace TMM.DatingApp.UI.Controllers
 {
@@ -64,9 +65,25 @@ namespace TMM.DatingApp.UI.Controllers
         {
             try
             {
-                var newUser = UserManager.Load().Last();
+                User newUser = HttpContext.Session.GetObject<User>("new-user");
 
                 personProfileViewModel.PersonProfile.UserId = newUser.Id;
+                if (personProfileViewModel.File == null || personProfileViewModel.File.Length == 0)
+                {
+                    ModelState.AddModelError("File", "Please upload a valid image.");
+                    return View(personProfileViewModel);
+                }
+                if (personProfileViewModel.File.FileName == null || personProfileViewModel.File.FileName == "")
+                {
+                    ModelState.AddModelError("File", "FileName was not set");
+                    return View(personProfileViewModel);
+                }
+                using (var stream = new FileStream(personProfileViewModel.File.FileName, FileMode.Create))
+                {
+                    personProfileViewModel.File.CopyTo(stream);
+                }
+
+                personProfileViewModel.PersonProfile.ProfilePicture = personProfileViewModel.File.FileName;
 
                 int id = PersonProfileManager.Load().Count + 1;
 
@@ -100,7 +117,7 @@ namespace TMM.DatingApp.UI.Controllers
                 else
                 {
                     //TODO: return error to user
-                    throw new Exception("Failed to create User");
+                    throw new Exception("Failed to create Profile");
                 }
             }
             catch (Exception ex)
