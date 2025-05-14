@@ -15,7 +15,7 @@ namespace TMM.DatingApp.BL.Models
         public int Age { get; set; }
         public double? HomeLatitude { get; set; }
         public double? HomeLongitude { get; set; }
-        public string HomeLocationName { get; set; }
+        public string? HomeLocationName { get; set; }
         public string JobTitle { get; set; } = null!;
 
 
