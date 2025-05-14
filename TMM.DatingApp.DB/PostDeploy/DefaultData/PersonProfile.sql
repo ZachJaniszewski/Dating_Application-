@@ -1,12 +1,12 @@
 ﻿BEGIN
     INSERT INTO tblPersonProfiles (Id, UserId, FirstName, LastName, ProfilePicture, Email, Bio, Gender, Birthday, Age, HomeLatitude, HomeLongitude, HomeLocationName, JobTitle)
     VALUES 
-    (1, 1, 'Mary', 'Katherine', '', 'test@fvtc.edu', '...', 'Female', '1996-01-04 20:15:00', 28, 44.2619, -88.4154, 'Appleton, WI', 'Software Developer'),
-    (2, 2, 'Steven', 'Jirschele', '', '300076578@fvtc.edu', '...', 'Male', '2003-09-04 20:15:00', 21, 44.2547, -88.4011, 'Fox Valley', 'Software Developer'),
-    (3, 3, 'Mikayla', 'Peach', '', 'mikayla.peach4538@fvtc.edu', '...', 'Female', '2003-09-04 20:15:00', 21, 44.2500, -88.3900, 'Neenah, WI', 'Software Developer'),
-    (4, 4, 'Zach', 'Janiszewski', '', 'zachary.janiszewski8297@fvtc.edu', '...', 'Male', '2003-09-04 20:15:00', 21, 44.2695, -88.4076, 'Oshkosh', 'Software Developer'),
-    (5, 5, 'Dusko', 'Milanovik', '', 'dusko.milanovic6134@fvtc.edu', '...', 'Male', '2003-09-04 20:15:00', 21, 44.2431, -88.4251, 'Menasha, WI', 'Software Developer'),
-    (6, 6, 'Michael', 'Dessables', '', 'michael.dessables9883@fvtc.edu', '...', 'Male', '2003-09-04 20:15:00', 21, 44.2841, -88.3909, 'Kaukauna, WI', 'Web Developer'),
+    (1, 1, 'Mary', 'Katherine', 'default_profile_pic.png', 'test@fvtc.edu', '...', 'Female', '1996-01-04 20:15:00', 28, 44.2619, -88.4154, 'Appleton, WI', 'Software Developer'),
+    (2, 2, 'Steven', 'Jirschele', 'default_profile_pic.png', '300076578@fvtc.edu', '...', 'Male', '2003-09-04 20:15:00', 21, 44.2547, -88.4011, 'Fox Valley', 'Software Developer'),
+    (3, 3, 'Mikayla', 'Peach', 'default_profile_pic.png', 'mikayla.peach4538@fvtc.edu', '...', 'Female', '2003-09-04 20:15:00', 21, 44.2500, -88.3900, 'Neenah, WI', 'Software Developer'),
+    (4, 4, 'Zach', 'Janiszewski', 'default_profile_pic.png', 'zachary.janiszewski8297@fvtc.edu', '...', 'Male', '2003-09-04 20:15:00', 21, 44.2695, -88.4076, 'Oshkosh', 'Software Developer'),
+    (5, 5, 'Dusko', 'Milanovik', 'default_profile_pic.png', 'dusko.milanovic6134@fvtc.edu', '...', 'Male', '2003-09-04 20:15:00', 21, 44.2431, -88.4251, 'Menasha, WI', 'Software Developer'),
+    (6, 6, 'Michael', 'Dessables', 'default_profile_pic.png', 'michael.dessables9883@fvtc.edu', '...', 'Male', '2003-09-04 20:15:00', 21, 44.2841, -88.3909, 'Kaukauna, WI', 'Web Developer'),
     (7, 7, 'Michael', 'Smith', 'https://randomuser.me/api/portraits/men/49.jpg', 'michael.smith5506@example.com', '...', 'Male', '2004-06-15 00:00:00', 20, 43.7508, -87.7145, 'Sheboygan, WI', 'Graphic Designer'),
     (8, 8, 'Jessica', 'Thompson', 'https://randomuser.me/api/portraits/women/43.jpg', 'jessica.thompson1434@example.com', '...', 'Female', '1996-11-01 00:00:00', 28, 44.1858, -88.4626, 'Neenah, WI', 'Marketing Specialist'),
     (9, 9, 'William', 'Miller', 'https://randomuser.me/api/portraits/men/85.jpg', 'william.miller6514@example.com', '...', 'Male', '1995-06-08 00:00:00', 29, 44.2786, -88.2726, 'Kaukauna, WI', 'Operations Manager'),

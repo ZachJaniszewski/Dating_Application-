@@ -99,12 +99,8 @@ namespace TMM.DatingApp.UI.Controllers
                     ModelState.AddModelError("File", "FileName was not set");
                     return View(personProfileViewModel);
                 }
-                using (var stream = new FileStream(personProfileViewModel.File.FileName, FileMode.Create))
-                {
-                    personProfileViewModel.File.CopyTo(stream);
-                }
 
-                personProfileViewModel.PersonProfile.ProfilePicture = personProfileViewModel.File.FileName;
+                ProcessImage(personProfileViewModel);
 
                 int id = PersonProfileManager.Load().Count + 1;
 
